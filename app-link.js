@@ -240,9 +240,15 @@ sv:{nv:"Ny version av {app}",ns:"Uppdatera för att få de senaste förbättring
   }
   function aviso(){
     if(instalada) return;
+    // Quien ya vio el aviso de antes del 30-nov (tiene fecha de «no volver
+    // hasta») pero aún no tiene versión apuntada: tenía una versión anterior.
+    // Se le apunta la 1 para que se le anuncie la nueva aunque lo cerrara.
+    if(leer(localStorage, K_HASTA)) ["client","pro"].forEach(r => {
+      if(!leer(localStorage, K_BUILD + r)) poner(localStorage, K_BUILD + r, "1"); });
     if(/checkout|recuperar|bienvenida|informe|escanear|modelo/.test(location.pathname)) return;
     cargarVersiones().then(()=>{
       const nueva = conNovedad();
+      if(nueva && leer(sessionStorage, K_VISTO)) return;   // una cosa por visita
       if(!nueva){
         if(leer(sessionStorage, K_VISTO)) return;
         if(Date.now() < parseInt(leer(localStorage, K_HASTA) || "0", 10)) return;
@@ -264,7 +270,9 @@ sv:{nv:"Ny version av {app}",ns:"Uppdatera för att få de senaste förbättring
     estilos(); poner(sessionStorage, K_VISTO, "1");
     // Desde aquí, esta versión ya está anunciada (para las dos apps: no se
     // anuncia como «nueva» lo que ya estaba cuando vio el aviso).
-    marcarVista("client"); marcarVista("pro");
+    // Si es «nueva versión», solo de esa app: la de la otra se anuncia en la
+    // visita siguiente.
+    if(nueva) marcarVista(role); else { marcarVista("client"); marcarVista("pro"); }
     const titulo = nueva ? tx("nv",role) : tx("bt",role);
     const sub = nueva ? tx("ns",role) : (build(role) ? tx("bu",role) : tx(role === "pro" ? "bsP" : "bsC", role));
     const el = document.createElement("div"); el.className = "bbl-aviso"; el.setAttribute("role","region");
