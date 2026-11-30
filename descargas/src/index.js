@@ -66,6 +66,8 @@ async function versiones(base, env) {
         build: Number(i.build) || 0,
         minimo: Number(i.minimo) || 0,
         apk: "https://descargas.babyloon.app/" + apk,
+        // 30-nov · Tamaño en MB (de 1.000.000 bytes, como lo enseña el móvil)
+        mb: i.size ? Math.round(Number(i.size) / 1e6) : null,
       };
     } catch { /* sin índice: esa app no avisa */ }
   }
