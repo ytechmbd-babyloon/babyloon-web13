@@ -22,7 +22,7 @@ function Publicar([string]$ruta, [string]$nombre, [string]$paquete) {
   if (-not $ruta) { return }
   if (-not (Test-Path $ruta)) { throw "No encuentro ${ruta}" }
   $linea = (& $aapt dump badging $ruta | Select-String "^package:" | Select-Object -First 1).Line
-  if ($linea -notmatch "name='([^']+)'.*versionCode='(\d+)'") { throw "No se pudo leer la version de ${ruta}" }
+  if ($linea -notmatch "name='([^']+)' versionCode='(\d+)'") { throw "No se pudo leer la version de ${ruta}" }
   $pkg = $Matches[1]; $build = [int]$Matches[2] % 1000
   if ($pkg -ne $paquete) { throw "${ruta} es ${pkg} y aqui va ${paquete} (es el APK de la otra app?)" }
   Write-Host "${nombre} - version ${build}" -ForegroundColor Green
