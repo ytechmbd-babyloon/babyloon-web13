@@ -247,11 +247,12 @@ sv:{nv:"Ny version av {app}",ns:"Uppdatera för att få de senaste förbättring
         if(leer(sessionStorage, K_VISTO)) return;
         if(Date.now() < parseInt(leer(localStorage, K_HASTA) || "0", 10)) return;
       }
-      const t0 = Date.now(), espera = nueva ? 6000 : 18000; let listo = false;
+      const t0 = Date.now(), espera = nueva ? 4000 : 8000; let listo = false;
       const ocupado = () => { const h = document.documentElement.classList;
-        return h.contains("be-abierta") || h.contains("mvv-abierto") || document.getElementById("bbl-ck") ||
+        const ck = document.getElementById("bbl-ck");   // el de cookies se queda oculto al responderlo
+        return h.contains("be-abierta") || h.contains("mvv-abierto") || (ck && ck.style.display !== "none") ||
                velo || document.querySelector(".bbl-aviso"); };
-      const quiere = () => (window.scrollY > innerHeight * .6) || (Date.now() - t0 > espera);
+      const quiere = () => (window.scrollY > innerHeight * .4) || (Date.now() - t0 > espera);
       const iv = setInterval(()=>{
         if(listo) return;
         if(ocupado() || !quiere()) return;
