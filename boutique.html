@@ -1314,7 +1314,7 @@ const ex=cart.find(i=>i.id===p.id);
     }
     place(); window.addEventListener('resize',place);
   })();
-  try{const _cat=new URLSearchParams(location.search).get('cat'); if(_cat) state.cat=_cat;}catch(_){}
+  try{const _q=new URLSearchParams(location.search);const _cat=_q.get('cat')||_q.get('categoria'); if(_cat) state.cat=_cat;}catch(_){}  // 3-dic · ?categoria= también: así enlaza la web de Diana
   renderChips();applyDynamic();loadCovers();
   const bcta=document.getElementById('bannerCta');
   if(bcta)bcta.addEventListener('click',()=>document.querySelector('.toolbar').scrollIntoView({behavior:'smooth'}));
