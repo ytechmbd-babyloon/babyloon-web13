@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Gana con nosotros · Programa de afiliados · Babyloon</title>
+<meta name="description" content="Únete al programa de afiliados de la Boutique Babyloon: comparte tu enlace en tus redes y gana hasta un 10 % de cada venta. Sin inversión, sin stock y sin envíos." />
+<link rel="canonical" href="https://babyloon.app/gana.html" />
+<meta name="robots" content="index, follow" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Babyloon" />
+<meta property="og:title" content="Gana con nosotros · Babyloon" />
+<meta property="og:description" content="Tus redes, tu Boutique. Gana hasta un 10 % de cada venta." />
+<meta property="og:url" content="https://babyloon.app/gana.html" />
+<meta property="og:image" content="https://babyloon.app/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<link href="fuentes.css?v=1" rel="stylesheet" />
+<style>
+  /* gana.html · 3-dic-2026 · El programa de afiliados: convencer, unir y
+     dar a cada afiliado su panel. Una sola cuenta por persona: si es
+     profesional, cobra como profesional (dinero); si no, en puntos. */
+  :root{--ink:#0D0B0F;--plum:#160D13;--plum-2:#1B1219;--gold:#C8A96A;--gold2:#E8D4A0;--cream:#F9F5EE;--smoke:#E8E0D5;
+    --mauve:#8C7482;--line:rgba(200,169,106,.16);--serif:'Cormorant Garamond',serif;--sans:'Jost',system-ui,sans-serif;
+    --grad:linear-gradient(135deg,#8E723F,#F3E0BC 42%,#C9A96E 72%,#9C8050)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:var(--gold);text-decoration:none}
+  .inf path{stroke:url(#gg);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .wrap{max-width:1080px;margin:0 auto;padding-left:max(22px,env(safe-area-inset-left,0px));padding-right:max(22px,env(safe-area-inset-right,0px))}
+  header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(13,11,15,.86);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);z-index:20}
+  header .nav{height:66px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-size:23px;color:var(--cream)}
+  .nav-right{display:flex;align-items:center;gap:12px}
+  .nav-right a.lk{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke)}
+  @media(max-width:560px){.nav-right a.lk{display:none}}
+  .eyebrow{font-size:11px;letter-spacing:.4em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:none;border-radius:999px;cursor:pointer;
+    font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;padding:15px 30px;transition:.25s}
+  .btn-gold{background:var(--grad);background-size:180% 180%;color:var(--ink)}
+  .btn-gold:hover{background-position:100% 0}
+  .btn-ghost{background:none;color:var(--cream);border:1px solid rgba(200,169,106,.35)}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn:disabled{opacity:.5;cursor:default}
+  /* Portada */
+  .hero{padding:84px 0 64px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;inset:-30% -10% auto;height:120%;background:radial-gradient(ellipse at 50% 0%,rgba(200,169,106,.16),transparent 60%);pointer-events:none}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(46px,8vw,92px);line-height:1;margin:18px 0 18px;text-wrap:balance}
+  .hero h1 .g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:italic}
+  .hero p.sub{max-width:62ch;margin:0 auto;color:var(--smoke);font-size:17px}
+  .hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:760px;margin:46px auto 0}
+  .stat{border:1px solid var(--line);border-radius:14px;padding:18px 12px;background:rgba(27,18,25,.6)}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:32px;color:var(--gold2);line-height:1.1}
+  .stat span{font-size:12px;color:var(--smoke);letter-spacing:.04em}
+  section.s{padding:70px 0;border-top:1px solid var(--line)}
+  h2.t{font-family:var(--serif);font-weight:300;font-size:clamp(32px,5vw,48px);text-align:center;margin:10px 0 36px;text-wrap:balance}
+  .pasos{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .paso{border:1px solid var(--line);border-radius:16px;padding:26px 22px;background:var(--plum)}
+  .paso .n{width:38px;height:38px;border-radius:50%;border:1px solid rgba(200,169,106,.5);display:flex;align-items:center;justify-content:center;color:var(--gold);font-family:var(--serif);font-size:20px;margin-bottom:14px}
+  .paso h3{font-weight:500;font-size:17px;margin-bottom:6px}
+  .paso p{color:var(--smoke);font-size:14.5px}
+  .tipos{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .tipo{border-radius:18px;padding:30px 26px;border:1px solid var(--line);background:linear-gradient(165deg,#241820,#0D0B0F)}
+  .tipo.pro{border-color:rgba(200,169,106,.45)}
+  .tipo h3{font-family:var(--serif);font-weight:400;font-size:26px}
+  .tipo .v{font-family:var(--serif);font-size:52px;line-height:1.1;color:var(--gold2);margin:8px 0}
+  .tipo p{color:var(--smoke);font-size:14.5px}
+  /* Calculadora */
+  .calc{max-width:760px;margin:0 auto;border:1px solid var(--line);border-radius:20px;padding:30px;background:var(--plum)}
+  .calc .fila{display:grid;grid-template-columns:150px 1fr 110px;gap:14px;align-items:center;margin-bottom:18px}
+  .calc label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mauve)}
+  .calc input[type=range]{width:100%;accent-color:#C8A96A}
+  .calc output{font-variant-numeric:tabular-nums;text-align:right;color:var(--cream)}
+  .seg{display:inline-flex;border:1px solid var(--line);border-radius:999px;padding:3px;gap:3px}
+  .seg button{background:none;border:none;color:var(--smoke);font-family:var(--sans);font-size:12px;letter-spacing:.08em;padding:8px 14px;border-radius:999px;cursor:pointer}
+  .seg button.on{background:var(--grad);color:var(--ink);font-weight:600}
+  .res{text-align:center;margin-top:10px;padding-top:20px;border-top:1px solid var(--line)}
+  .res span{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mauve)}
+  .res b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(44px,7vw,64px);color:var(--gold2);line-height:1.15}
+  .nota{font-size:12px;color:var(--mauve);text-align:center;margin-top:8px}
+  .ventajas{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;max-width:1000px;margin:0 auto}
+  .ventaja{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:18px;background:rgba(27,18,25,.6);font-size:14.5px;color:var(--smoke)}
+  .ventaja::before{content:"∞";font-family:var(--serif);color:var(--gold);font-size:20px;line-height:1}
+  .faq{max-width:760px;margin:0 auto}
+  .faq details{border-bottom:1px solid var(--line);padding:16px 0}
+  .faq summary{cursor:pointer;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:12px}
+  .faq summary::after{content:"+";color:var(--gold);font-size:20px;line-height:1}
+  .faq details[open] summary::after{content:"–"}
+  .faq p{color:var(--smoke);font-size:14.5px;margin-top:8px}
+  .final{text-align:center}
+  .final p{color:var(--smoke);font-size:17px;margin:-20px 0 28px}
+  footer{border-top:1px solid var(--line);padding:34px 0;text-align:center;color:var(--mauve);font-size:12px}
+  footer a{margin:0 8px}
+  /* Unirse y panel */
+  .ov{position:fixed;inset:0;z-index:150;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(6,5,7,.86);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .ov.open{display:flex}
+  .card{width:100%;max-width:460px;max-height:92vh;overflow-y:auto;background:linear-gradient(165deg,#241820,#0D0B0F);border:1px solid rgba(200,169,106,.25);border-radius:14px;padding:30px 28px}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:30px;margin:8px 0 10px}
+  .card p{color:var(--smoke);font-size:14.5px}
+  .card .x{float:right;background:none;border:none;color:var(--mauve);font-size:26px;cursor:pointer;line-height:1;margin:-6px -4px 0 0}
+  .campo{margin:18px 0 12px}
+  .campo label{display:block;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mauve);margin-bottom:6px}
+  .campo input{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);border-radius:8px;padding:12px 13px;color:var(--cream);font-family:var(--sans);font-size:15px}
+  .campo input:focus{outline:none;border-color:var(--gold)}
+  .chk{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;color:var(--smoke);margin:14px 0 18px;cursor:pointer}
+  .chk input{margin-top:3px;accent-color:#C8A96A;width:17px;height:17px;flex:none}
+  .msg{font-size:13px;margin-top:12px;min-height:1px}.msg.err{color:#E0857C}
+  #panel{display:none;padding:56px 0 30px}
+  #panel.on{display:block}
+  .pan-cab{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .pan-cab h2{font-family:var(--serif);font-weight:300;font-size:clamp(32px,5vw,44px)}
+  .pan-cab .pct{font-family:var(--serif);font-size:24px;color:var(--gold2)}
+  .aviso{border:1px solid rgba(232,168,74,.35);background:rgba(232,168,74,.08);color:#E8A84A;border-radius:12px;padding:12px 16px;font-size:14px;margin-bottom:16px}
+  .grid2{display:grid;grid-template-columns:1.4fr 1fr;gap:16px}
+  .caja{border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--plum);min-width:0}
+  .caja h4{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mauve);font-weight:500;margin-bottom:10px}
+  .copia{display:flex;gap:8px;align-items:center;border:1px solid rgba(200,169,106,.3);border-radius:10px;padding:8px 8px 8px 12px;background:rgba(0,0,0,.25)}
+  .copia code{flex:1;min-width:0;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--gold2);word-break:break-all}
+  .copia button{flex:none;background:none;border:1px solid rgba(200,169,106,.35);border-radius:8px;color:var(--gold);padding:7px 12px;font-family:var(--sans);font-size:12px;cursor:pointer}
+  .compartir{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .compartir a{font-size:12px;border:1px solid var(--line);border-radius:999px;padding:7px 14px;color:var(--smoke)}
+  .compartir a:hover{border-color:var(--gold);color:var(--gold)}
+  .qr{display:flex;gap:16px;align-items:center}
+  .qr .im{width:132px;height:132px;flex:none;background:#F9F5EE;border-radius:10px;padding:8px}
+  .qr .im svg{width:100%;height:100%;display:block}
+  .cifras{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0}
+  .cifra{border:1px solid var(--line);border-radius:14px;padding:14px;background:var(--plum)}
+  .cifra span{font-size:11px;color:var(--mauve);letter-spacing:.06em}
+  .cifra b{display:block;font-size:22px;font-weight:400;color:var(--cream);font-variant-numeric:tabular-nums;margin-top:2px}
+  .kit p{font-size:14px;color:var(--smoke);border-left:2px solid rgba(200,169,106,.4);padding:6px 0 6px 12px;margin:10px 0 6px}
+  .ventas{width:100%;border-collapse:collapse;font-size:14px}
+  .ventas td{padding:10px 8px;border-top:1px solid rgba(200,169,106,.1);color:var(--smoke);vertical-align:top}
+  .ventas td.r{text-align:right;color:var(--cream);white-space:nowrap}
+  .est{font-size:11px;letter-spacing:.06em;border-radius:999px;padding:2px 9px;border:1px solid}
+  .est.pendiente{color:#E8A84A;border-color:rgba(232,168,74,.4)}.est.confirmada,.est.pagada{color:#9BC8A2;border-color:rgba(155,200,162,.4)}.est.anulada{color:var(--mauve);border-color:var(--line)}
+  @media(max-width:800px){.pasos,.tipos,.grid2{grid-template-columns:1fr}.cifras{grid-template-columns:repeat(2,1fr)}.calc .fila{grid-template-columns:1fr;gap:6px}.calc output{text-align:left}}
+  @media(max-width:520px){.stats{grid-template-columns:1fr}.qr{flex-direction:column;align-items:flex-start}}
+  [dir=rtl] .calc output{text-align:left}
+</style>
+<link rel="stylesheet" href="movil.css?v=1" />
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#8E723F"/><stop offset="42%" stop-color="#F3E0BC"/><stop offset="72%" stop-color="#C9A96E"/><stop offset="100%" stop-color="#9C8050"/></linearGradient></defs></svg>
+
+<header><div class="wrap nav">
+  <a href="index.html" class="brand"><svg class="inf" width="34" height="17" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>Babyloon</a>
+  <div class="nav-right">
+    <a class="lk" href="boutique.html" data-i18n="nav_boutique">Boutique</a>
+  </div>
+</div></header>
+
+<!-- El panel de quien ya es afiliado (se enseña al entrar) -->
+<section id="panel"><div class="wrap">
+  <div class="pan-cab">
+    <div><span class="eyebrow" data-i18n="gn_eyebrow">Programa de afiliados</span><h2 data-i18n="gn_panel_t">Tu panel de afiliado</h2></div>
+    <div class="pct" id="pPct"></div>
+  </div>
+  <div id="pAvisos"></div>
+  <div class="grid2">
+    <div class="caja">
+      <h4 data-i18n="gn_tu_enlace">Tu enlace</h4>
+      <div class="copia"><code id="pEnlace"></code><button type="button" data-copiar="pEnlace" data-i18n="gn_copiar">Copiar</button></div>
+      <div class="compartir" id="pCompartir"></div>
+      <h4 style="margin-top:22px" data-i18n="gn_web">Para tu web</h4>
+      <p style="font-size:13px;color:var(--smoke);margin-bottom:8px" data-i18n="gn_web_sub">Pega este código en tu página y la Boutique aparecerá dentro.</p>
+      <div class="copia"><code id="pWeb"></code><button type="button" data-copiar="pWeb" data-i18n="gn_copiar">Copiar</button></div>
+    </div>
+    <div class="caja">
+      <h4 data-i18n="gn_qr">Tu código QR</h4>
+      <div class="qr"><div class="im" id="pQr"></div><p style="font-size:13.5px;color:var(--smoke)" data-i18n="gn_qr_sub">Para tu salón, tus tarjetas o tus historias.</p></div>
+    </div>
+  </div>
+  <div class="cifras">
+    <div class="cifra"><span data-i18n="gn_visitas">Visitas (30 días)</span><b id="cVis">0</b></div>
+    <div class="cifra"><span data-i18n="gn_ventas">Ventas</span><b id="cVen">0</b></div>
+    <div class="cifra"><span data-i18n="gn_pendiente">Pendiente</span><b id="cPen">0</b></div>
+    <div class="cifra"><span data-i18n="gn_ganado">Ganado</span><b id="cGan">0</b></div>
+  </div>
+  <div class="grid2">
+    <div class="caja"><h4 data-i18n="gn_ultimas">Últimas ventas</h4><div id="pVentas"></div></div>
+    <div class="caja kit"><h4 data-i18n="gn_kit_t">Textos para tus redes</h4><div id="pKit"></div></div>
+  </div>
+</div></section>
+
+<section class="hero" id="portada"><div class="wrap">
+  <span class="eyebrow" data-i18n="gn_eyebrow">Programa de afiliados</span>
+  <h1><span data-i18n="gn_h1a">Tus redes,</span><br><span class="g" data-i18n="gn_h1b">tu Boutique.</span></h1>
+  <p class="sub" data-i18n="gn_sub">Comparte tu enlace de la Boutique Babyloon y gana con cada compra de tu comunidad. Sin inversión, sin stock y sin envíos.</p>
+  <div class="ctas">
+    <button class="btn btn-gold" type="button" data-unirme data-i18n="gn_cta">Unirme al programa</button>
+    <a class="btn btn-ghost" href="#como" data-i18n="gn_cta2">Cómo funciona</a>
+  </div>
+  <div class="stats">
+    <div class="stat"><b data-i18n="gn_s2v">hasta 10 %</b><span data-i18n="gn_s2">de comisión</span></div>
+    <div class="stat"><b data-i18n="gn_s1v">30 días</b><span data-i18n="gn_s1">para que la compra cuente</span></div>
+    <div class="stat"><b data-i18n="gn_s3v">0 €</b><span data-i18n="gn_s3">de inversión</span></div>
+  </div>
+</div></section>
+
+<section class="s" id="como"><div class="wrap">
+  <h2 class="t" data-i18n="gn_como_t">Así de fácil</h2>
+  <div class="pasos">
+    <div class="paso"><div class="n">1</div><h3 data-i18n="gn_p1t">Únete en un minuto</h3><p data-i18n="gn_p1"></p></div>
+    <div class="paso"><div class="n">2</div><h3 data-i18n="gn_p2t">Comparte tu enlace</h3><p data-i18n="gn_p2"></p></div>
+    <div class="paso"><div class="n">3</div><h3 data-i18n="gn_p3t">Gana con cada venta</h3><p data-i18n="gn_p3"></p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2 class="t" data-i18n="gn_quien_t">Dos formas de ganar</h2>
+  <div class="tipos">
+    <div class="tipo pro"><h3 data-i18n="gn_pro_t">Profesionales de la belleza</h3><div class="v" data-i18n="gn_pro_v">6 – 10 %</div><p data-i18n="gn_pro"></p></div>
+    <div class="tipo"><h3 data-i18n="gn_cli_t">Creadoras, influencers y clientas</h3><div class="v" data-i18n="gn_cli_v">4 %</div><p data-i18n="gn_cli"></p></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2 class="t" data-i18n="gn_calc_t">¿Cuánto podrías ganar?</h2>
+  <div class="calc">
+    <div class="fila"><label data-i18n="gn_calc_tipo">Soy</label>
+      <div class="seg" id="calcTipo"><button type="button" class="on" data-p="6" data-i18n="gn_pro_t">Profesional</button><button type="button" data-p="4" data-i18n="gn_cli_t">Creadora</button></div><span></span></div>
+    <div class="fila"><label for="calcSeg" data-i18n="gn_calc_seg">Seguidores</label><input type="range" id="calcSeg" min="0" max="100" value="55" /><output id="oSeg"></output></div>
+    <div class="fila"><label for="calcTic" data-i18n="gn_calc_tic">Compra media</label><input type="range" id="calcTic" min="15" max="150" step="5" value="45" /><output id="oTic"></output></div>
+    <div class="res"><span data-i18n="gn_calc_res">Al mes, aproximadamente</span><b id="oRes"></b></div>
+    <p class="nota" data-i18n="gn_calc_nota"></p>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2 class="t" data-i18n="gn_ventajas_t">Todo lo que necesitas</h2>
+  <div class="ventajas">
+    <div class="ventaja" data-i18n="gn_v1"></div><div class="ventaja" data-i18n="gn_v2"></div><div class="ventaja" data-i18n="gn_v3"></div>
+    <div class="ventaja" data-i18n="gn_v4"></div><div class="ventaja" data-i18n="gn_v5"></div>
+  </div>
+</div></section>
+
+<section class="s"><div class="wrap">
+  <h2 class="t" data-i18n="gn_faq_t">Preguntas frecuentes</h2>
+  <div class="faq">
+    <details><summary data-i18n="gn_q1"></summary><p data-i18n="gn_a1"></p></details>
+    <details><summary data-i18n="gn_q2"></summary><p data-i18n="gn_a2"></p></details>
+    <details><summary data-i18n="gn_q3"></summary><p data-i18n="gn_a3"></p></details>
+    <details><summary data-i18n="gn_q4"></summary><p data-i18n="gn_a4"></p></details>
+  </div>
+</div></section>
+
+<section class="s final"><div class="wrap">
+  <h2 class="t" data-i18n="gn_final_t">Empieza hoy</h2>
+  <p data-i18n="gn_final"></p>
+  <button class="btn btn-gold" type="button" data-unirme data-i18n="gn_cta">Unirme al programa</button>
+  <p style="margin-top:22px;font-size:13px"><a href="afiliadas.html" data-i18n="gn_cond">Condiciones del programa</a></p>
+</div></section>
+
+<footer><div class="wrap">© 2026 Babyloon · <a href="terminos.html">Términos</a> · <a href="privacidad.html">Privacidad</a> · <a href="afiliadas.html" data-i18n="gn_cond">Condiciones del programa</a> · <a href="boutique.html" data-i18n="nav_boutique">Boutique</a></div></footer>
+
+<!-- Unirse -->
+<div class="ov" id="ovUnir" role="dialog" aria-modal="true"><div class="card">
+  <button class="x" type="button" data-cerrar aria-label="×">×</button>
+  <span class="eyebrow" data-i18n="gn_eyebrow">Programa de afiliados</span>
+  <h3 id="uTit" data-i18n="gn_unir_t">Únete al programa</h3>
+  <p id="uTxt"></p>
+  <div class="campo"><label for="uCod" data-i18n="gn_codigo">Elige tu código (opcional)</label>
+    <input id="uCod" maxlength="30" autocomplete="off" placeholder="tu-nombre" /></div>
+  <label class="chk"><input type="checkbox" id="uAcepto" /><span><span data-i18n="gn_acepto">He leído y acepto las condiciones del programa</span> · <a href="afiliadas.html" target="_blank" rel="noopener" data-i18n="gn_cond">Condiciones del programa</a></span></label>
+  <button class="btn btn-gold" style="width:100%" type="button" id="uGo" disabled data-i18n="gn_unirme">Unirme</button>
+  <div class="msg" id="uMsg"></div>
+</div></div>
+
+<script src="supabase-js-2.117.1.min.js"></script>
+<script src="afiliada.js?v=1"></script>
+<script src="conexion.js?v=1"></script>
+<script>
+  const SUPABASE_URL = "https://qphatjblvojnfyghwmjy.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwaGF0amJsdm9qbmZ5Z2h3bWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3NTUyNTksImV4cCI6MjA5NDMzMTI1OX0.fd_maoPBLGKAGHqOcsmcAKWbTl_a0962TpV57f7u0ik";
+  const sb = window.__sbClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.__sbClient = sb;
+</script>
+<script src="i18n.js?v=10"></script>
+<script src="i18n-auth.js?v=1"></script>
+<script src="i18n-auth-extra.js?v=2"></script>
+<script src="i18n-aceptacion.js?v=1"></script>
+<script src="i18n-nav-gana.js?v=1"></script>
+<script src="i18n-gana.js?v=1"></script>
+<script src="auth.js?v=5"></script>
+<script src="aceptacion.js?v=1"></script>
+<script src="qr.js"></script>
+<script src="cookies.js?v=2"></script>
+<script src="presencia.js?v=2"></script>
+<script>
+(function () {
+  'use strict';
+  var T = function (k) { return (window.BBL && BBL.t) ? BBL.t(k) : k; };
+  var $ = function (id) { return document.getElementById(id); };
+  var lang = function () { return (window.BBL && BBL.lang) || 'es'; };
+  var K_SEGUIR = 'bbl_gana_seguir';   // volver de Google con la intención de unirse
+  var ESTADO = null;                   // {soyPro, d}
+
+  function fmtNum(n) { try { return new Intl.NumberFormat(lang()).format(n); } catch (_) { return String(n); } }
+  function fmtEur(n, mon) {
+    try { return new Intl.NumberFormat(lang(), { style: 'currency', currency: mon || 'EUR', maximumFractionDigits: n >= 100 ? 0 : 2 }).format(n); }
+    catch (_) { return (Math.round(n * 100) / 100) + ' ' + (mon || 'EUR'); }
+  }
+  function fecha(v) { var d = new Date(v); return isNaN(d) ? '' : d.toLocaleDateString(lang()); }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]; }); }
+
+  /* ── Calculadora ─────────────────────────────────────────────────── */
+  var pct = 6;
+  function seguidores() { var v = +$('calcSeg').value; return Math.round(Math.pow(10, 3 + v / 100 * 3) / 100) * 100; } // 1.000 → 1.000.000
+  function calc() {
+    var s = seguidores(), tic = +$('calcTic').value;
+    $('oSeg').textContent = fmtNum(s);
+    $('oTic').textContent = fmtEur(tic);
+    var gan = s * 0.01 * 0.03 * tic * pct / 100;
+    $('oRes').textContent = pct === 4 ? fmtNum(Math.round(gan)) + ' ' + T('gn_pts') : fmtEur(gan);
+  }
+  $('calcSeg').addEventListener('input', calc);
+  $('calcTic').addEventListener('input', calc);
+  document.querySelectorAll('#calcTipo button').forEach(function (b) {
+    b.addEventListener('click', function () {
+      document.querySelectorAll('#calcTipo button').forEach(function (x) { x.classList.toggle('on', x === b); });
+      pct = +b.getAttribute('data-p'); calc();
+    });
+  });
+  document.addEventListener('bbl:lang', function () { calc(); if (ESTADO) pintarPanel(); });
+
+  /* ── Quién es y en qué punto está ───────────────────────────────────
+     Una cuenta, una afiliación. Se pregunta primero por la afiliación
+     (sirve a cualquiera) y después si es profesional: si lo es, cobra
+     como profesional; si no, en puntos. Lo decide el servidor. */
+  async function rpc(fn, args) {
+    var r = await sb.rpc(fn, args || {});
+    if (r.error) throw r.error;
+    return r.data;
+  }
+  async function cargarEstado() {
+    var cli = await rpc('mi_afiliacion_clienta');
+    if (!cli || cli.ok !== true) return null;
+    var pro = null;
+    try { pro = await rpc('mi_afiliacion'); } catch (_) {}
+    var soyPro = !!(pro && pro.ok === true);
+    // El panel de una profesional sale de su propia función (dinero, nivel).
+    var d = soyPro ? pro : cli;
+    return { soyPro: soyPro, d: d };
+  }
+  function esAfiliadoAlDia(e) {
+    return e && e.d && e.d.afiliada === true && e.d.condiciones_version === e.d.condiciones_vigentes;
+  }
+
+  /* ── Unirse ──────────────────────────────────────────────────────── */
+  async function unirme() {
+    var s = await (window.BBLAuth ? BBLAuth.sesion() : null);
+    if (!s) {
+      try { localStorage.setItem(K_SEGUIR, '1'); } catch (_) {}
+      BBLAuth.abrir({ modo: 'entrar', rol: 'cliente', titulo: T('gn_entrar_t'), sub: T('gn_entrar_sub'),
+                      alEntrar: function () { return continuar(); } });
+      return;
+    }
+    await continuar();
+  }
+  async function continuar() {
+    try { localStorage.removeItem(K_SEGUIR); } catch (_) {}
+    try { ESTADO = await cargarEstado(); } catch (_) { ESTADO = null; }
+    if (!ESTADO) { alertar(T('gn_err')); return; }
+    if (esAfiliadoAlDia(ESTADO)) { pintarPanel(); irAlPanel(); return; }
+    abrirUnion();
+  }
+  function abrirUnion() {
+    var d = ESTADO.d;
+    var p = d.porcentaje != null ? String(+d.porcentaje) : (ESTADO.soyPro ? '6' : '4');
+    $('uTxt').textContent = (ESTADO.soyPro ? T('gn_unir_pro') : T('gn_unir_cli')).replace('{pct}', p);
+    $('uCod').value = d.codigo || '';
+    $('uCod').disabled = !!d.codigo;
+    $('uTit').textContent = d.afiliada ? T('gn_nuevas_cond') : T('gn_unir_t');
+    $('uAcepto').checked = false; $('uGo').disabled = true; $('uMsg').textContent = '';
+    $('ovUnir').classList.add('open');
+  }
+  $('uAcepto').addEventListener('change', function () { $('uGo').disabled = !this.checked; });
+  $('uCod').addEventListener('input', function () { this.value = this.value.toLowerCase().replace(/[^a-z0-9-]/g, '').slice(0, 30); });
+  $('uGo').addEventListener('click', async function () {
+    var b = this; b.disabled = true; $('uMsg').textContent = T('gn_cargando'); $('uMsg').className = 'msg';
+    var cod = $('uCod').disabled ? null : ($('uCod').value.trim() || null);
+    try {
+      var r = await rpc(ESTADO.soyPro ? 'afiliada_alta' : 'afiliada_alta_clienta', { p_acepto: true, p_codigo: cod });
+      if (!r || r.ok !== true) {
+        $('uMsg').className = 'msg err';
+        $('uMsg').textContent = (r && /codigo/.test(r.error || '')) ? T('gn_err_codigo') : T('gn_err');
+        b.disabled = false; return;
+      }
+      ESTADO = await cargarEstado();
+      $('ovUnir').classList.remove('open');
+      pintarPanel(); irAlPanel();
+    } catch (_) {
+      $('uMsg').className = 'msg err'; $('uMsg').textContent = T('gn_err'); b.disabled = false;
+    }
+  });
+  document.querySelectorAll('[data-cerrar]').forEach(function (x) { x.addEventListener('click', function () { $('ovUnir').classList.remove('open'); }); });
+  $('ovUnir').addEventListener('click', function (e) { if (e.target === this) this.classList.remove('open'); });
+  document.querySelectorAll('[data-unirme]').forEach(function (b) { b.addEventListener('click', unirme); });
+  function alertar(s) { $('uTxt').textContent = s; $('uMsg').textContent = ''; $('ovUnir').classList.add('open'); }
+
+  /* ── El panel ────────────────────────────────────────────────────── */
+  function irAlPanel() { $('panel').classList.add('on'); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function pintarPanel() {
+    var e = ESTADO; if (!esAfiliadoAlDia(e)) return;
+    var d = e.d, enlace = d.enlace || '';
+    var p = d.porcentaje != null ? String(+d.porcentaje) : '';
+    $('pPct').textContent = p + ' %' + (e.soyPro ? '' : ' · ' + T('gn_pts'));
+    var av = '';
+    if (d.estado === 'pausada') av += '<div class="aviso">' + esc(T('gn_pausada')) + '</div>';
+    if (e.soyPro && d.cobros_activos === false) av += '<div class="aviso">' + esc(T('gn_sin_cobros')) + '</div>';
+    $('pAvisos').innerHTML = av;
+    $('pEnlace').textContent = enlace;
+    $('pWeb').textContent = d.codigo_web || '';
+    var txt = encodeURIComponent(T('gn_kit1').replace('{enlace}', enlace));
+    $('pCompartir').innerHTML =
+      '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + txt + '">WhatsApp</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(enlace) + '">Facebook</a>' +
+      '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + txt + '">X</a>' +
+      '<a target="_blank" rel="noopener" href="https://t.me/share/url?url=' + encodeURIComponent(enlace) + '">Telegram</a>' +
+      '<a target="_blank" rel="noopener" href="https://pinterest.com/pin/create/button/?url=' + encodeURIComponent(enlace) + '">Pinterest</a>';
+    try {
+      var q = qrcode(0, 'M'); q.addData(enlace); q.make();
+      $('pQr').innerHTML = q.createSvgTag({ cellSize: 4, margin: 0, scalable: true });
+    } catch (_) { $('pQr').textContent = ''; }
+    var tot = d.totales || {};
+    $('cVis').textContent = fmtNum(d.visitas_30d || 0);
+    $('cVen').textContent = fmtNum(d.ventas || 0);
+    $('cPen').textContent = fmtEur(+tot.pendiente || 0, e.soyPro ? d.moneda : 'EUR');
+    $('cGan').textContent = e.soyPro ? fmtEur((+tot.confirmada || 0) + (+tot.pagada || 0), d.moneda)
+                                     : fmtNum(+tot.puntos || 0) + ' ' + T('gn_pts');
+    var u = d.ultimas || [];
+    $('pVentas').innerHTML = !u.length ? '<p style="font-size:14px;color:var(--smoke)">' + esc(T('gn_sin')) + '</p>'
+      : '<table class="ventas">' + u.slice(0, 12).map(function (c) {
+          var et = { pendiente: 'gn_e_pend', confirmada: 'gn_e_conf', pagada: 'gn_e_pag', anulada: 'gn_e_anul' }[c.estado] || 'gn_e_pend';
+          var val = (!e.soyPro && c.puntos != null) ? fmtNum(+c.puntos) + ' ' + T('gn_pts') : fmtEur(+c.importe || 0, c.moneda);
+          return '<tr><td>' + esc(fecha(c.fecha)) + '<div style="font-size:12px;color:var(--mauve)">' + esc((c.productos || []).join(', ')) + '</div></td>' +
+                 '<td><span class="est ' + esc(c.estado) + '">' + esc(T(et)) + '</span></td><td class="r">' + esc(val) + '</td></tr>';
+        }).join('') + '</table>';
+    $('pKit').innerHTML = ['gn_kit1', 'gn_kit2'].map(function (k, i) {
+      return '<p id="kit' + i + '">' + esc(T(k).replace('{enlace}', enlace)) + '</p>' +
+             '<button type="button" class="btn btn-ghost" style="padding:7px 14px;font-size:11px" data-copiar="kit' + i + '">' + esc(T('gn_copiar')) + '</button>';
+    }).join('');
+  }
+  document.addEventListener('click', async function (ev) {
+    var b = ev.target.closest('[data-copiar]'); if (!b) return;
+    var el = $(b.getAttribute('data-copiar')); if (!el) return;
+    try { await navigator.clipboard.writeText(el.textContent); } catch (_) {
+      var r = document.createRange(); r.selectNodeContents(el); var s = getSelection(); s.removeAllRanges(); s.addRange(r);
+    }
+    var antes = b.textContent; b.textContent = T('gn_copiado'); setTimeout(function () { b.textContent = antes; }, 1600);
+  });
+
+  /* ── Arranque ────────────────────────────────────────────────────── */
+  calc();
+  (async function () {
+    var s = await (window.BBLAuth ? BBLAuth.sesion() : null);
+    if (!s) return;
+    var seguir = false; try { seguir = localStorage.getItem(K_SEGUIR) === '1'; } catch (_) {}
+    try { ESTADO = await cargarEstado(); } catch (_) { ESTADO = null; }
+    if (esAfiliadoAlDia(ESTADO)) { pintarPanel(); $('panel').classList.add('on'); }
+    else if (seguir && ESTADO) { try { localStorage.removeItem(K_SEGUIR); } catch (_) {} abrirUnion(); }
+  })();
+})();
+</script>
+</body>
+</html>
