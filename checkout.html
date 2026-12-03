@@ -278,6 +278,7 @@
 <script src="seguro.js?v=1"></script>
 <script src="https://js.stripe.com/v3/"></script>
 <script src="supabase-js-2.117.1.min.js"></script>
+<script src="afiliada.js?v=1"></script>
 <script src="conexion.js?v=1"></script>
 <!-- 35.3 · `money.js` iba al FINAL de la página y el script de arriba
      llama a `Money.mine()` en su primera línea. Resultado: el arranque
@@ -749,6 +750,12 @@
       const { error: errAc } = await sb.rpc('accept_boutique_policies',
         { p_user_id:user.id, p_order_id:null });
       if(errAc) throw errAc;
+
+      // 3-dic · Afiliadas: si la clienta llegó por el enlace de una
+      // profesional, se le dice al servidor ANTES de abrir el cobro. La
+      // comisión la calcula la base al confirmarse el pago; esto nunca
+      // para la compra (bblAfiliada.marcar no lanza).
+      if(window.bblAfiliada) await window.bblAfiliada.marcar(sb);
 
       const address=direccion();
       const items=cart.map(i=>({ product_id:i.id, variant_id:i.variant_id||null,
