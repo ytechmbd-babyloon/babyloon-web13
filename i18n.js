@@ -229,8 +229,8 @@
       var v=DICT[lang]&&DICT[lang]['cd_n_'+s];
       return v||String(n==null?'':n);
     },
-    prodName(p){return (p&&(p['name_'+lang]||p.name))||'';},
-    prodDesc(p){return (p&&(p['description_'+lang]||p.description_es||p.description))||'';},
+    prodName(p){return (p&&(p['name_'+lang]||(lang!=='es'&&p.name_en)||p.name))||'';},
+    prodDesc(p){return (p&&(p['description_'+lang]||(lang!=='es'&&p.description_en)||p.description_es||p.description))||'';},
     mountSwitcher(el){if(!el)return;
       // Montar dos veces deja dos escuchadores de click en `document`
       // por cada montaje. Con el automático de abajo eso pasaría en

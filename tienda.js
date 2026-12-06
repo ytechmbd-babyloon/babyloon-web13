@@ -109,7 +109,7 @@
     '<div class="pie"><a class="btn" target="_blank" rel="noopener" href="' + esc(enlace(categoria ? 'cat=' + encodeURIComponent(categoria) : '')) + '">' + esc(T[3]) + '</a></div>' +
     '<div class="firma"><a target="_blank" rel="noopener" href="' + esc(enlace('')) + '">babyloon.app</a></div></div>';
 
-  var campos = 'id,name,name_en,name_de,name_fr,name_pt,brand,category,price,original_price,currency,image_url,in_stock';
+  var campos = 'id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,in_stock';
   var url = API + 'boutique_products?select=' + campos +
     '&is_active=eq.true&image_url=not.is.null&in_stock=eq.true' +
     '&paises_de_venta=cs.%7B' + pais + '%7D' +

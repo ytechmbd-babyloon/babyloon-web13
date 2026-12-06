@@ -23,7 +23,7 @@
   const pais = () => (typeof state !== 'undefined' && state.country) || 'ES';
   const lang = () => BBL.lang || 'es';
   const precio = (n, cur) => (typeof fmtPrice === 'function') ? fmtPrice(n, cur || 'EUR') : (Number(n).toFixed(2) + ' €');
-  const SEL = 'id,name,name_en,name_de,name_fr,name_pt,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,description_es,description_en,description_de,description_fr,description_pt,description_sv,description_ja,description_ar,description_zh,description_ko,description_ru';
+  const SEL = 'id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,description_es,description_en,description_de,description_fr,description_pt,description_it,description_sv,description_ja,description_ar,description_zh,description_ko,description_ru';
 
   async function abrirProducto(id) {
     try {
