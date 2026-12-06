@@ -678,7 +678,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Babyloon · Boutique — <a href="envios-y-devoluciones.html" data-i18n="pb_titulo">Envíos y devoluciones</a> · <a href="index.html" data-i18n="bq_volver">volver al inicio</a> · © 2026</div>
+  <div class="wrap">Babyloon · Boutique — <a href="envios-y-devoluciones.html" data-i18n="pb_titulo">Envíos y devoluciones</a> · <a href="seguimiento.html" data-i18n="sg_h1">Sigue tu pedido</a> · <a href="index.html" data-i18n="bq_volver">volver al inicio</a> · © 2026</div>
 </footer>
 
 <!-- carrito -->
@@ -749,6 +749,7 @@
 <script src="i18n.js?v=11"></script>
 <script src="i18n-nav-gana.js?v=1"></script>
 <script src="i18n-crecimiento.js?v=2"></script>
+<script src="i18n-invitada.js?v=1"></script>
 <script src="i18n-politicas.js?v=1"></script>
 <script src="i18n-paginas.js?v=4"></script>
 <script src="i18n-masterclass.js?v=1"></script>
@@ -1222,11 +1223,11 @@ const ex=cart.find(i=>i.id===p.id);
   scrim.addEventListener('click',closeCart);
   addEventListener('keydown',e=>{if(e.key==='Escape'){closeCart();closePm();closeAuth();}});
 
-  // ── checkout (requiere sesión) → página de pago con Stripe ──
+  // ── checkout → página de pago con Stripe ──
+  // 6-dic · Sin sesión también: la página de pago ofrece comprar sin cuenta
+  // (circuito cerrado en el servidor) o entrar / crear la cuenta.
   document.getElementById('checkout').addEventListener('click',async()=>{
     if(!cart.length)return;
-    const {data}=await sb.auth.getSession();
-    if(!data.session){openAuth();return;}
     try{ if(window.BBLPresencia) BBLPresencia.evento('empezar_pago',
       {articulos: cart.reduce(function(n,i){return n+(i.qty||1);},0)}); }catch(_){}
     location.href='checkout.html';

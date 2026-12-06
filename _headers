@@ -4,7 +4,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: geolocation=(self), camera=(self), microphone=(self), payment=(self), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://js.stripe.com https://*.js.stripe.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://descargas.babyloon.app https://qphatjblvojnfyghwmjy.supabase.co wss://qphatjblvojnfyghwmjy.supabase.co https://cdn.jsdelivr.net https://api.stripe.com https://link.com https://*.link.com https://*.livekit.cloud wss://*.livekit.cloud; frame-src https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; worker-src 'self' blob:; upgrade-insecure-requests
+  Content-Security-Policy: default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://js.stripe.com https://*.js.stripe.com https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://descargas.babyloon.app https://qphatjblvojnfyghwmjy.supabase.co wss://qphatjblvojnfyghwmjy.supabase.co https://cdn.jsdelivr.net https://api.stripe.com https://link.com https://*.link.com https://*.livekit.cloud wss://*.livekit.cloud; frame-src https://challenges.cloudflare.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com; worker-src 'self' blob:; upgrade-insecure-requests
 
 # ══════════════════════════════════════════════════════════════════════
 # Por qué está escrito así
@@ -38,6 +38,8 @@
 #   js.stripe.com / api.stripe.com            el pago
 #   *.js.stripe.com · hooks.stripe.com        61.10 · lo que pide la guía de
 #   link.com · *.link.com                     seguridad de Stripe para Stripe.js:
+#   challenges.cloudflare.com                 6-dic · Turnstile (CAPTCHA gratuito de
+#                                             Cloudflare) en la compra sin cuenta
 #                                             hooks.stripe.com es la ventana del
 #                                             3D Secure —sin ella, una tarjeta
 #                                             que pide confirmación al banco no

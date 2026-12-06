@@ -668,6 +668,22 @@
     '  border:1px solid rgba(200,169,106,.3);padding:9px 16px;border-radius:22px;transition:.25s}' +
     '.bau-acceso:hover{border-color:#C8A96A;color:#C8A96A}';
 
+  /* 6-dic · «Crear mi cuenta» desde el correo de una compra sin cuenta:
+     ?registro=1&email=… abre el alta con el email ya escrito. */
+  function altaDesdeEnlace() {
+    try {
+      var q = new URLSearchParams(location.search);
+      if (q.get('registro') !== '1') return;
+      setTimeout(function () {
+        abrir({ modo: 'alta', rol: 'cliente' });
+        var em = q.get('email'), inp = document.getElementById('bauEmail');
+        if (em && inp && !inp.value) inp.value = em;
+      }, 500);
+    } catch (_) {}
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', altaDesdeEnlace);
+  else altaDesdeEnlace();
+
   if (document.readyState === 'loading')
     document.addEventListener('DOMContentLoaded', function () {
       var s = document.createElement('style'); s.textContent = CSS_ACCESO;

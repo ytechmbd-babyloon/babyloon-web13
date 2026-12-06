@@ -140,6 +140,16 @@
 <link rel="stylesheet" href="movil.css?v=1" />
 
 <link rel="stylesheet" href="estetica.css?v=2" />
+<style>
+  .ck-inv .ckg-p{color:#E8E0D5;font-size:13.5px;line-height:1.55;margin:0 0 14px}
+  .ckg-ventajas{margin-top:14px;padding:14px 16px;border:1px solid rgba(200,169,106,.22);border-radius:8px;background:rgba(200,169,106,.05)}
+  .ckg-ventajas b{display:block;color:#C8A96A;font-weight:500;font-size:13px;letter-spacing:.06em;margin-bottom:4px}
+  .ckg-ventajas span{display:block;color:#E8E0D5;font-size:12.5px;line-height:1.5}
+  .ckg-btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .ckg-btns button{flex:1 1 140px;min-width:0}
+  .btn-ghost{background:none;border:1px solid rgba(200,169,106,.35);color:#E8E0D5;font-family:inherit;font-size:12px;letter-spacing:.12em;text-transform:uppercase;padding:11px 14px;border-radius:3px;cursor:pointer}
+  .btn-ghost:hover{border-color:#C8A96A;color:#C8A96A}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -173,6 +183,22 @@
 
   <div class="wrap layout">
     <div>
+      <!-- 6-dic · Compra sin cuenta: solo se ve sin sesión. Circuito cerrado
+           en el servidor (función compra-invitada): precio base, sin puntos
+           ni descuentos de cuenta. -->
+      <div class="panel ck-inv" id="guestPanel" hidden>
+        <h2><span class="n">·</span> <span data-i18n="ckg_titulo">Compra sin cuenta</span></h2>
+        <p class="ckg-p" data-i18n="ckg_p">Puedes comprar sin registrarte. Te enviaremos la confirmación y el seguimiento a tu email.</p>
+        <div class="field full"><label data-i18n="ckg_email">Email</label><input id="fEmail" type="email" autocomplete="email" inputmode="email" placeholder="nombre@email.com"/></div>
+        <div class="ckg-ventajas">
+          <b data-i18n="ckg_v_t">Con una cuenta Babyloon ganas más</b>
+          <span data-i18n="ckg_v_p">Cashback y puntos en cada compra, descuentos de bienvenida, ventajas Privée y tus pedidos siempre a mano en la app.</span>
+          <div class="ckg-btns">
+            <button type="button" class="btn-ghost" id="ckgEntrar" data-i18n="ckg_entrar">Ya tengo cuenta</button>
+            <button type="button" class="btn-gold" id="ckgAlta" data-i18n="ckg_alta">Crear mi cuenta</button>
+          </div>
+        </div>
+      </div>
       <!-- envío -->
       <div class="panel">
         <h2><span class="n">1</span> <span data-i18n="ck_envio">Datos de envío</span></h2>
@@ -212,6 +238,7 @@
       <div class="panel" id="paymentPanel" style="display:none">
         <h2><span class="n">2</span> <span data-i18n="ck_pago">Pago</span></h2>
         <div id="payElement"></div>
+        <div id="ckCaptcha" style="margin-top:14px" hidden></div>
         <button class="btn-gold" id="payBtn" style="width:100%;margin-top:18px" disabled data-i18n="ck_pagar">Pagar</button>
         <!-- 17.A6 · Esta página no enlazaba a los términos ni a la
              privacidad. Cero enlaces, en la página donde se paga. -->
@@ -300,6 +327,32 @@
   const STRIPE_PK="pk_live_TU_CLAVE_PUBLICABLE_DE_STRIPE";
 
   const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  // 6-dic · Compra sin cuenta. La clave PÚBLICA de Turnstile (CAPTCHA gratuito
+  // de Cloudflare). Vacía = sin CAPTCHA; el servidor limita igual por email e IP.
+  const TURNSTILE_SITEKEY='';
+  let GUEST=false, GUEST_CODIGO=null;
+  async function invitada(accion, body){
+    const r=await sb.functions.invoke('compra-invitada',{ body:Object.assign({accion:accion}, body||{}) });
+    return cuerpoDe(r);
+  }
+  function captchaToken(){ try{ return (window.turnstile && TURNSTILE_SITEKEY) ? (turnstile.getResponse('#ckCaptcha')||'') : ''; }catch(_){ return ''; } }
+  function montaCaptcha(){
+    if(!TURNSTILE_SITEKEY || document.getElementById('tsScript')) return;
+    const c=document.getElementById('ckCaptcha'); if(c) c.hidden=false;
+    window.onTurnstileLoad=function(){ try{ turnstile.render('#ckCaptcha',{ sitekey:TURNSTILE_SITEKEY, theme:'dark' }); }catch(_){ } };
+    const sc=document.createElement('script'); sc.id='tsScript'; sc.async=true;
+    sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+    document.head.appendChild(sc);
+  }
+  function motivoInvitada(e){
+    return ({ email_no_valido:T('ckg_e_email','Revisa tu email: no parece válido.'),
+      faltan_datos:T('ckg_e_datos','Faltan tu nombre o tu teléfono.'),
+      demasiados_intentos:T('ckg_e_limite','Demasiados intentos seguidos. Espera un poco y vuelve a probar.'),
+      captcha:T('ckg_e_captcha','Confirma que no eres un robot y vuelve a pulsar Pagar.'),
+      compra_invitada_desactivada:T('ckg_e_off','La compra sin cuenta no está disponible ahora mismo. Entra o crea tu cuenta para comprar.'),
+      pago_no_activado:T('ck_sin_stripe','El pago con tarjeta en la web todavía no está activado. Puedes comprar desde la app.')
+    })[e] || T('ck_cobro_no_abierto','No hemos podido preparar el pago. No se ha cobrado nada.');
+  }
 
   window.__sbClient = sb;
   // 61.10 · Con la clave de ejemplo no se monta nada que vaya a fallar al
@@ -406,8 +459,20 @@
   // ── guard: sesión + carrito ──
   (async ()=>{
     const {data}=await sb.auth.getSession();
-    if(!data.session){ location.href='index.html'; return; }
-    user=data.session.user;
+    if(!data.session){
+      // 6-dic · Sin sesión ya no se echa a nadie: se compra sin cuenta.
+      GUEST=true;
+      const gp=document.getElementById('guestPanel'); if(gp) gp.hidden=false;
+      const bE=document.getElementById('ckgEntrar'), bA=document.getElementById('ckgAlta');
+      const alEntrar=function(){ location.reload(); };
+      if(bE) bE.onclick=function(){ if(window.BBLAuth) BBLAuth.abrir({modo:'entrar',rol:'cliente',alEntrar:alEntrar}); };
+      if(bA) bA.onclick=function(){ if(window.BBLAuth){ BBLAuth.abrir({modo:'alta',rol:'cliente',alEntrar:alEntrar});
+        const em=document.getElementById('fEmail'), inp=document.getElementById('bauEmail');
+        if(em && inp && em.value && !inp.value) inp.value=em.value; } };
+      try{ GUEST_CODIGO=sessionStorage.getItem('bbl_inv_codigo'); }catch(_){}
+    } else {
+      user=data.session.user;
+    }
     // La moneda de quien paga y los tipos de cambio, antes de pintar
     // ningun importe. Las dos cosas salen de las mismas fuentes que
     // usan las apps: my_currency y exchange_rates.
@@ -415,14 +480,14 @@
     CUR=m.code;
     await Money.loadFX(sb);
     if(!cart.length){ location.href='boutique.html'; return; }
-    try{
+    if(!GUEST) try{
       const {data:prof}=await sb.from('profiles').select('is_privee,display_name,nombre,telefono')
         .eq('id',user.id).maybeSingle();
       if(prof){ isPrivee=prof.is_privee===true;
         if(prof.display_name||prof.nombre) document.getElementById('fName').value=prof.display_name||prof.nombre;
         if(prof.telefono) document.getElementById('fPhone').value=prof.telefono; }
     }catch(_){}
-    try{ await loadSavedAddresses(user.id); }catch(_){}
+    if(!GUEST){ try{ await loadSavedAddresses(user.id); }catch(_){} }
     renderSummary();
     // Y en cuanto se puede, los importes de verdad: los del servidor.
     try{ await fijarTotales(); }catch(e){ console.warn('cobro_de_carrito:', e); }
@@ -430,6 +495,7 @@
     // que el servidor lo confirme, como si no se hubiera ido.
     const vuelta=new URLSearchParams(location.search);
     const cobroVuelta=vuelta.get('cobro');
+    if(GUEST && vuelta.get('codigo')) GUEST_CODIGO=vuelta.get('codigo');
     if(cobroVuelta){
       try{ history.replaceState(null,'',location.pathname); }catch(_){}
       const msg=document.getElementById('payMsg');
@@ -527,9 +593,15 @@
   async function fijarTotales(){
     const items=cart.map(i=>({ product_id:i.id, variant_id:i.variant_id||null,
       quantity:i.qty, kit:i.kit||null }));
-    const { data, error } = await sb.rpc('cobro_de_carrito',{
-      p_client_id:user.id, p_items:items,
-      p_country:(document.getElementById('fCountry')||{}).value||null });
+    let data, error;
+    if(GUEST){
+      data = await invitada('valorar',{ items:items, pais:(document.getElementById('fCountry')||{}).value||'ES' });
+      if(data && data.error && data.ok!==true && !data.n_lineas) error = new Error(motivoInvitada(data.error));
+    } else {
+      ({ data, error } = await sb.rpc('cobro_de_carrito',{
+        p_client_id:user.id, p_items:items,
+        p_country:(document.getElementById('fCountry')||{}).value||null }));
+    }
     if(error) throw error;
     if(!data || data.ok!==true) throw new Error(data&&data.error||'No se pudo valorar el carrito.');
     if(!data.n_lineas) throw new Error('Ningún producto del carrito está disponible ahora mismo.');
@@ -654,7 +726,10 @@
         fontSize:'10px', letterSpacing:'.16em' } }
   };
   document.getElementById('toPayment').addEventListener('click',async()=>{
-    const req=['fName','fPhone','fLine1','fCity','fZip'];
+    const req=GUEST ? ['fEmail','fName','fPhone','fLine1','fCity','fZip'] : ['fName','fPhone','fLine1','fCity','fZip'];
+    if(GUEST){ const em=document.getElementById('fEmail');
+      if(em && !/^[^@\s]+@[^@\s]+\.[^@\s]{2,}$/.test(em.value.trim())){ em.focus(); em.style.borderColor='#E0857C';
+        setTimeout(()=>em.style.borderColor='',1500); return; } }
     for(const id of req){ const el=document.getElementById(id);
       if(!el.value.trim()){ el.focus(); el.style.borderColor='#E0857C';
         setTimeout(()=>el.style.borderColor='',1500); return; } }
@@ -675,6 +750,7 @@
         elements.update({ amount:aMenores(TOT,CUR), currency:CUR.toLowerCase() });
       }
       document.getElementById('paymentPanel').style.display='block';
+      if(GUEST) montaCaptcha();
       document.getElementById('stepB').classList.add('on');
       document.getElementById('paymentPanel').scrollIntoView({behavior:'smooth',block:'center'});
       btn.textContent='✓ '+T('ck_pago_preparado','Pago preparado');
@@ -747,6 +823,7 @@
       const { error: errForm } = await elements.submit();
       if(errForm) throw errForm;
 
+      if(GUEST){ await pagarComoInvitada(); return; }
       // Se registra ANTES de cobrar: si se cobra, consta qué se aceptó.
       const { error: errAc } = await sb.rpc('accept_boutique_policies',
         { p_user_id:user.id, p_order_id:null });
@@ -814,6 +891,62 @@
     }
   });
 
+  // ── 6-dic · Pagar sin cuenta ─────────────────────────────────────────
+  //  El servidor (compra-invitada) valora, abre el cobro y crea el
+  //  PaymentIntent de ESE cobro; el pedido lo escribe el webhook de Stripe.
+  async function pagarComoInvitada(){
+    const address=direccion();
+    const items=cart.map(i=>({ product_id:i.id, variant_id:i.variant_id||null, quantity:i.qty }));
+    const email=val('fEmail');
+    const firma=JSON.stringify({address, items, email});
+    if(!COBRO || COBRO.firma!==firma){
+      const d=await invitada('pagar',{ email:email, nombre:address.name, telefono:address.phone,
+        items:items, direccion:address, idioma:(BBL.lang||'es'), captcha:captchaToken() });
+      if(!d || d.ok!==true || !d.client_secret){
+        try{ if(window.turnstile && TURNSTILE_SITEKEY) turnstile.reset('#ckCaptcha'); }catch(_){}
+        throw new Error(motivoInvitada(d && d.error));
+      }
+      GUEST_CODIGO=d.codigo; try{ sessionStorage.setItem('bbl_inv_codigo', d.codigo); }catch(_){}
+      COBRO={ id:d.cobro_id, total:Number(d.total), moneda:String(d.moneda||CUR).toUpperCase(),
+              menor:Number(d.importe_menor), firma, secreto:d.client_secret };
+      const cambia = COBRO.moneda!==String(CUR).toUpperCase() || Math.abs(COBRO.total-TOT)>0.004;
+      CUR=COBRO.moneda; TOT=COBRO.total;
+      if(d.subtotal!=null) SUB=Number(d.subtotal)||0;
+      SHIP=Number(d.envio)||0; DISC=0; TOTAL_FIJADO=true; renderSummary();
+      if(cambia){
+        elements.update({ amount:COBRO.menor, currency:COBRO.moneda.toLowerCase() });
+        throw new Error(T('ck_total_cambio',
+          'El total ha cambiado con la dirección de envío. No se ha cobrado nada: revísalo y vuelve a pulsar el botón de pago.'));
+      }
+    }
+    const { error, paymentIntent } = await stripe.confirmPayment({
+      elements, clientSecret:COBRO.secreto, redirect:'if_required',
+      confirmParams:{ receipt_email:email, return_url: location.origin+location.pathname+
+        '?cobro='+encodeURIComponent(COBRO.id)+'&codigo='+encodeURIComponent(GUEST_CODIGO||'') } });
+    if(error) throw error;
+    if(!paymentIntent || (paymentIntent.status!=='succeeded' && paymentIntent.status!=='processing')){
+      throw new Error(T('ck_no_completado','El pago no se completó y no se ha cobrado nada. Puedes intentarlo de nuevo.'));
+    }
+    await terminar(COBRO.id);
+  }
+  // Al terminar sin cuenta: el código, el enlace de seguimiento y la invitación a registrarse.
+  function pintaFinInvitada(){
+    const v=document.getElementById('doneView'); if(!v || document.getElementById('doneInv')) return;
+    const caja=document.createElement('div'); caja.id='doneInv'; caja.className='ckg-ventajas'; caja.style.margin='18px auto';
+    caja.style.maxWidth='440px'; caja.style.textAlign='left';
+    const cod=GUEST_CODIGO||'';
+    caja.innerHTML='<b>'+esc(T('ckg_fin_t','Guarda tu código de pedido'))+'</b>'+
+      '<span style="font-size:20px;letter-spacing:.08em;color:#F9F5EE;margin:6px 0">'+esc(cod)+'</span>'+
+      '<span>'+esc(T('ckg_fin_p','Te lo hemos enviado por email. Con él y tu email puedes seguir tu pedido en la web o preguntárselo a Baby.'))+'</span>'+
+      '<div class="ckg-btns"><a class="btn-ghost" style="text-align:center;text-decoration:none" href="seguimiento.html?c='+encodeURIComponent(cod)+'">'+
+      esc(T('ckg_seguir','Seguir mi pedido'))+'</a><button type="button" class="btn-gold" id="ckgAlta2">'+esc(T('ckg_alta','Crear mi cuenta'))+'</button></div>';
+    const oid=document.getElementById('doneOid'); (oid||v).after(caja);
+    const b=document.getElementById('ckgAlta2');
+    if(b) b.onclick=function(){ if(window.BBLAuth){ BBLAuth.abrir({modo:'alta',rol:'cliente'});
+      const inp=document.getElementById('bauEmail'); const em=val('fEmail'); if(inp && em && !inp.value) inp.value=em; } };
+    try{ sessionStorage.removeItem('bbl_inv_codigo'); }catch(_){}
+  }
+
   // ── esperar a que el servidor confirme el pago ──
   //  El pedido lo escribe el webhook de Stripe, no esta página. Se pregunta
   //  por el cobro hasta que deja de estar pendiente (suelen ser segundos).
@@ -821,7 +954,9 @@
     const fin=Date.now()+30000; let ult=null;
     while(Date.now()<fin){
       try{
-        const { data }=await sb.rpc('estado_de_mi_cobro',{ p_cobro:cobroId });
+        const { data }= GUEST
+          ? { data: await invitada('estado',{ cobro_id:cobroId, codigo:GUEST_CODIGO||'' }) }
+          : await sb.rpc('estado_de_mi_cobro',{ p_cobro:cobroId });
         if(data){ ult=data; if(data.estado && data.estado!=='pendiente') return data; }
       }catch(_){}
       await new Promise(r=>setTimeout(r,1500));
@@ -841,6 +976,7 @@
     }
     // Cobrado: el carrito se vacía para no pagarlo dos veces.
     try{ localStorage.removeItem('bbl_cart'); }catch(_){}
+    if(GUEST) pintaFinInvitada();
     const tit=document.getElementById('doneTit'), txt=document.getElementById('doneTxt');
     const oid=document.getElementById('doneOid');
     if(estado==='pagado'){
@@ -876,6 +1012,7 @@
 <script src="i18n-direccion.js?v=1"></script>
 <script src="i18n-paginas.js?v=4"></script>
 <script src="i18n-crecimiento.js?v=2"></script>
+<script src="i18n-invitada.js?v=1"></script>
 <script src="i18n-politicas.js?v=1"></script>
 <script src="i18n-seguridad.js?v=1"></script>
 <script src="i18n-cobro.js?v=1"></script>
@@ -910,7 +1047,7 @@
   document.addEventListener('bbl:lang', pinta);
 })();
 </script>
-<script src="auth.js?v=5"></script>
+<script src="auth.js?v=6"></script>
 <script src="i18n-aceptacion.js?v=1"></script>
 <script src="aceptacion.js?v=1"></script>
 </body>
