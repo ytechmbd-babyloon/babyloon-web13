@@ -1230,7 +1230,8 @@ const ex=cart.find(i=>i.id===p.id);
     if(!cart.length)return;
     try{ if(window.BBLPresencia) BBLPresencia.evento('empezar_pago',
       {articulos: cart.reduce(function(n,i){return n+(i.qty||1);},0)}); }catch(_){}
-    location.href='checkout.html';
+    // 6-dic · En modo mínimo la visita viaja en la dirección hasta el pago.
+    location.href=(window.BBLPresencia && BBLPresencia.enlace) ? BBLPresencia.enlace('checkout.html') : 'checkout.html';
   });
 
   // ── auth ──

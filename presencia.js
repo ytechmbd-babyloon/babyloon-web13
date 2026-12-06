@@ -121,6 +121,13 @@
   }
 
   var EN_MEMORIA = null;   // identificador de quien rechazó, o de modo privado
+  // 6-dic · En modo mínimo la visita no se guarda en el disco, así que entre
+  // la Boutique y el pago viaja en la dirección (?bbl_s=…). Así una compra
+  // se atribuye a la campaña que la trajo sin escribir nada en el dispositivo.
+  try {
+    var heredada = new URLSearchParams(location.search).get('bbl_s');
+    if (heredada && /^[0-9a-z]{16,40}$/i.test(heredada)) EN_MEMORIA = heredada;
+  } catch (_) {}
 
   function sesion() {
     // Rechazado: nada en el disco del visitante. Dura lo que dura la página.
@@ -374,6 +381,12 @@
   // ── Para el resto de la web ────────────────────────────────────────
   window.BBLPresencia = {
     sesion : function () { return SES; },
+    /** 6-dic · Para enlazar a otra página de la web sin perder la visita en
+        modo mínimo: añade ?bbl_s=… solo cuando no hay nada guardado. */
+    enlace : function (url) {
+      if (!rechazado()) return url;
+      return url + (url.indexOf('?') === -1 ? '?' : '&') + 'bbl_s=' + encodeURIComponent(SES);
+    },
     modo   : function () {
       return aceptado() ? 'completo' : 'minimo';
     },
