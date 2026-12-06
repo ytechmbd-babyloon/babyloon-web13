@@ -470,6 +470,7 @@
       document.getElementById('sumDiscLbl').textContent =
         DISC_TIPO==='welcome' ? T('ck_dto_bienvenida','Descuento de bienvenida')
         : DISC_TIPO==='privee' ? T('ck_dto_privee','Descuento Privée')
+        : DISC_TIPO==='kit' ? T('bc_dto_kit','Descuento de kit')
         : T('ck_descuento','Descuento');
       document.getElementById('sumDisc').textContent='−'+fmt(DISC);}
     document.getElementById('sumTotal').textContent=fmt(TOT);
@@ -525,7 +526,7 @@
   // y cuántas unidades; el precio, el envío y el descuento los pone él.
   async function fijarTotales(){
     const items=cart.map(i=>({ product_id:i.id, variant_id:i.variant_id||null,
-      quantity:i.qty }));
+      quantity:i.qty, kit:i.kit||null }));
     const { data, error } = await sb.rpc('cobro_de_carrito',{
       p_client_id:user.id, p_items:items,
       p_country:(document.getElementById('fCountry')||{}).value||null });
@@ -759,7 +760,7 @@
 
       const address=direccion();
       const items=cart.map(i=>({ product_id:i.id, variant_id:i.variant_id||null,
-        quantity:i.qty }));
+        quantity:i.qty, kit:i.kit||null }));
       const firma=JSON.stringify({address, items});
       if(!COBRO || COBRO.firma!==firma){
         // El cobro: lo que hay que pagar, valorado por el servidor.
@@ -874,6 +875,7 @@
 <script src="direccion.js?v=3"></script>
 <script src="i18n-direccion.js?v=1"></script>
 <script src="i18n-paginas.js?v=4"></script>
+<script src="i18n-crecimiento.js?v=1"></script>
 <script src="i18n-politicas.js?v=1"></script>
 <script src="i18n-seguridad.js?v=1"></script>
 <script src="i18n-cobro.js?v=1"></script>
