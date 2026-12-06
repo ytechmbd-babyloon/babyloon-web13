@@ -456,8 +456,44 @@
   let cart=loadCart();
   let isPrivee=false, elements=null, clientSecret=null, user=null;
 
+  // 6-dic · Llega desde la versión web de la app (iPhone), que no puede
+  // abrir Stripe: ?desde_app=<base64url de [{p,q,v,o,k}]>. Solo trae qué
+  // producto y cuántas unidades; nombre, foto y precio se leen aquí y el
+  // importe final lo vuelve a poner el servidor (cobro_de_carrito).
+  async function cargarDesdeApp(){
+    let crudo=null;
+    try{ crudo=new URLSearchParams(location.search).get('desde_app'); }catch(_){}
+    if(!crudo) return;
+    try{
+      const b64=crudo.replace(/-/g,'+').replace(/_/g,'/');
+      const txt=decodeURIComponent(escape(atob(b64+'==='.slice((b64.length+3)%4))));
+      const lista=(JSON.parse(txt)||[]).filter(function(x){
+        return x && typeof x.p==='string' && /^[0-9a-f-]{36}$/i.test(x.p); }).slice(0,50);
+      if(!lista.length) return;
+      const ids=[...new Set(lista.map(function(x){return x.p;}))];
+      const {data:prods}=await sb.from('boutique_products').select('id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,price,currency,image_url').in('id',ids).eq('is_active',true);
+      const conVar=lista.some(function(x){return x.v||x.o;});
+      let vars=[];
+      if(conVar){ const r=await sb.from('product_variants')
+          .select('id,product_id,supplier_vid,option_value').in('product_id',ids); vars=r.data||[]; }
+      const nuevo=[];
+      lista.forEach(function(x){
+        const p=(prods||[]).find(function(q){return q.id===x.p;}); if(!p) return;
+        const v=vars.find(function(w){return w.product_id===x.p &&
+          ((x.v && w.supplier_vid===x.v) || (x.o && w.option_value===x.o));});
+        const nombre=(window.BBL&&BBL.prodName)?BBL.prodName(p):(p.name||'');
+        nuevo.push({ id:p.id, variant_id:v?v.id:null, name:nombre+(x.o?(' · '+x.o):''),
+          price:p.price, currency:p.currency||'EUR', image_url:p.image_url,
+          qty:Math.max(1,Math.min(99,parseInt(x.q,10)||1)), kit:x.k||undefined });
+      });
+      if(nuevo.length){ localStorage.setItem('bbl_cart',JSON.stringify(nuevo)); cart=loadCart(); }
+    }catch(e){ console.warn('desde_app:',e); }
+    try{ history.replaceState(null,'',location.pathname); }catch(_){}
+  }
+
   // ── guard: sesión + carrito ──
   (async ()=>{
+    await cargarDesdeApp();
     const {data}=await sb.auth.getSession();
     if(!data.session){
       // 6-dic · Sin sesión ya no se echa a nadie: se compra sin cuenta.
