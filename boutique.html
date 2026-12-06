@@ -1093,6 +1093,9 @@
     pintaFoto(0);
   }
   function openProduct(p){if(!p)return;pmCurrent=p;
+    // 6-dic · peldaño del embudo: ficha vista (para el laboratorio)
+    try{ if(window.BBLPresencia) BBLPresencia.evento('ver_producto',{producto:p.id}); }catch(_){}
+   
     montaGaleria(p);
     document.getElementById('pmBrand').textContent=p.brand||BBL.t('by_babyloon');
     document.getElementById('pmName').textContent=BBL.prodName(p);
