@@ -95,9 +95,16 @@
     } catch (_) {}
     return false;
   }
-  /* La regla, en una línea: sin consentimiento y sin cuenta, no sale
-     nada de este navegador. */
-  function puedeMandar() { return aceptado() || haySesion(); }
+  /* 6-dic · MEDIR SIN GUARDAR NADA.
+     La regla anterior («sin consentimiento y sin cuenta, no sale nada»)
+     dejó la web sin una sola visita medida: casi nadie acepta el banner.
+     Lo que pide consentimiento es GUARDAR o LEER algo en el dispositivo
+     (cookies, localStorage, huella). Sin aceptar, ahora se cuenta en modo
+     mínimo: un identificador que solo vive en la memoria de esta página
+     (se pierde al cambiar de página), sin dispositivo ni navegador, y con
+     el origen leído de la propia dirección (utm) y del referrer. Nada se
+     escribe en el disco. Con el banner aceptado, la medición es completa. */
+  function puedeMandar() { return true; }
 
   // ── Identificador de la visita ─────────────────────────────────────
   function nuevoId() {
@@ -154,9 +161,8 @@
 
   // ── De dónde llegó, una sola vez por visita ────────────────────────
   function origen() {
-    if (rechazado()) return { referrer: '', utm: {} };
-
-    try {
+    var guardar = !rechazado();   // 6-dic · sin aceptar, se lee pero no se guarda
+    if (guardar) try {
       var guardado = localStorage.getItem(K_ORIGEN);
       if (guardado) return JSON.parse(guardado);
     } catch (_) {}
@@ -178,7 +184,7 @@
     } catch (_) {}
 
     var o = { referrer: ref, utm: utm };
-    try { localStorage.setItem(K_ORIGEN, JSON.stringify(o)); } catch (_) {}
+    if (guardar) try { localStorage.setItem(K_ORIGEN, JSON.stringify(o)); } catch (_) {}
     return o;
   }
 
@@ -190,6 +196,7 @@
   }
 
   function pais() {
+    if (rechazado()) return null;   // 6-dic · modo mínimo: el país lo pone la red
     // Solo una pista, por si la red no dice nada: sale del idioma del
     // navegador. El servidor prefiere el país real si lo tiene.
     try {
@@ -200,6 +207,7 @@
   }
 
   function ciudad() {
+    if (rechazado()) return null;   // 6-dic · modo mínimo: sin pistas del navegador
     try {
       var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
       return tz.split('/').pop().replace(/_/g, ' ').slice(0, 80) || null;
@@ -263,7 +271,9 @@
     // latido viaja con la sesión iniciada y el servidor sabe quién es.
     var sb = window.__sbClient || window.sbClient || null;
     if (sb && typeof sb.rpc === 'function') {
-      try { sb.rpc('latido', body); return; } catch (_) {}
+      // 6-dic · `rpc()` de supabase-js no sale hasta que alguien lo espera:
+      // sin el `.then` este latido nunca llegaba al servidor.
+      try { sb.rpc('latido', body).then(function () {}, function () {}); return; } catch (_) {}
     }
 
     try {
