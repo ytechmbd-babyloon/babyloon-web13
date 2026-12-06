@@ -39,7 +39,7 @@ export const PAISES = {
 };
 const LANGS_DESC = ['es', 'en', 'de', 'fr', 'pt', 'it', 'sv', 'ar', 'ja', 'ru', 'zh', 'ko'];
 const SIMBOLO = { EUR: '€', USD: '$', GBP: '£', SEK: 'kr' };
-const COLS = 'id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,sku,paises_de_venta,shipping_days_min,shipping_days_max,updated_at,'
+const COLS = 'id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,sku,paises_de_venta,shipping_days_min,shipping_days_max,updated_at,edicion_limitada_hasta,'
   + LANGS_DESC.map((l) => 'description_' + l).join(',') + ',description';
 
 /* ── Textos de la página (16 idiomas; los que falten, en español) ─────── */
@@ -271,7 +271,7 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
 
   if (ruta === '/sitemap-boutique.xml') return sitemapBoutique(ctx, clavePublica);
   const mf = /^\/feeds\/merchant-([a-z]{2})\.xml$/.exec(ruta);
-  if (mf) return feed(ctx, clavePublica, mf[1].toUpperCase());
+  if (mf) return feed(ctx, clavePublica, mf[1].toUpperCase(), url.searchParams.get('canal'));
 
   const [ps, fxf, cats] = await Promise.all([productos(ctx, clavePublica), tipos(ctx, clavePublica), categorias(ctx, clavePublica)]);
   if (!Array.isArray(ps)) return null;                 // sin datos: que siga la web normal
@@ -390,7 +390,14 @@ function envioXml(e, pais, moneda) {
 }
 
 /* ── Feed para Google Merchant Center / Bing / Meta / Pinterest ────────── */
-async function feed(ctx, k, pais) {
+/* 6-dic · Un mismo feed para cada red, con ?canal=meta|tiktok|pinterest|google:
+   cada enlace lleva su origen (utm_*) para saber qué red vende. Y etiquetas
+   para segmentar campañas (Performance Max, catálogos de Meta/TikTok/Pinterest):
+     custom_label_0 categoría · 1 lujo/destacado/normal · 2 edicion_limitada
+     custom_label_3 franja de precio (0-20, 20-50, 50-100, 100+ en la moneda del país) */
+const CANALES = { meta: ['meta', 'paid_social'], tiktok: ['tiktok', 'paid_social'], pinterest: ['pinterest', 'paid_social'], google: ['google', 'shopping'] };
+function franja(v) { return v < 20 ? '0-20' : v < 50 ? '20-50' : v < 100 ? '50-100' : '100+'; }
+async function feed(ctx, k, pais, canal) {
   if (!PAISES[pais]) return null;
   const { moneda, lang } = PAISES[pais];
   const [ps, fxf, cats, env] = await Promise.all([productos(ctx, k), tipos(ctx, k), categorias(ctx, k), envios(ctx, k, pais, moneda)]);
@@ -404,7 +411,15 @@ async function feed(ctx, k, pais) {
     if (v == null || v <= 0) continue;
     const vo = rebaja(p, v, moneda, fx);
     const imgs = imagenes(p);
-    const link = `${BASE}${rutaProducto(p)}?pais=${pais}${lang === 'es' ? '' : '&lang=' + lang}`;
+    const c = CANALES[String(canal || '').toLowerCase()];
+    const link = `${BASE}${rutaProducto(p)}?pais=${pais}${lang === 'es' ? '' : '&lang=' + lang}`
+      + (c ? `&utm_source=${c[0]}&utm_medium=${c[1]}&utm_campaign=catalogo_${pais.toLowerCase()}` : '');
+    const limitada = p.edicion_limitada_hasta && new Date(p.edicion_limitada_hasta) > new Date();
+    const etiquetas = `<g:custom_label_0>${xmlEsc(p.category || 'otros')}</g:custom_label_0>`
+      + `<g:custom_label_1>${p.is_luxury ? 'lujo' : p.is_featured ? 'destacado' : 'normal'}</g:custom_label_1>`
+      + (limitada ? '<g:custom_label_2>edicion_limitada</g:custom_label_2>' : '')
+      + `<g:custom_label_3>${franja(v)}</g:custom_label_3>`
+      + (limitada && vo ? `<g:sale_price_effective_date>${new Date().toISOString().slice(0, 19)}Z/${new Date(p.edicion_limitada_hasta).toISOString().slice(0, 19)}Z</g:sale_price_effective_date>` : '');
     const precio = vo ? `<g:price>${vo.toFixed(2)} ${moneda}</g:price><g:sale_price>${v.toFixed(2)} ${moneda}</g:sale_price>` : `<g:price>${v.toFixed(2)} ${moneda}</g:price>`;
     items.push(`<item><g:id>${xmlEsc(p.sku || String(p.id).slice(0, 8))}</g:id><g:title>${xmlEsc(corta(nombre(p, lang), 150))}</g:title>`
       + `<g:description>${xmlEsc(corta(descripcion(p, lang), 4900))}</g:description><g:link>${xmlEsc(link)}</g:link>`
@@ -412,7 +427,7 @@ async function feed(ctx, k, pais) {
       + `<g:availability>${p.in_stock === false ? 'out_of_stock' : 'in_stock'}</g:availability>${precio}`
       + `<g:brand>${xmlEsc(p.brand || 'Babyloon Selection')}</g:brand><g:condition>new</g:condition><g:identifier_exists>no</g:identifier_exists>`
       + `<g:google_product_category>469</g:google_product_category><g:product_type>${xmlEsc(nombreCategoria(cats, p.category, lang))}</g:product_type>`
-      + envioXml(envioDe.get(p.id), pais, moneda) + '</item>');
+      + etiquetas + envioXml(envioDe.get(p.id), pais, moneda) + '</item>');
   }
   return new Response(`<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
