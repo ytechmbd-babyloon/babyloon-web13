@@ -66,7 +66,16 @@
   </nav>
   <footer><a href="index.html" data-l="web">babyloon.app</a> · <a href="privacidad.html" data-l="privacidad" data-t="priv">Privacidad</a></footer>
 </main>
-<script src="presencia.js?v=3"></script>
+<script src="supabase-js-2.117.1.min.js"></script>
+<script src="conexion.js?v=1"></script>
+<script>
+  const SUPABASE_URL = "https://qphatjblvojnfyghwmjy.supabase.co";
+  const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwaGF0amJsdm9qbmZ5Z2h3bWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3NTUyNTksImV4cCI6MjA5NDMzMTI1OX0.fd_maoPBLGKAGHqOcsmcAKWbTl_a0962TpV57f7u0ik";
+  const sb = window.__sbClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  window.__sbClient = sb;
+</script>
+<script src="cookies.js?v=3"></script>
+<script src="presencia.js?v=4"></script>
 <script>
 (function () {
   // Español o inglés, como las biografías de las redes.

@@ -29,7 +29,7 @@
   var T = {
     "es": {
       "titulo": "Tus cookies",
-      "texto": "Usamos lo imprescindible para que la web funcione. Para saber cómo se usa y mejorarla, necesitamos tu permiso.",
+      "texto": "Usamos lo imprescindible para que la web funcione. Con tu permiso, también medimos cómo se usa y te mostramos publicidad de Babyloon en redes sociales.",
       "acc": "Aceptar todo",
       "rej": "Sólo lo necesario",
       "cfg": "Elegir",
@@ -39,13 +39,15 @@
       "c_nec_d": "Mantienen tu sesión, tu idioma y tu carrito. Sin ellas la web no funciona.",
       "c_med": "Medición",
       "c_med_d": "Nos dicen qué páginas se visitan y desde dónde se llega, para mejorar la web. Sin esto no medimos nada.",
+      "c_pub": "Publicidad",
+      "c_pub_d": "Permiten a Meta (Facebook e Instagram) saber que vienes de un anuncio y mostrarte anuncios de Babyloon que te interesen. Sin esto no se carga ningún píxel publicitario.",
       "siempre": "Siempre activas",
       "mas": "Más información",
       "cerrar": "Cerrar"
     },
     "en": {
       "titulo": "Your cookies",
-      "texto": "We use only what the site needs to work. To learn how it is used and improve it, we need your permission.",
+      "texto": "We use only what the site needs to work. With your permission, we also measure how it is used and show you Babyloon ads on social media.",
       "acc": "Accept all",
       "rej": "Only what's needed",
       "cfg": "Choose",
@@ -55,13 +57,15 @@
       "c_nec_d": "They keep your session, your language and your cart. Without them the site does not work.",
       "c_med": "Measurement",
       "c_med_d": "They tell us which pages are visited and where people arrive from, so we can improve. Without this we measure nothing.",
+      "c_pub": "Advertising",
+      "c_pub_d": "They let Meta (Facebook and Instagram) know you came from an ad and show you Babyloon ads you may like. Without this no advertising pixel is loaded.",
       "siempre": "Always on",
       "mas": "Learn more",
       "cerrar": "Close"
     },
     "pt": {
       "titulo": "As tuas cookies",
-      "texto": "Usamos só o indispensável para o site funcionar. Para saber como é usado e melhorá-lo, precisamos da tua permissão.",
+      "texto": "Usamos só o indispensável para o site funcionar. Com a tua permissão, também medimos como é usado e mostramos-te publicidade da Babyloon nas redes sociais.",
       "acc": "Aceitar tudo",
       "rej": "Só o necessário",
       "cfg": "Escolher",
@@ -71,13 +75,15 @@
       "c_nec_d": "Mantêm a tua sessão, o teu idioma e o teu carrinho. Sem elas o site não funciona.",
       "c_med": "Medição",
       "c_med_d": "Dizem-nos que páginas são visitadas e de onde se chega, para melhorar. Sem isto não medimos nada.",
+      "c_pub": "Publicidade",
+      "c_pub_d": "Permitem à Meta (Facebook e Instagram) saber que vens de um anúncio e mostrar-te anúncios da Babyloon do teu interesse. Sem isto não se carrega nenhum píxel publicitário.",
       "siempre": "Sempre ativas",
       "mas": "Saber mais",
       "cerrar": "Fechar"
     },
     "fr": {
       "titulo": "Vos cookies",
-      "texto": "Nous utilisons le strict nécessaire au fonctionnement du site. Pour savoir comment il est utilisé et l'améliorer, il nous faut votre accord.",
+      "texto": "Nous utilisons le strict nécessaire au fonctionnement du site. Avec votre accord, nous mesurons aussi son utilisation et vous montrons des publicités Babyloon sur les réseaux sociaux.",
       "acc": "Tout accepter",
       "rej": "Seulement le nécessaire",
       "cfg": "Choisir",
@@ -87,13 +93,15 @@
       "c_nec_d": "Elles conservent votre session, votre langue et votre panier. Sans elles le site ne fonctionne pas.",
       "c_med": "Mesure",
       "c_med_d": "Elles nous indiquent quelles pages sont visitées et d'où viennent les visiteurs, pour améliorer le site. Sans cela nous ne mesurons rien.",
+      "c_pub": "Publicité",
+      "c_pub_d": "Elles permettent à Meta (Facebook et Instagram) de savoir que vous venez d'une publicité et de vous montrer des publicités Babyloon susceptibles de vous intéresser. Sans cela, aucun pixel publicitaire n'est chargé.",
       "siempre": "Toujours actives",
       "mas": "En savoir plus",
       "cerrar": "Fermer"
     },
     "de": {
       "titulo": "Ihre Cookies",
-      "texto": "Wir nutzen nur das Nötigste, damit die Website funktioniert. Um zu erfahren, wie sie genutzt wird, und sie zu verbessern, brauchen wir Ihre Zustimmung.",
+      "texto": "Wir nutzen nur das Nötigste, damit die Website funktioniert. Mit Ihrer Zustimmung messen wir außerdem die Nutzung und zeigen Ihnen Babyloon-Werbung in sozialen Netzwerken.",
       "acc": "Alle annehmen",
       "rej": "Nur das Nötige",
       "cfg": "Auswählen",
@@ -103,13 +111,15 @@
       "c_nec_d": "Sie halten Ihre Sitzung, Ihre Sprache und Ihren Warenkorb. Ohne sie funktioniert die Website nicht.",
       "c_med": "Messung",
       "c_med_d": "Sie sagen uns, welche Seiten besucht werden und woher die Besucher kommen. Ohne dies messen wir nichts.",
+      "c_pub": "Werbung",
+      "c_pub_d": "Sie teilen Meta (Facebook und Instagram) mit, dass Sie über eine Anzeige gekommen sind, und zeigen Ihnen passende Babyloon-Anzeigen. Ohne dies wird kein Werbepixel geladen.",
       "siempre": "Immer aktiv",
       "mas": "Mehr erfahren",
       "cerrar": "Schließen"
     },
     "it": {
       "titulo": "I tuoi cookie",
-      "texto": "Usiamo solo l'indispensabile perché il sito funzioni. Per sapere come viene usato e migliorarlo, ci serve il tuo permesso.",
+      "texto": "Usiamo solo l'indispensabile perché il sito funzioni. Con il tuo permesso misuriamo anche come viene usato e ti mostriamo pubblicità di Babyloon sui social.",
       "acc": "Accetta tutto",
       "rej": "Solo il necessario",
       "cfg": "Scegli",
@@ -119,13 +129,15 @@
       "c_nec_d": "Mantengono la tua sessione, la tua lingua e il tuo carrello. Senza di essi il sito non funziona.",
       "c_med": "Misurazione",
       "c_med_d": "Ci dicono quali pagine vengono visitate e da dove si arriva, per migliorare. Senza questo non misuriamo nulla.",
+      "c_pub": "Pubblicità",
+      "c_pub_d": "Permettono a Meta (Facebook e Instagram) di sapere che arrivi da un annuncio e di mostrarti annunci Babyloon di tuo interesse. Senza questo non viene caricato alcun pixel pubblicitario.",
       "siempre": "Sempre attivi",
       "mas": "Maggiori informazioni",
       "cerrar": "Chiudi"
     },
     "nl": {
       "titulo": "Je cookies",
-      "texto": "We gebruiken alleen wat de site nodig heeft om te werken. Om te weten hoe hij gebruikt wordt en hem te verbeteren, hebben we je toestemming nodig.",
+      "texto": "We gebruiken alleen wat de site nodig heeft om te werken. Met je toestemming meten we ook hoe hij gebruikt wordt en tonen we je Babyloon-advertenties op sociale media.",
       "acc": "Alles accepteren",
       "rej": "Alleen het nodige",
       "cfg": "Kiezen",
@@ -135,13 +147,15 @@
       "c_nec_d": "Ze bewaren je sessie, je taal en je winkelwagen. Zonder deze werkt de site niet.",
       "c_med": "Meting",
       "c_med_d": "Ze vertellen ons welke pagina's bezocht worden en waar bezoekers vandaan komen. Zonder dit meten we niets.",
+      "c_pub": "Advertenties",
+      "c_pub_d": "Hiermee weet Meta (Facebook en Instagram) dat je via een advertentie komt en kan het je Babyloon-advertenties tonen die je interesseren. Zonder dit wordt geen advertentiepixel geladen.",
       "siempre": "Altijd aan",
       "mas": "Meer informatie",
       "cerrar": "Sluiten"
     },
     "pl": {
       "titulo": "Twoje pliki cookie",
-      "texto": "Używamy tylko tego, co niezbędne, aby strona działała. Aby wiedzieć, jak jest używana, i ją ulepszać, potrzebujemy Twojej zgody.",
+      "texto": "Używamy tylko tego, co niezbędne, aby strona działała. Za Twoją zgodą mierzymy też, jak jest używana, i pokazujemy Ci reklamy Babyloon w mediach społecznościowych.",
       "acc": "Akceptuj wszystko",
       "rej": "Tylko niezbędne",
       "cfg": "Wybierz",
@@ -151,13 +165,15 @@
       "c_nec_d": "Utrzymują Twoją sesję, język i koszyk. Bez nich strona nie działa.",
       "c_med": "Pomiary",
       "c_med_d": "Mówią nam, które strony są odwiedzane i skąd przychodzą użytkownicy. Bez tego niczego nie mierzymy.",
+      "c_pub": "Reklama",
+      "c_pub_d": "Pozwalają Meta (Facebook i Instagram) wiedzieć, że przychodzisz z reklamy, i pokazywać Ci interesujące reklamy Babyloon. Bez tego nie wczytujemy żadnego piksela reklamowego.",
       "siempre": "Zawsze włączone",
       "mas": "Więcej informacji",
       "cerrar": "Zamknij"
     },
     "el": {
       "titulo": "Τα cookies σου",
-      "texto": "Χρησιμοποιούμε μόνο ό,τι χρειάζεται για να λειτουργεί ο ιστότοπος. Για να μάθουμε πώς χρησιμοποιείται και να τον βελτιώσουμε, χρειαζόμαστε την άδειά σου.",
+      "texto": "Χρησιμοποιούμε μόνο ό,τι χρειάζεται για να λειτουργεί ο ιστότοπος. Με την άδειά σου, μετράμε επίσης πώς χρησιμοποιείται και σου δείχνουμε διαφημίσεις της Babyloon στα κοινωνικά δίκτυα.",
       "acc": "Αποδοχή όλων",
       "rej": "Μόνο τα απαραίτητα",
       "cfg": "Επιλογή",
@@ -167,13 +183,15 @@
       "c_nec_d": "Κρατούν τη συνεδρία, τη γλώσσα και το καλάθι σου. Χωρίς αυτά ο ιστότοπος δεν λειτουργεί.",
       "c_med": "Μέτρηση",
       "c_med_d": "Μας λένε ποιες σελίδες επισκέπτονται και από πού έρχονται, για να βελτιωθούμε. Χωρίς αυτό δεν μετράμε τίποτα.",
+      "c_pub": "Διαφήμιση",
+      "c_pub_d": "Επιτρέπουν στη Meta (Facebook και Instagram) να γνωρίζει ότι ήρθες από μια διαφήμιση και να σου δείχνει διαφημίσεις της Babyloon που σε ενδιαφέρουν. Χωρίς αυτό δεν φορτώνεται κανένα διαφημιστικό pixel.",
       "siempre": "Πάντα ενεργά",
       "mas": "Περισσότερα",
       "cerrar": "Κλείσιμο"
     },
     "hu": {
       "titulo": "A sütijeid",
-      "texto": "Csak azt használjuk, ami a működéshez kell. Ahhoz, hogy megtudjuk, hogyan használják, és jobbá tegyük, kell az engedélyed.",
+      "texto": "Csak azt használjuk, ami a működéshez kell. Az engedélyeddel azt is mérjük, hogyan használják, és Babyloon-hirdetéseket mutatunk neked a közösségi médiában.",
       "acc": "Mindet elfogadom",
       "rej": "Csak a szükséges",
       "cfg": "Választok",
@@ -183,13 +201,15 @@
       "c_nec_d": "Megőrzik a munkameneted, a nyelvedet és a kosaradat. Nélkülük az oldal nem működik.",
       "c_med": "Mérés",
       "c_med_d": "Megmondják, mely oldalakat látogatják és honnan érkeznek, hogy fejleszthessünk. Enélkül semmit nem mérünk.",
+      "c_pub": "Hirdetések",
+      "c_pub_d": "Ezekből a Meta (Facebook és Instagram) tudja, hogy hirdetésből érkeztél, és neked szóló Babyloon-hirdetéseket mutathat. Enélkül egyetlen hirdetési pixel sem töltődik be.",
       "siempre": "Mindig aktív",
       "mas": "További információ",
       "cerrar": "Bezárás"
     },
     "ru": {
       "titulo": "Ваши файлы cookie",
-      "texto": "Мы используем только то, что нужно для работы сайта. Чтобы понять, как им пользуются, и улучшить его, нам нужно ваше разрешение.",
+      "texto": "Мы используем только то, что нужно для работы сайта. С вашего разрешения мы также измеряем, как им пользуются, и показываем вам рекламу Babyloon в соцсетях.",
       "acc": "Принять всё",
       "rej": "Только необходимое",
       "cfg": "Выбрать",
@@ -199,13 +219,15 @@
       "c_nec_d": "Хранят вашу сессию, язык и корзину. Без них сайт не работает.",
       "c_med": "Измерения",
       "c_med_d": "Сообщают, какие страницы посещают и откуда приходят, чтобы мы могли улучшать сайт. Без этого мы ничего не измеряем.",
+      "c_pub": "Реклама",
+      "c_pub_d": "Позволяют Meta (Facebook и Instagram) знать, что вы пришли по рекламе, и показывать вам интересную рекламу Babyloon. Без этого рекламные пиксели не загружаются.",
       "siempre": "Всегда включены",
       "mas": "Подробнее",
       "cerrar": "Закрыть"
     },
     "ar": {
       "titulo": "ملفات تعريف الارتباط الخاصة بك",
-      "texto": "نستخدم فقط ما يلزم لعمل الموقع. ولمعرفة كيفية استخدامه وتحسينه، نحتاج إلى إذنك.",
+      "texto": "نستخدم فقط ما يلزم لعمل الموقع. وبإذنك، نقيس أيضًا كيفية استخدامه ونعرض لك إعلانات Babyloon على وسائل التواصل الاجتماعي.",
       "acc": "قبول الكل",
       "rej": "الضروري فقط",
       "cfg": "اختيار",
@@ -215,13 +237,15 @@
       "c_nec_d": "تحفظ جلستك ولغتك وسلّتك. بدونها لا يعمل الموقع.",
       "c_med": "القياس",
       "c_med_d": "تخبرنا بالصفحات التي تُزار ومن أين يأتي الزوار، لنحسّن الموقع. بدون ذلك لا نقيس شيئًا.",
+      "c_pub": "الإعلانات",
+      "c_pub_d": "تتيح لـ Meta (فيسبوك وإنستغرام) معرفة أنك أتيت من إعلان وعرض إعلانات Babyloon التي تهمك. بدون ذلك لا يُحمَّل أي بكسل إعلاني.",
       "siempre": "مفعّلة دائمًا",
       "mas": "مزيد من المعلومات",
       "cerrar": "إغلاق"
     },
     "zh": {
       "titulo": "您的 Cookie",
-      "texto": "我们只使用网站运行所必需的部分。若要了解网站的使用情况并加以改进，需要您的同意。",
+      "texto": "我们只使用网站运行所必需的部分。经您同意，我们还会统计网站的使用情况，并在社交媒体上向您展示 Babyloon 的广告。",
       "acc": "全部接受",
       "rej": "仅必需",
       "cfg": "自行选择",
@@ -231,13 +255,15 @@
       "c_nec_d": "保持您的登录状态、语言和购物车。没有它们网站无法运行。",
       "c_med": "统计",
       "c_med_d": "告诉我们哪些页面被访问、访客从何而来，以便改进网站。不同意则我们不做任何统计。",
+      "c_pub": "广告",
+      "c_pub_d": "让 Meta（Facebook 和 Instagram）知道您来自某条广告，并向您展示您可能感兴趣的 Babyloon 广告。不同意则不加载任何广告像素。",
       "siempre": "始终启用",
       "mas": "了解更多",
       "cerrar": "关闭"
     },
     "ja": {
       "titulo": "Cookie の設定",
-      "texto": "サイトの動作に必要なものだけを使用しています。利用状況を把握して改善するには、お客さまの同意が必要です。",
+      "texto": "サイトの動作に必要なものだけを使用しています。同意いただければ、利用状況の計測と、SNS での Babyloon の広告表示も行います。",
       "acc": "すべて同意する",
       "rej": "必要なものだけ",
       "cfg": "選ぶ",
@@ -247,13 +273,15 @@
       "c_nec_d": "ログイン状態、言語、カートを保持します。これがないとサイトは動きません。",
       "c_med": "計測",
       "c_med_d": "どのページが見られ、どこから来られたかを把握し、改善に役立てます。同意がなければ何も計測しません。",
+      "c_pub": "広告",
+      "c_pub_d": "広告から来られたことを Meta（Facebook・Instagram）が把握し、関心のありそうな Babyloon の広告を表示できるようにします。同意がなければ広告ピクセルは一切読み込みません。",
       "siempre": "常に有効",
       "mas": "詳しく見る",
       "cerrar": "閉じる"
     },
     "ko": {
       "titulo": "쿠키 설정",
-      "texto": "사이트 작동에 꼭 필요한 것만 사용합니다. 이용 방식을 파악하고 개선하려면 동의가 필요합니다.",
+      "texto": "사이트 작동에 꼭 필요한 것만 사용합니다. 동의하시면 이용 방식을 측정하고 소셜 미디어에서 Babyloon 광고를 보여 드립니다.",
       "acc": "모두 동의",
       "rej": "필요한 것만",
       "cfg": "선택하기",
@@ -263,13 +291,15 @@
       "c_nec_d": "로그인 상태, 언어, 장바구니를 유지합니다. 없으면 사이트가 작동하지 않습니다.",
       "c_med": "측정",
       "c_med_d": "어떤 페이지를 보는지, 어디에서 오는지 알려 주어 개선에 씁니다. 동의하지 않으면 아무것도 측정하지 않습니다.",
+      "c_pub": "광고",
+      "c_pub_d": "광고를 통해 오셨다는 것을 Meta(Facebook·Instagram)가 알고 관심 있을 만한 Babyloon 광고를 보여 줄 수 있게 합니다. 동의하지 않으면 광고 픽셀을 전혀 불러오지 않습니다.",
       "siempre": "항상 켜짐",
       "mas": "자세히 보기",
       "cerrar": "닫기"
     },
     "sv": {
       "titulo": "Dina kakor",
-      "texto": "Vi använder bara det som krävs för att webbplatsen ska fungera. För att veta hur den används och förbättra den behöver vi ditt samtycke.",
+      "texto": "Vi använder bara det som krävs för att webbplatsen ska fungera. Med ditt samtycke mäter vi också hur den används och visar dig Babyloon-annonser i sociala medier.",
       "acc": "Godkänn alla",
       "rej": "Bara det nödvändiga",
       "cfg": "Välj",
@@ -279,6 +309,8 @@
       "c_nec_d": "De håller din session, ditt språk och din varukorg. Utan dem fungerar inte webbplatsen.",
       "c_med": "Mätning",
       "c_med_d": "De berättar vilka sidor som besöks och varifrån besökarna kommer, så att vi kan förbättra. Utan detta mäter vi ingenting.",
+      "c_pub": "Annonser",
+      "c_pub_d": "De låter Meta (Facebook och Instagram) veta att du kom via en annons och visa Babyloon-annonser som kan intressera dig. Utan detta laddas ingen annonspixel.",
       "siempre": "Alltid på",
       "mas": "Läs mer",
       "cerrar": "Stäng"
@@ -318,12 +350,17 @@
   }
   function categorias() {
     var d = decision();
-    if (d === 'all') return { medicion: true };
-    if (d === 'necessary') return { medicion: false };
-    if (d === 'custom') {
-      try { return JSON.parse(leer(K_CAT) || '{}'); } catch (_) { return { medicion: false }; }
+    if (d === 'all') {
+      /* Un «Aceptar todo» de antes del 7-dic-2026 no incluía la publicidad
+         (no existía): solo vale como sí a la publicidad si se guardó así. */
+      var g = {}; try { g = JSON.parse(leer(K_CAT) || '{}') || {}; } catch (_) {}
+      return { medicion: true, publicidad: g.publicidad === true };
     }
-    return { medicion: false };   // sin decidir: no se mide
+    if (d === 'necessary') return { medicion: false, publicidad: false };
+    if (d === 'custom') {
+      try { return JSON.parse(leer(K_CAT) || '{}'); } catch (_) { return { medicion: false, publicidad: false }; }
+    }
+    return { medicion: false, publicidad: false };   // sin decidir: ni se mide ni hay publicidad
   }
   function permite(cat) { return categorias()[cat] === true; }
 
@@ -414,8 +451,8 @@
           '<button class="acc" id="ck-acc">' + esc(t.acc) + '</button>' +
         '</div>';
       el.querySelector('#ck-cfg').onclick = function () { panel = true; pinta(); };
-      el.querySelector('#ck-rej').onclick = function () { guardar('necessary', { medicion: false }); oculta(); };
-      el.querySelector('#ck-acc').onclick = function () { guardar('all', { medicion: true }); oculta(); };
+      el.querySelector('#ck-rej').onclick = function () { guardar('necessary', { medicion: false, publicidad: false }); oculta(); };
+      el.querySelector('#ck-acc').onclick = function () { guardar('all', { medicion: true, publicidad: true }); oculta(); };
     } else {
       var c = categorias();
       el.innerHTML =
@@ -426,6 +463,9 @@
         '<div class="cat"><span class="sw"><input type="checkbox" id="ck-med"' +
           (c.medicion ? ' checked' : '') + ' /></span>' +
           '<span><b>' + esc(t.c_med) + '</b><small>' + esc(t.c_med_d) + '</small></span></div>' +
+        '<div class="cat"><span class="sw"><input type="checkbox" id="ck-pub"' +
+          (c.publicidad ? ' checked' : '') + ' /></span>' +
+          '<span><b>' + esc(t.c_pub) + '</b><small>' + esc(t.c_pub_d) + '</small></span></div>' +
         '<div class="bt" style="margin-top:14px">' +
           '<button id="ck-back">' + esc(t.volver) + '</button>' +
           '<button class="acc" id="ck-save">' + esc(t.guardar) + '</button>' +
@@ -433,7 +473,8 @@
       el.querySelector('#ck-back').onclick = function () { panel = false; pinta(); };
       el.querySelector('#ck-save').onclick = function () {
         var med = !!el.querySelector('#ck-med').checked;
-        guardar(med ? 'all' : 'necessary', { medicion: med });
+        var pub = !!el.querySelector('#ck-pub').checked;
+        guardar(med && pub ? 'all' : (!med && !pub ? 'necessary' : 'custom'), { medicion: med, publicidad: pub });
         oculta();
       };
     }
@@ -504,5 +545,88 @@
     decidir();
   }
   if (document.readyState !== 'loading') arranca();
+  else document.addEventListener('DOMContentLoaded', arranca);
+})();
+
+/* ═══════════════════════════════════════════════════════════════════
+   Píxel de Meta · 7-dic-2026 · Andrés Arias
+   Solo con la categoría «Publicidad» aceptada. Mientras no se acepte,
+   no se carga nada de Meta ni se pide nada a sus servidores. El
+   identificador sale del panel (Marketing → Integraciones → Meta Pixel)
+   por la función pública pixeles_publicos, así que cambiarlo no exige
+   tocar la web. Los eventos de la Boutique que ya mide presencia.js se
+   le pasan también a Meta: ver producto, añadir al carrito, empezar el
+   pago y compra hecha (con su importe), para medir y optimizar anuncios.
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  var cargado = false, ids = null;
+  var MAPA = {
+    ver_producto: 'ViewContent', anadir_al_carrito: 'AddToCart',
+    empezar_pago: 'InitiateCheckout', pedido_hecho: 'Purchase', descarga_app: 'Lead'
+  };
+  function puede() {
+    try { return !!(window.BBLCookies && window.BBLCookies.permite('publicidad')); } catch (_) { return false; }
+  }
+  function datos(nombre, p) {
+    p = p || {};
+    var d = {};
+    if (p.producto) { d.content_ids = [String(p.producto)]; d.content_type = 'product'; }
+    if (p.nombre) d.content_name = String(p.nombre).slice(0, 60);
+    var v = p.total != null ? p.total : p.precio;
+    if (v != null && !isNaN(Number(v))) { d.value = Number(v); d.currency = String(p.moneda || 'EUR').toUpperCase(); }
+    if (p.articulos) d.num_items = Number(p.articulos) || undefined;
+    if (nombre === 'pedido_hecho' && d.value == null) { d.value = 0; d.currency = 'EUR'; }
+    return d;
+  }
+  function engancharEventos() {
+    var tries = 0;
+    (function mira() {
+      var P = window.BBLPresencia;
+      if (P && typeof P.evento === 'function' && !P.__meta) {
+        var original = P.evento;
+        P.evento = function (nombre, props) {
+          try {
+            var ev = MAPA[nombre];
+            if (ev && window.fbq && puede()) window.fbq('track', ev, datos(nombre, props));
+          } catch (_) {}
+          return original.apply(this, arguments);
+        };
+        P.__meta = true;
+        return;
+      }
+      if (++tries < 40) setTimeout(mira, 250);
+    })();
+  }
+  function cargarMeta(id) {
+    if (!/^\d{10,20}$/.test(String(id || ''))) return;
+    /* El fragmento oficial de Meta, sin noscript. */
+    !function (f, b, e, v, n, t, s) {
+      if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+      t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
+    }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', String(id));
+    window.fbq('track', 'PageView');
+    engancharEventos();
+  }
+  function arranca() {
+    if (cargado || !puede()) return;
+    cargado = true;
+    function con(d) { ids = d || {}; if (ids.meta_pixel) cargarMeta(ids.meta_pixel); }
+    try {
+      var cli = (typeof sb !== 'undefined' && sb) || window.__sbClient || null;
+      if (cli && cli.rpc) {
+        cli.rpc('pixeles_publicos').then(function (r) { if (r && !r.error) con(r.data); }, function () {});
+      }
+    } catch (_) {}
+  }
+  /* Si alguien retira el permiso, Meta deja de recibir eventos en esta
+     página (no se le manda nada más) y en la siguiente ya no se carga. */
+  document.addEventListener('bbl:cookies', function () {
+    if (puede()) arranca();
+    else { try { if (window.fbq) window.fbq('consent', 'revoke'); } catch (_) {} }
+  });
+  if (document.readyState !== 'loading') setTimeout(arranca, 0);
   else document.addEventListener('DOMContentLoaded', arranca);
 })();

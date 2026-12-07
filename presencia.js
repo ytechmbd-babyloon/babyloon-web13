@@ -71,8 +71,17 @@
      permiso: da igual que el dato sea anónimo, lo que hay que consentir
      es que se le guarde algo en el dispositivo.
      Ahora «todavía no ha contestado» se comporta igual que «no». */
-  function rechazado() { return consentimiento() !== 'all'; }
-  function aceptado()  { return consentimiento() === 'all'; }
+  /* 7-dic-2026 · Con la categoría «Publicidad», «medición sí, publicidad
+     no» se guarda como 'custom': lo que decide aquí es la medición. */
+  function aceptado() {
+    try {
+      if (window.BBLCookies && typeof window.BBLCookies.permite === 'function') {
+        return window.BBLCookies.permite('medicion') === true;
+      }
+    } catch (_) {}
+    return consentimiento() === 'all';
+  }
+  function rechazado() { return !aceptado(); }
 
   /* ¿Hay alguien dentro de su cuenta?
      Importa porque separa dos cosas que no son la misma:
