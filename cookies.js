@@ -590,6 +590,8 @@
           try {
             var ev = MAPA[nombre];
             if (ev && window.fbq && puede()) window.fbq('track', ev, datos(nombre, props));
+            var et = MAPA_TT[nombre];
+            if (et && window.ttq && puede()) window.ttq.track(et, datosTT(nombre, props));
           } catch (_) {}
           return original.apply(this, arguments);
         };
@@ -612,10 +614,46 @@
     window.fbq('track', 'PageView');
     engancharEventos();
   }
+  /* 7-dic · Píxel de TikTok, con la misma regla: solo con «Publicidad»
+     aceptada, el identificador sale del panel (Marketing → Integraciones →
+     TikTok Ads) y recibe los mismos eventos de la Boutique. */
+  var MAPA_TT = {
+    ver_producto: 'ViewContent', anadir_al_carrito: 'AddToCart',
+    empezar_pago: 'InitiateCheckout', pedido_hecho: 'CompletePayment', descarga_app: 'Download'
+  };
+  function datosTT(nombre, p) {
+    var m = datos(nombre, p), d = {};
+    if (m.content_ids) {
+      d.content_id = m.content_ids[0]; d.content_type = 'product';
+      d.contents = [{ content_id: m.content_ids[0], content_name: m.content_name, quantity: 1 }];
+    }
+    if (m.value != null) { d.value = m.value; d.currency = m.currency; }
+    return d;
+  }
+  function cargarTikTok(id) {
+    if (!/^[A-Z0-9]{10,30}$/.test(String(id || ''))) return;
+    /* El fragmento oficial de TikTok, sin noscript. */
+    !function (w, d, t) {
+      w.TiktokAnalyticsObject = t; var ttq = w[t] = w[t] || [];
+      ttq.methods = ['page','track','identify','instances','debug','on','off','once','ready','alias','group','enableCookie','disableCookie','holdConsent','revokeConsent','grantConsent'];
+      ttq.setAndDefer = function (t, e) { t[e] = function () { t.push([e].concat(Array.prototype.slice.call(arguments, 0))); }; };
+      for (var i = 0; i < ttq.methods.length; i++) ttq.setAndDefer(ttq, ttq.methods[i]);
+      ttq.instance = function (t) { for (var e = ttq._i[t] || [], n = 0; n < ttq.methods.length; n++) ttq.setAndDefer(e, ttq.methods[n]); return e; };
+      ttq.load = function (e, n) {
+        var r = 'https://analytics.tiktok.com/i18n/pixel/events.js';
+        ttq._i = ttq._i || {}; ttq._i[e] = []; ttq._i[e]._u = r; ttq._t = ttq._t || {}; ttq._t[e] = +new Date();
+        ttq._o = ttq._o || {}; ttq._o[e] = n || {};
+        var s = d.createElement('script'); s.type = 'text/javascript'; s.async = !0; s.src = r + '?sdkid=' + e + '&lib=' + t;
+        var a = d.getElementsByTagName('script')[0]; a.parentNode.insertBefore(s, a);
+      };
+      ttq.load(String(id)); ttq.page();
+    }(window, document, 'ttq');
+    engancharEventos();
+  }
   function arranca() {
     if (cargado || !puede()) return;
     cargado = true;
-    function con(d) { ids = d || {}; if (ids.meta_pixel) cargarMeta(ids.meta_pixel); }
+    function con(d) { ids = d || {}; if (ids.meta_pixel) cargarMeta(ids.meta_pixel); if (ids.tiktok) cargarTikTok(ids.tiktok); }
     try {
       var cli = (typeof sb !== 'undefined' && sb) || window.__sbClient || null;
       if (cli && cli.rpc) {
@@ -627,7 +665,10 @@
      página (no se le manda nada más) y en la siguiente ya no se carga. */
   document.addEventListener('bbl:cookies', function () {
     if (puede()) arranca();
-    else { try { if (window.fbq) window.fbq('consent', 'revoke'); } catch (_) {} }
+    else {
+      try { if (window.fbq) window.fbq('consent', 'revoke'); } catch (_) {}
+      try { if (window.ttq) window.ttq.revokeConsent(); } catch (_) {}
+    }
   });
   if (document.readyState !== 'loading') setTimeout(arranca, 0);
   else document.addEventListener('DOMContentLoaded', arranca);
