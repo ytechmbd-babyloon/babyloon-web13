@@ -977,7 +977,7 @@
     if(reset){state.page=0;state.done=false;grid.innerHTML=
       Array(8).fill('<div class="skeleton"></div>').join('');}
     let qb=sb.from('boutique_products')
-      .select('id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,description_es,description_en,description_de,description_fr,description_pt,description_it,description_sv,description_ja,description_ar,description_zh,description_ko,description_ru')
+      .select('id,sku,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,description_es,description_en,description_de,description_fr,description_pt,description_it,description_sv,description_ja,description_ar,description_zh,description_ko,description_ru')
       .eq('is_active',true).not('image_url','is',null);
     // 61.7 · Donde se VENDE, no sólo donde envía el proveedor: en la UE,
     // sin ficha de seguridad firmada no se vende (lo calcula la base).
@@ -1094,7 +1094,7 @@
   }
   function openProduct(p){if(!p)return;pmCurrent=p;
     // 6-dic · peldaño del embudo: ficha vista (para el laboratorio)
-    try{ if(window.BBLPresencia) BBLPresencia.evento('ver_producto',{producto:p.id}); }catch(_){}
+    try{ if(window.BBLPresencia) BBLPresencia.evento('ver_producto',{producto:p.id, sku:p.sku||null, nombre:(p.name||'').slice(0,60), precio:p.price, moneda:p.currency||'EUR'}); }catch(_){}
    
     montaGaleria(p);
     document.getElementById('pmBrand').textContent=p.brand||BBL.t('by_babyloon');
@@ -1186,7 +1186,7 @@
   function saveCart(){try{localStorage.setItem('bbl_cart',JSON.stringify(cart));}catch(_){window._cart=cart;}}
   function addToCart(p){if(!p)return;
     try{ if(window.BBLPresencia) BBLPresencia.evento('anadir_al_carrito',
-      {producto:p.id, nombre:(p.name||'').slice(0,60), precio:p.price, moneda:p.currency||'EUR'}); }catch(_){}
+      {producto:p.id, sku:p.sku||null, nombre:(p.name||'').slice(0,60), precio:p.price, moneda:p.currency||'EUR'}); }catch(_){}
 const ex=cart.find(i=>i.id===p.id);
     if(ex)ex.qty++;else cart.push({id:p.id,name:BBL.prodName(p),price:p.price,currency:p.currency,image_url:p.image_url,qty:1});
     saveCart();renderCart();}
@@ -1355,12 +1355,12 @@ const ex=cart.find(i=>i.id===p.id);
     // Shopping, redes, afiliados): se abre su ficha, lista para comprar.
     try{ const pid=new URLSearchParams(location.search).get('p');
       if(pid && /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(pid)){
-        const {data:prod}=await sb.from('boutique_products').select('id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,description_es,description_en,description_de,description_fr,description_pt,description_it,description_sv,description_ja,description_ar,description_zh,description_ko,description_ru').eq('id',pid).eq('is_active',true).maybeSingle();
+        const {data:prod}=await sb.from('boutique_products').select('id,sku,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,description_es,description_en,description_de,description_fr,description_pt,description_it,description_sv,description_ja,description_ar,description_zh,description_ko,description_ru').eq('id',pid).eq('is_active',true).maybeSingle();
         if(prod){ cache[prod.id]=prod; openProduct(prod); } } }catch(_){}
   });
 </script>
 <script src="boutique-crecimiento.js?v=3"></script>
-<script src="cookies.js?v=3"></script>
+<script src="cookies.js?v=4"></script>
 <script src="presencia.js?v=4"></script>
 <script src="baby.js?v=2"></script>
 <script src="lujo.js?v=1"></script>

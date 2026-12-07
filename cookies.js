@@ -570,7 +570,9 @@
   function datos(nombre, p) {
     p = p || {};
     var d = {};
-    if (p.producto) { d.content_ids = [String(p.producto)]; d.content_type = 'product'; }
+    /* El id del catálogo de Meta es el de los feeds (_seo/boutique.js): el SKU,
+       o los 8 primeros caracteres del id si no tiene. Así casan píxel y catálogo. */
+    if (p.producto) { d.content_ids = [String(p.sku || String(p.producto).slice(0, 8))]; d.content_type = 'product'; }
     if (p.nombre) d.content_name = String(p.nombre).slice(0, 60);
     var v = p.total != null ? p.total : p.precio;
     if (v != null && !isNaN(Number(v))) { d.value = Number(v); d.currency = String(p.moneda || 'EUR').toUpperCase(); }
