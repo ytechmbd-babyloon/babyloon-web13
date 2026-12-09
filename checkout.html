@@ -341,7 +341,7 @@
   function montaCaptcha(){
     if(!TURNSTILE_SITEKEY || document.getElementById('tsScript')) return;
     const c=document.getElementById('ckCaptcha'); if(c) c.hidden=false;
-    window.onTurnstileLoad=function(){ try{ turnstile.render('#ckCaptcha',{ sitekey:TURNSTILE_SITEKEY, theme:'dark' }); }catch(_){ } };
+    window.onTurnstileLoad=function(){ try{ turnstile.render('#ckCaptcha',{ sitekey:TURNSTILE_SITEKEY, theme:'dark', language:((window.BBL&&BBL.lang)||'auto') }); }catch(_){ } };
     const sc=document.createElement('script'); sc.id='tsScript'; sc.async=true;
     sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
     document.head.appendChild(sc);
@@ -780,6 +780,17 @@
       '.Label':{ color:'#C8A96A', textTransform:'uppercase',
         fontSize:'10px', letterSpacing:'.16em' } }
   };
+  /* 9-dic · El formulario de la tarjeta lo pinta Stripe, y sin `locale` sale en el
+     idioma del NAVEGADOR, no en el de la web: con la web en inglés y el móvil en
+     español, el pago salía en español. Ahora va en el idioma elegido y cambia con él. */
+  function idiomaStripe(){
+    var l=(window.BBL&&BBL.lang)||'es';
+    var ok=['ar','bg','cs','da','de','el','en','es','et','fi','fil','fr','he','hr','hu','id','it','ja','ko','lt','lv','ms','mt','nb','nl','pl','pt','ro','ru','sk','sl','sv','th','tr','vi','zh'];
+    return ok.indexOf(l)>=0 ? l : 'auto';
+  }
+  document.addEventListener('bbl:lang',function(){
+    try{ if(elements) elements.update({ locale:idiomaStripe() }); }catch(_){}
+  });
   document.getElementById('toPayment').addEventListener('click',async()=>{
     const req=GUEST ? ['fEmail','fName','fPhone','fLine1','fCity','fZip'] : ['fName','fPhone','fLine1','fCity','fZip'];
     if(GUEST){ const em=document.getElementById('fEmail');
@@ -797,7 +808,7 @@
       await fijarTotales();
       if(!elements){
         elements=stripe.elements({ mode:'payment', amount:aMenores(TOT,CUR),
-          currency:CUR.toLowerCase(), appearance:APARIENCIA });
+          currency:CUR.toLowerCase(), appearance:APARIENCIA, locale:idiomaStripe() });
         const pe=elements.create('payment',{ layout:'tabs' });
         pe.mount('#payElement');
         pe.on('ready',()=>{ acomodarPago(); });
@@ -1042,7 +1053,8 @@
       // La conversión de la boutique, con lo que cobró el servidor.
       try{ if(window.BBLPresencia) BBLPresencia.evento('pedido_hecho',
         {pedido:String(p.order_id||'').slice(0,8), total:est.total, moneda:est.moneda,
-         articulos:cart.reduce(function(n,i){return n+(i.qty||1);},0)}); }catch(_){}
+         articulos:cart.reduce(function(n,i){return n+(i.qty||1);},0),
+         skus:cart.map(function(i){return String(i.sku||String(i.id).slice(0,8));})}); }catch(_){}
     } else {
       // Cobrado y todavía sin confirmar: se dice eso, no «confirmado».
       if(tit){ tit.setAttribute('data-i18n','ck_recibido'); tit.textContent=T('ck_recibido','Pago recibido'); }
@@ -1060,7 +1072,7 @@
 
   function val(id){return document.getElementById(id).value.trim();}
 </script>
-<script src="cookies.js?v=5"></script>
+<script src="cookies.js?v=6"></script>
 <script src="presencia.js?v=4"></script>
 <script src="lujo.js?v=1"></script>
 <script src="i18n.js?v=11"></script>

@@ -573,6 +573,9 @@
     /* El id del catálogo de Meta es el de los feeds (_seo/boutique.js): el SKU,
        o los 8 primeros caracteres del id si no tiene. Así casan píxel y catálogo. */
     if (p.producto) { d.content_ids = [String(p.sku || String(p.producto).slice(0, 8))]; d.content_type = 'product'; }
+    /* 9-dic · Inicio de pago y compra: los SKU del carrito, para que Meta case
+       también esos eventos con el catálogo. */
+    else if (p.skus && p.skus.length) { d.content_ids = p.skus.slice(0, 50).map(String); d.content_type = 'product'; }
     if (p.nombre) d.content_name = String(p.nombre).slice(0, 60);
     var v = p.total != null ? p.total : p.precio;
     if (v != null && !isNaN(Number(v))) { d.value = Number(v); d.currency = String(p.moneda || 'EUR').toUpperCase(); }
