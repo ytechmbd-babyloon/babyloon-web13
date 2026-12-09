@@ -1183,7 +1183,23 @@
   // ── carrito ──
   let cart=loadCart();
   function loadCart(){try{return JSON.parse(localStorage.getItem('bbl_cart')||'[]');}catch(_){return window._cart||[];}}
-  function saveCart(){try{localStorage.setItem('bbl_cart',JSON.stringify(cart));}catch(_){window._cart=cart;}}
+
+  /* 9-dic-2026 · Carrito abandonado: con sesión iniciada, el carrito también
+     se guarda en el servidor (carrito_web_guardar), para poder recordárselo
+     a quien lo dejó a medias. Sin sesión no se manda nada. Solo id y
+     cantidad; el servidor descarta lo que no sea un producto de verdad. */
+  let _carritoT=null;
+  function carritoAlServidor(lista,yaMismo){
+    clearTimeout(_carritoT);
+    _carritoT=setTimeout(async()=>{
+      try{
+        const {data:{session}}=await sb.auth.getSession();
+        if(!session) return;
+        await sb.rpc('carrito_web_guardar',{p_items:(lista||[]).map(i=>({id:i.id,qty:i.qty||1}))});
+      }catch(_){}
+    },yaMismo?0:1500);
+  }
+  function saveCart(){try{localStorage.setItem('bbl_cart',JSON.stringify(cart));}catch(_){window._cart=cart;}carritoAlServidor(cart);}
   function addToCart(p){if(!p)return;
     try{ if(window.BBLPresencia) BBLPresencia.evento('anadir_al_carrito',
       {producto:p.id, sku:p.sku||null, nombre:(p.name||'').slice(0,60), precio:p.price, moneda:p.currency||'EUR'}); }catch(_){}

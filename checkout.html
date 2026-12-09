@@ -454,6 +454,23 @@
   // ── carrito ──
   function loadCart(){try{return JSON.parse(localStorage.getItem('bbl_cart')||'[]');}catch(_){return [];}}
   let cart=loadCart();
+
+  /* 9-dic-2026 · Carrito abandonado: con sesión iniciada, el carrito también
+     se guarda en el servidor (carrito_web_guardar), para poder recordárselo
+     a quien lo dejó a medias. Sin sesión no se manda nada. Solo id y
+     cantidad; el servidor descarta lo que no sea un producto de verdad. */
+  let _carritoT=null;
+  function carritoAlServidor(lista,yaMismo){
+    clearTimeout(_carritoT);
+    _carritoT=setTimeout(async()=>{
+      try{
+        const {data:{session}}=await sb.auth.getSession();
+        if(!session) return;
+        await sb.rpc('carrito_web_guardar',{p_items:(lista||[]).map(i=>({id:i.id,qty:i.qty||1}))});
+      }catch(_){}
+    },yaMismo?0:1500);
+  }
+  carritoAlServidor(cart);
   let isPrivee=false, elements=null, clientSecret=null, user=null;
 
   // 6-dic · Llega desde la versión web de la app (iPhone), que no puede
@@ -486,7 +503,7 @@
           price:p.price, currency:p.currency||'EUR', image_url:p.image_url,
           qty:Math.max(1,Math.min(99,parseInt(x.q,10)||1)), kit:x.k||undefined });
       });
-      if(nuevo.length){ localStorage.setItem('bbl_cart',JSON.stringify(nuevo)); cart=loadCart(); }
+      if(nuevo.length){ localStorage.setItem('bbl_cart',JSON.stringify(nuevo)); cart=loadCart(); carritoAlServidor(cart); }
     }catch(e){ console.warn('desde_app:',e); }
     try{ history.replaceState(null,'',location.pathname); }catch(_){}
   }
@@ -1012,6 +1029,7 @@
     }
     // Cobrado: el carrito se vacía para no pagarlo dos veces.
     try{ localStorage.removeItem('bbl_cart'); }catch(_){}
+    carritoAlServidor([],true);
     if(GUEST) pintaFinInvitada();
     const tit=document.getElementById('doneTit'), txt=document.getElementById('doneTxt');
     const oid=document.getElementById('doneOid');
