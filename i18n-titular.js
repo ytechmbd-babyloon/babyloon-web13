@@ -1,0 +1,77 @@
+/* ═══════════════════════════════════════════════════════════════════
+   i18n-titular.js · 9-dic-2026 · Andrés Arias
+   Quién vende en la Boutique, en los dieciséis idiomas de la web.
+   Prefijo propio (`tt_`) y fichero propio: `BBL.extend` deja ganar a la
+   ÚLTIMA definición de una clave, y así no se pisa nada de nadie.
+   Los datos (nombre, NIF, domicilio) no están aquí: los da el servidor
+   (`titular_de_la_boutique`), para cambiarlos sin tocar la web.
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  if (!window.BBL || !BBL.extend) return;
+  BBL.extend({
+    es: { tt_eyebrow: 'Boutique', tt_h2: 'Quién vende en la Boutique',
+          tt_p: 'Hasta la constitución de la sociedad, los productos de la Boutique los vende la siguiente titular. Es quien emite la factura y a quien se dirige cualquier reclamación sobre una compra.',
+          tt_k_titular: 'Titular', tt_k_nif: 'NIF', tt_k_forma: 'Forma jurídica', tt_autonoma: 'Empresaria individual (autónoma)',
+          tt_k_domicilio: 'Domicilio', tt_k_email: 'Correo', tt_k_tel: 'Teléfono', tt_vende: 'Vende: {titular} · NIF {nif} · {domicilio}' },
+    en: { tt_eyebrow: 'Boutique', tt_h2: 'Who sells in the Boutique',
+          tt_p: 'Until the company is incorporated, Boutique products are sold by the following owner. She issues the invoice and handles any complaint about a purchase.',
+          tt_k_titular: 'Seller', tt_k_nif: 'Tax ID (NIF)', tt_k_forma: 'Legal form', tt_autonoma: 'Sole trader (self-employed)',
+          tt_k_domicilio: 'Address', tt_k_email: 'Email', tt_k_tel: 'Phone', tt_vende: 'Sold by: {titular} · Tax ID {nif} · {domicilio}' },
+    pt: { tt_eyebrow: 'Boutique', tt_h2: 'Quem vende na Boutique',
+          tt_p: 'Até à constituição da sociedade, os produtos da Boutique são vendidos pela seguinte titular. É ela quem emite a fatura e a quem se dirige qualquer reclamação sobre uma compra.',
+          tt_k_titular: 'Titular', tt_k_nif: 'NIF', tt_k_forma: 'Forma jurídica', tt_autonoma: 'Empresária em nome individual (trabalhadora independente)',
+          tt_k_domicilio: 'Morada', tt_k_email: 'E-mail', tt_k_tel: 'Telefone', tt_vende: 'Vende: {titular} · NIF {nif} · {domicilio}' },
+    fr: { tt_eyebrow: 'Boutique', tt_h2: 'Qui vend dans la Boutique',
+          tt_p: "Jusqu'à la constitution de la société, les produits de la Boutique sont vendus par la titulaire suivante. C'est elle qui émet la facture et à qui s'adresse toute réclamation concernant un achat.",
+          tt_k_titular: 'Titulaire', tt_k_nif: 'Numéro fiscal (NIF)', tt_k_forma: 'Forme juridique', tt_autonoma: 'Entrepreneuse individuelle (travailleuse indépendante)',
+          tt_k_domicilio: 'Adresse', tt_k_email: 'E-mail', tt_k_tel: 'Téléphone', tt_vende: 'Vendu par : {titular} · NIF {nif} · {domicilio}' },
+    de: { tt_eyebrow: 'Boutique', tt_h2: 'Wer in der Boutique verkauft',
+          tt_p: 'Bis zur Gründung der Gesellschaft werden die Produkte der Boutique von der folgenden Inhaberin verkauft. Sie stellt die Rechnung aus und ist Ansprechpartnerin für jede Reklamation zu einem Kauf.',
+          tt_k_titular: 'Inhaberin', tt_k_nif: 'Steuernummer (NIF)', tt_k_forma: 'Rechtsform', tt_autonoma: 'Einzelunternehmerin (selbstständig)',
+          tt_k_domicilio: 'Anschrift', tt_k_email: 'E-Mail', tt_k_tel: 'Telefon', tt_vende: 'Verkauf durch: {titular} · NIF {nif} · {domicilio}' },
+    it: { tt_eyebrow: 'Boutique', tt_h2: 'Chi vende nella Boutique',
+          tt_p: 'Fino alla costituzione della società, i prodotti della Boutique sono venduti dalla seguente titolare. È lei a emettere la fattura e a ricevere qualsiasi reclamo su un acquisto.',
+          tt_k_titular: 'Titolare', tt_k_nif: 'Codice fiscale (NIF)', tt_k_forma: 'Forma giuridica', tt_autonoma: 'Imprenditrice individuale (lavoratrice autonoma)',
+          tt_k_domicilio: 'Indirizzo', tt_k_email: 'E-mail', tt_k_tel: 'Telefono', tt_vende: 'Venduto da: {titular} · NIF {nif} · {domicilio}' },
+    nl: { tt_eyebrow: 'Boutique', tt_h2: 'Wie verkoopt in de Boutique',
+          tt_p: 'Tot de oprichting van de vennootschap worden de producten van de Boutique verkocht door de volgende eigenares. Zij stelt de factuur op en is het aanspreekpunt voor elke klacht over een aankoop.',
+          tt_k_titular: 'Eigenares', tt_k_nif: 'Fiscaal nummer (NIF)', tt_k_forma: 'Rechtsvorm', tt_autonoma: 'Eenmanszaak (zelfstandige)',
+          tt_k_domicilio: 'Adres', tt_k_email: 'E-mail', tt_k_tel: 'Telefoon', tt_vende: 'Verkocht door: {titular} · NIF {nif} · {domicilio}' },
+    pl: { tt_eyebrow: 'Boutique', tt_h2: 'Kto sprzedaje w Boutique',
+          tt_p: 'Do czasu założenia spółki produkty Boutique sprzedaje następująca właścicielka. To ona wystawia fakturę i do niej należy kierować wszelkie reklamacje dotyczące zakupu.',
+          tt_k_titular: 'Właścicielka', tt_k_nif: 'Numer podatkowy (NIF)', tt_k_forma: 'Forma prawna', tt_autonoma: 'Jednoosobowa działalność gospodarcza',
+          tt_k_domicilio: 'Adres', tt_k_email: 'E-mail', tt_k_tel: 'Telefon', tt_vende: 'Sprzedawca: {titular} · NIF {nif} · {domicilio}' },
+    el: { tt_eyebrow: 'Boutique', tt_h2: 'Ποιος πουλά στη Boutique',
+          tt_p: 'Μέχρι τη σύσταση της εταιρείας, τα προϊόντα της Boutique πωλούνται από την ακόλουθη δικαιούχο. Εκείνη εκδίδει το τιμολόγιο και σε εκείνη απευθύνεται κάθε παράπονο για μια αγορά.',
+          tt_k_titular: 'Δικαιούχος', tt_k_nif: 'Φορολογικός αριθμός (NIF)', tt_k_forma: 'Νομική μορφή', tt_autonoma: 'Ατομική επιχείρηση (αυτοαπασχολούμενη)',
+          tt_k_domicilio: 'Διεύθυνση', tt_k_email: 'Email', tt_k_tel: 'Τηλέφωνο', tt_vende: 'Πωλείται από: {titular} · NIF {nif} · {domicilio}' },
+    hu: { tt_eyebrow: 'Boutique', tt_h2: 'Ki értékesít a Boutique-ban',
+          tt_p: 'A társaság megalapításáig a Boutique termékeit az alábbi tulajdonos értékesíti. Ő állítja ki a számlát, és hozzá lehet fordulni bármilyen vásárlással kapcsolatos panasszal.',
+          tt_k_titular: 'Tulajdonos', tt_k_nif: 'Adószám (NIF)', tt_k_forma: 'Jogi forma', tt_autonoma: 'Egyéni vállalkozó',
+          tt_k_domicilio: 'Cím', tt_k_email: 'E-mail', tt_k_tel: 'Telefon', tt_vende: 'Értékesítő: {titular} · NIF {nif} · {domicilio}' },
+    ru: { tt_eyebrow: 'Бутик', tt_h2: 'Кто продаёт в Бутике',
+          tt_p: 'До регистрации компании товары Бутика продаёт следующая владелица. Она выставляет счёт, и к ней следует обращаться с любой претензией по покупке.',
+          tt_k_titular: 'Владелица', tt_k_nif: 'Налоговый номер (NIF)', tt_k_forma: 'Правовая форма', tt_autonoma: 'Индивидуальный предприниматель',
+          tt_k_domicilio: 'Адрес', tt_k_email: 'Эл. почта', tt_k_tel: 'Телефон', tt_vende: 'Продавец: {titular} · NIF {nif} · {domicilio}' },
+    sv: { tt_eyebrow: 'Boutique', tt_h2: 'Vem säljer i Boutique',
+          tt_p: 'Fram till att bolaget bildas säljs Boutiques produkter av följande innehavare. Hon utfärdar fakturan och tar emot alla reklamationer om ett köp.',
+          tt_k_titular: 'Innehavare', tt_k_nif: 'Skattenummer (NIF)', tt_k_forma: 'Företagsform', tt_autonoma: 'Enskild näringsidkare',
+          tt_k_domicilio: 'Adress', tt_k_email: 'E-post', tt_k_tel: 'Telefon', tt_vende: 'Säljs av: {titular} · NIF {nif} · {domicilio}' },
+    ar: { tt_eyebrow: 'البوتيك', tt_h2: 'من يبيع في البوتيك',
+          tt_p: 'إلى حين تأسيس الشركة، تبيع منتجات البوتيك المالكة التالية. هي من تُصدر الفاتورة وإليها تُوجَّه أي شكوى بخصوص عملية شراء.',
+          tt_k_titular: 'المالكة', tt_k_nif: 'الرقم الضريبي (NIF)', tt_k_forma: 'الشكل القانوني', tt_autonoma: 'مؤسسة فردية (عاملة لحسابها الخاص)',
+          tt_k_domicilio: 'العنوان', tt_k_email: 'البريد الإلكتروني', tt_k_tel: 'الهاتف', tt_vende: 'البائعة: {titular} · الرقم الضريبي {nif} · {domicilio}' },
+    zh: { tt_eyebrow: '精品店', tt_h2: '谁在精品店销售',
+          tt_p: '在公司成立之前，精品店的商品由以下经营者销售。她负责开具发票，并受理有关购买的任何投诉。',
+          tt_k_titular: '经营者', tt_k_nif: '税号（NIF）', tt_k_forma: '法律形式', tt_autonoma: '个体经营者',
+          tt_k_domicilio: '地址', tt_k_email: '电子邮箱', tt_k_tel: '电话', tt_vende: '销售方：{titular} · 税号 {nif} · {domicilio}' },
+    ja: { tt_eyebrow: 'ブティック', tt_h2: 'ブティックの販売者',
+          tt_p: '会社の設立までは、ブティックの商品は以下の事業者が販売します。請求書の発行と、購入に関するお問い合わせ・苦情の受付はこの事業者が行います。',
+          tt_k_titular: '事業者', tt_k_nif: '納税者番号（NIF）', tt_k_forma: '事業形態', tt_autonoma: '個人事業主',
+          tt_k_domicilio: '住所', tt_k_email: 'メール', tt_k_tel: '電話', tt_vende: '販売者：{titular}・NIF {nif}・{domicilio}' },
+    ko: { tt_eyebrow: '부티크', tt_h2: '부티크 판매자',
+          tt_p: '법인 설립 전까지 부티크 상품은 아래 사업자가 판매합니다. 이 사업자가 인보이스를 발행하며, 구매 관련 모든 문의와 불만을 접수합니다.',
+          tt_k_titular: '사업자', tt_k_nif: '세금 번호(NIF)', tt_k_forma: '사업 형태', tt_autonoma: '개인 사업자',
+          tt_k_domicilio: '주소', tt_k_email: '이메일', tt_k_tel: '전화', tt_vende: '판매자: {titular} · NIF {nif} · {domicilio}' }
+  });
+})();
