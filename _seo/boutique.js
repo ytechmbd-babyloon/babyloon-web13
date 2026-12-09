@@ -39,7 +39,7 @@ export const PAISES = {
 };
 const LANGS_DESC = ['es', 'en', 'de', 'fr', 'pt', 'it', 'sv', 'ar', 'ja', 'ru', 'zh', 'ko'];
 const SIMBOLO = { EUR: '€', USD: '$', GBP: '£', SEK: 'kr' };
-const COLS = 'id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,sku,paises_de_venta,shipping_days_min,shipping_days_max,updated_at,edicion_limitada_hasta,'
+const COLS = 'id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,sku,paises_de_venta,shipping_days_min,shipping_days_max,updated_at,edicion_limitada_hasta,fuera_de_anuncios,'
   + LANGS_DESC.map((l) => 'description_' + l).join(',') + ',description';
 
 /* ── Textos de la página (16 idiomas; los que falten, en español) ─────── */
@@ -407,6 +407,8 @@ async function feed(ctx, k, pais, canal) {
   const items = [];
   for (const p of ps) {
     if (!vendeEn(p, pais)) continue;
+    // 9-dic · Fuera de los catálogos de anuncios (p. ej. aclarantes de piel), pero a la venta en la tienda.
+    if (p.fuera_de_anuncios) continue;
     const v = convertir(p.price, p.currency, moneda, fx);
     if (v == null || v <= 0) continue;
     const vo = rebaja(p, v, moneda, fx);
