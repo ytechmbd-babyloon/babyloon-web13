@@ -1,7 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════
-   Babyloon Web · Baby
+   Babyloon Web · JESS
    ───────────────────────────────────────────────────────────────
-   Baby ya vivía dentro de las dos apps. En la web no estaba, que es
+   JESS ya vivía dentro de las dos apps. En la web no estaba, que es
    justo donde llega quien todavía no sabe qué es Babyloon.
 
    Aquí distingue tres personas, y la diferencia NO la decide esta
@@ -39,7 +39,7 @@
       return { '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' }[c];
     });
   }
-  // Baby escribe en prosa, no en HTML. Se respetan los saltos de línea
+  // JESS escribe en prosa, no en HTML. Se respetan los saltos de línea
   // y poco más: todo lo demás va escapado.
   function texto(s) {
     return esc(s).replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
@@ -67,7 +67,7 @@
     /* `dvh` es la altura de la ventana DESCONTANDO la barra del navegador,
        que es justo lo que hace falta en un movil. Pero Safari no lo
        entiende hasta la 15.4, y una unidad que el navegador no entiende
-       TIRA LA DECLARACION ENTERA: la ventana de Baby se quedaria con
+       TIRA LA DECLARACION ENTERA: la ventana de JESS se quedaria con
        `height:auto` y se desplomaria. Se pone antes la version con `vh`,
        que entiende todo el mundo, y el navegador que sepa la pisa. */
     '  height:min(600px,calc(100vh - 40px));',
@@ -136,7 +136,7 @@
       if (window.BBLPresencia && BBLPresencia.sesion()) return BBLPresencia.sesion();
     } catch (_) {}
     // Si presencia.js no está (o el visitante rechazó cookies y aún no ha
-    // generado id), Baby se fabrica uno de usar y tirar: el freno de
+    // generado id), JESS se fabrica uno de usar y tirar: el freno de
     // `baby_puede_hablar` necesita algo con lo que contar.
     try {
       var s = sessionStorage.getItem('bbl_baby_ses');
@@ -174,11 +174,11 @@
     panel = document.createElement('div');
     panel.id = 'bbl-baby';
     panel.setAttribute('role', 'dialog');
-    panel.setAttribute('aria-label', 'Baby');
+    panel.setAttribute('aria-label', 'JESS');
     panel.innerHTML =
       '<div class="bb-head">' +
         '<div class="bb-av"><svg viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg></div>' +
-        '<div class="bb-who"><b>Baby</b><span id="bbSub"></span></div>' +
+        '<div class="bb-who"><b>JESS</b><span id="bbSub"></span></div>' +
         '<button class="bb-x" id="bbX" type="button" aria-label="Cerrar">&times;</button>' +
       '</div>' +
       '<div class="bb-list" id="bbList"></div>' +
@@ -221,14 +221,14 @@
 
   function textos() {
     if (!montado) return;
-    btn.querySelector('.et').textContent = t('bb_abrir', 'Hablar con Baby');
+    btn.querySelector('.et').textContent = t('bb_abrir', 'Hablar con JESS');
     document.getElementById('bbSub').textContent =
       ROL === 'profesional' ? t('bb_sub_pro', 'Tu agenda y tus ganancias')
       : ROL === 'cliente'   ? t('bb_sub_cliente', 'Tus reservas y tus pedidos')
       :                       t('bb_sub_visitante', 'Te cuento qué es Babyloon');
-    inputEl.setAttribute('placeholder', t('bb_ph', 'Escribe a Baby…'));
+    inputEl.setAttribute('placeholder', t('bb_ph', 'Escribe a JESS…'));
     document.getElementById('bbLegal').textContent =
-      t('bb_legal', 'Baby es una asistente automática. No le des datos de pago.');
+      t('bb_legal', 'JESS es una asistente automática. No le des datos de pago.');
     pintarChips();
     if (!historia.length) pintar();
   }
@@ -242,7 +242,7 @@
       return NOMBRE ? t('bb_saludo_cliente', 'Hola, {n}. Puedo mirar tus reservas y tus pedidos, y ayudarte a elegir. ¿Qué necesitas?').replace('{n}', NOMBRE)
                     : t('bb_saludo_cliente_sin', 'Hola. Puedo mirar tus reservas y tus pedidos, y ayudarte a elegir. ¿Qué necesitas?');
     }
-    return t('bb_saludo_visitante', 'Soy Baby. Te cuento qué es Babyloon en dos frases, o te resuelvo la duda que traigas.');
+    return t('bb_saludo_visitante', 'Soy JESS. Te cuento qué es Babyloon en dos frases, o te resuelvo la duda que traigas.');
   }
 
   function chips() {
@@ -350,7 +350,7 @@
     recuperar();
     montar();
     quienSoy();
-    // Si la persona ya estaba hablando con Baby en esta pestaña, se le
+    // Si la persona ya estaba hablando con JESS en esta pestaña, se le
     // devuelve la conversación abierta al cambiar de página.
     try { if (sessionStorage.getItem('bbl_baby_open') === '1') abrir(); } catch (_) {}
     window.addEventListener('beforeunload', function () {
@@ -362,7 +362,7 @@
   window.BBLBaby = {
     abrir: abrir, cerrar: cerrar,
     rol: function () { return ROL; },
-    // Para abrir a Baby desde cualquier botón de la web con un mensaje ya
+    // Para abrir a JESS desde cualquier botón de la web con un mensaje ya
     // escrito: BBLBaby.preguntar('¿Trabajáis en Tokio?')
     preguntar: function (m) { abrir(); enviar(m); }
   };

@@ -25,7 +25,7 @@
 - Seguimiento en el mapa del trayecto del profesional hacia la reserva.
 - Pasaporte de belleza: tus fórmulas, alergias y preferencias viajan contigo.
 - Modo Viaje para encontrar profesional en tu destino.
-- Baby, asistente con inteligencia artificial, en la app y en la web.
+- JESS, asistente con inteligencia artificial, en la app y en la web.
 - Boutique, tarjetas regalo, rutinas de autocuidado y membresía Cliente Privée con cashback.
 
 ## Funciones y beneficios para profesionales

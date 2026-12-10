@@ -208,7 +208,7 @@ sv:{nv:"Ny version av {app}",ns:"Uppdatera för att få de senaste förbättring
        pulsa, en 45.
      Nunca dentro de la app web instalada ni encima de la entrada, las
      cookies, el viaje a pantalla completa o una ficha abierta. En el
-     ordenador, abajo a la izquierda: no tapa a Baby ni el contenido. */
+     ordenador, abajo a la izquierda: no tapa a JESS ni el contenido. */
   const K_HASTA = "bbl_app_aviso_hasta", K_VISTO = "bbl_app_aviso_visto", K_BUILD = "bbl_app_build_";
   const VERSIONES = "https://descargas.babyloon.app/version.json";
   function leer(s,k){ try{ return s.getItem(k); }catch(_){ return null; } }
