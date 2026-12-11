@@ -57,3 +57,10 @@ Después, `npx wrangler deploy` desde `BABYLOON`, como siempre.
 ## Deshacer
 Quitar `main` y `run_worker_first` del `wrangler.jsonc` y volver a publicar: la web vuelve a servir
 solo los archivos.
+
+## IndexNow (11-dic-2026)
+`/f8b06eab04d7c895c431069dc17d947b.txt` es la clave pública de IndexNow (no es un secreto:
+los buscadores la leen para comprobar que los avisos vienen de babyloon.app). No borrar ni renombrar.
+Los avisos los manda Supabase: `seo_indexnow_enviar()` cada hora (cron `seo-indexnow`), con lo que
+van dejando en `seo_indexnow_cola` los cambios de productos de la Boutique y cada versión SEO publicada.
+Encendido/apagado: `seo_indexnow_ajustes.activo`.
