@@ -121,6 +121,18 @@ const quitarHtml = (s) => String(s ?? '').replace(/<[^>]*>/g, ' ').replace(/\s+/
 export const slug = (s) => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase()
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 70) || 'producto';
 export const rutaProducto = (p) => `/boutique/p/${slug(p.name)}-${String(p.id).slice(0, 8)}`;
+/* 11-dic-2026 · Si la descripción del proveedor es pobre (solo su título, < 120
+   caracteres), la de buscadores y feeds se completa con datos nuestros, en el
+   idioma pedido y con los textos de TX: nombre, marca, categoría, plazo e IVA. */
+function descripcionRica(p, l, catN, t, dMin = p.shipping_days_min, dMax = p.shipping_days_max) {
+  const d = descripcion(p, l);
+  if (d.length >= 120) return d;
+  const partes = [nombre(p, l), [p.brand || t.sel, catN].filter(Boolean).join(' · ')];
+  if (dMin && dMax) partes.push(t.envio.replace('{a}', dMin).replace('{b}', dMax));
+  partes.push(t.iva);
+  const extra = partes.filter(Boolean).join('. ').replace(/\.\./g, '.');
+  return d && !extra.toLowerCase().includes(d.toLowerCase()) ? `${extra} ${d}` : extra;
+}
 function descripcion(p, l) { return quitarHtml(p['description_' + l] || (l !== 'es' && p.description_en) || p.description_es || p.description || ''); }
 /** Un nombre en el idioma pedido: el suyo si lo hay; si no, la primera frase de la descripción en ese idioma. */
 // El título sale de la primera frase de la descripción: sin «Nuestro…», «Este…»
@@ -303,18 +315,38 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
     const comprar = `/boutique.html?p=${p.id}${lang === 'es' ? '' : '&lang=' + lang}`;
     const canon = BASE + buena + idq;
     const rel = ps.filter((x) => x.category === p.category && x.id !== p.id && vendeEn(x, pais)).slice(0, 8);
+    // 11-dic · Envío y devoluciones, para los resultados de producto de Google.
+    const envL = await envios(ctx, clavePublica, pais, moneda);
+    const eP = Array.isArray(envL) ? envL.find((e) => e.id === p.id) : null;
+    const dMin = Number.isInteger(eP?.dias_min) ? eP.dias_min : p.shipping_days_min;
+    const dMax = Number.isInteger(eP?.dias_max) ? eP.dias_max : p.shipping_days_max;
+    const envioLd = eP && eP.envio != null && eP.moneda === moneda ? {
+      '@type': 'OfferShippingDetails',
+      shippingRate: { '@type': 'MonetaryAmount', value: Number(eP.envio).toFixed(2), currency: moneda },
+      shippingDestination: { '@type': 'DefinedRegion', addressCountry: pais },
+      ...(dMin && dMax ? { deliveryTime: { '@type': 'ShippingDeliveryTime',
+        handlingTime: { '@type': 'QuantitativeValue', minValue: 0, maxValue: 3, unitCode: 'DAY' },
+        transitTime: { '@type': 'QuantitativeValue', minValue: dMin, maxValue: dMax, unitCode: 'DAY' } } } : {}),
+    } : undefined;
+    const devolucionLd = { '@type': 'MerchantReturnPolicy', applicableCountry: pais,
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow', merchantReturnDays: 30,
+      returnMethod: 'https://schema.org/ReturnByMail', returnFees: 'https://schema.org/ReturnFeesCustomerResponsibility' };
+    const dRica = descripcionRica(p, lang, catN, t, dMin, dMax);
     const ld = { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'Product', name: n, description: corta(d, 4900), image: imgs, sku: p.sku || String(p.id).slice(0, 8),
+      { '@type': 'Product', name: n, description: corta(dRica, 4900), image: imgs, sku: p.sku || String(p.id).slice(0, 8),
         brand: { '@type': 'Brand', name: marca }, category: catN, url: canon,
         offers: v == null ? undefined : { '@type': 'Offer', url: canon, priceCurrency: moneda, price: v.toFixed(2),
           availability: enStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
-          itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', name: 'Babyloon', url: BASE } } },
+          itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', '@id': BASE + '/#organization', name: 'Babyloon', url: BASE },
+          priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
+          ...(envioLd ? { shippingDetails: envioLd } : {}), hasMerchantReturnPolicy: devolucionLd } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: t.inicio, item: BASE + '/' },
         { '@type': 'ListItem', position: 2, name: t.boutique, item: BASE + '/boutique.html' },
         { '@type': 'ListItem', position: 3, name: catN, item: BASE + catR },
         { '@type': 'ListItem', position: 4, name: n, item: canon }] }] };
-    const envio = p.shipping_days_min && p.shipping_days_max ? t.envio.replace('{a}', p.shipping_days_min).replace('{b}', p.shipping_days_max) : '';
+    // 11-dic · El plazo visible es el mismo que cobra el carrito y declaran feed y datos estructurados.
+    const envio = dMin && dMax ? t.envio.replace('{a}', dMin).replace('{b}', dMax) : '';
     const cuerpo = `<div class="migas"><a href="/${idq}">${esc(t.inicio)}</a> › <a href="/boutique.html${idq}">${esc(t.boutique)}</a> › <a href="${esc(catR + idq)}">${esc(catN)}</a></div>
 <article class="ficha">
 <div class="galeria"><img class="prin" src="${esc(imgs[0] || '')}" alt="${esc(n)}" />
@@ -327,7 +359,7 @@ ${envio ? `<div class="envio">${esc(envio)}</div>` : ''}
 <div class="desc">${esc(d)}</div></div>
 </article>
 ${rel.length ? `<h2>${esc(t.relacionados)}</h2><div class="rejilla">${rel.map((x) => tarjeta(x, lang, pais, fx, idq)).join('')}</div>` : ''}`;
-    return html(pagina({ lang, titulo: `${corta(n, 55)} · ${t.boutique} Babyloon`, desc: corta(d, 158), canonica: canon,
+    return html(pagina({ lang, titulo: `${corta(n, 55)} · ${t.boutique} Babyloon`, desc: corta(dRica, 158), canonica: canon,
       alternas: alt(buena), img: imgs[0], cuerpo, ld, tipoOg: 'product',
       extraHead: v != null ? `<meta property="product:price:amount" content="${v.toFixed(2)}" />\n<meta property="product:price:currency" content="${moneda}" />` : '' }));
   }
@@ -426,7 +458,7 @@ async function feed(ctx, k, pais, canal) {
       + (limitada && vo ? `<g:sale_price_effective_date>${new Date().toISOString().slice(0, 19)}Z/${new Date(p.edicion_limitada_hasta).toISOString().slice(0, 19)}Z</g:sale_price_effective_date>` : '');
     const precio = vo ? `<g:price>${vo.toFixed(2)} ${moneda}</g:price><g:sale_price>${v.toFixed(2)} ${moneda}</g:sale_price>` : `<g:price>${v.toFixed(2)} ${moneda}</g:price>`;
     items.push(`<item><g:id>${xmlEsc(p.sku || String(p.id).slice(0, 8))}</g:id><g:title>${xmlEsc(corta(nombre(p, lang), 150))}</g:title>`
-      + `<g:description>${xmlEsc(corta(descripcion(p, lang), 4900))}</g:description><g:link>${xmlEsc(link)}</g:link>`
+      + `<g:description>${xmlEsc(corta(descripcionRica(p, lang, nombreCategoria(cats, p.category, lang), tx(lang), envioDe.get(p.id)?.dias_min ?? p.shipping_days_min, envioDe.get(p.id)?.dias_max ?? p.shipping_days_max), 4900))}</g:description><g:link>${xmlEsc(link)}</g:link>`
       + `<g:image_link>${xmlEsc(imgs[0])}</g:image_link>${imgs.slice(1).map((i) => `<g:additional_image_link>${xmlEsc(i)}</g:additional_image_link>`).join('')}`
       + `<g:availability>${p.in_stock === false ? 'out_of_stock' : 'in_stock'}</g:availability>${precio}`
       + `<g:brand>${xmlEsc(p.brand || 'Babyloon Selection')}</g:brand><g:condition>new</g:condition><g:identifier_exists>no</g:identifier_exists>`
