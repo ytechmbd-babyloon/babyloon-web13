@@ -146,9 +146,24 @@ const xml = esc;
 const t = (m, l) => (m && (m[l] || m.es)) || '';
 const tl = (m, l) => (m && ((m[l] && m[l].length ? m[l] : null) || m.es)) || [];
 
+/* 11-dic-2026 · Cada idioma es su propia página para Google: canónica a sí misma
+   (?lang=xx) y hreflang con todas las versiones, en TODAS las páginas indexables,
+   no solo en la portada. Antes, las versiones en otros idiomas apuntaban a la
+   española y Google solo indexaba el español (138 páginas «alternativas»). */
+// La dirección limpia, sin «.html»: Cloudflare redirige /pagina.html → /pagina, y una
+// canónica que redirige no se indexa (las 106 «página con redirección»).
+function urlIdioma(d, pagina, l) {
+  return (pagina.portada ? d.base + '/' : d.base + pagina.ruta.replace(/\.html$/, '')) + (l === 'es' ? '' : '?lang=' + l);
+}
+/** Los idiomas en los que esta página es una página propia: el español siempre y
+    los que tienen título y descripción escritos (Marketing → SEO). En los demás, la
+    página se sirve traducida pero apunta a la española: así Google nunca ve una
+    versión con el título en otro idioma. */
+function idiomasDe(d, pagina) {
+  return (d.idiomas || []).filter((l) => l === 'es' || (pagina.titulo && pagina.titulo[l] && pagina.descripcion && pagina.descripcion[l]));
+}
 function canonica(d, pagina, lang) {
-  if (pagina.portada) return `${d.base}/${lang === 'es' ? '' : '?lang=' + lang}`;
-  return d.base + pagina.ruta;
+  return urlIdioma(d, pagina, idiomasDe(d, pagina).includes(lang) ? lang : 'es');
 }
 
 /* ── La cabecera de cada página ───────────────────────────────────────── */
@@ -168,9 +183,10 @@ function cabecera(d, pagina, lang) {
   L.push(`<meta name="robots" content="${pagina.indexar ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, nofollow'}" />`);
   if (pagina.indexar) {
     L.push(`<link rel="canonical" href="${esc(url)}" />`);
-    if (pagina.portada) {
-      for (const l of d.idiomas) L.push(`<link rel="alternate" hreflang="${l}" href="${esc(`${d.base}/${l === 'es' ? '' : '?lang=' + l}`)}" />`);
-      L.push(`<link rel="alternate" hreflang="x-default" href="${esc(d.base + '/')}" />`);
+    const ids = idiomasDe(d, pagina);
+    if (ids.length > 1) {
+      for (const l of ids) L.push(`<link rel="alternate" hreflang="${l}" href="${esc(urlIdioma(d, pagina, l))}" />`);
+      L.push(`<link rel="alternate" hreflang="x-default" href="${esc(urlIdioma(d, pagina, 'es'))}" />`);
     }
   }
   if (pagina.portada) {
@@ -263,15 +279,13 @@ function robots(d) {
 function sitemap(seo) {
   const d = seo.datos;
   const hoy = String(seo.publicada_en || new Date().toISOString()).slice(0, 10);
-  const filas = d.paginas.filter((p) => p.indexar && p.en_sitemap).map((p) => {
-    const loc = p.portada ? d.base + '/' : d.base + p.ruta;
-    let alt = '';
-    if (p.portada) {
-      alt = d.idiomas.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${xml(`${d.base}/${l === 'es' ? '' : '?lang=' + l}`)}"/>`).join('')
-        + `<xhtml:link rel="alternate" hreflang="x-default" href="${xml(d.base + '/')}"/>`;
-    }
+  // 11-dic · Una entrada por página y por idioma, cada una con todas sus versiones.
+  const filas = d.paginas.filter((p) => p.indexar && p.en_sitemap).flatMap((p) => {
+    const ids = idiomasDe(d, p);
+    const alt = ids.length < 2 ? '' : ids.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${xml(urlIdioma(d, p, l))}"/>`).join('')
+      + `<xhtml:link rel="alternate" hreflang="x-default" href="${xml(urlIdioma(d, p, 'es'))}"/>`;
     const pri = Math.max(0, Math.min(1, Number(p.prioridad) || 0.5));
-    return `<url><loc>${xml(loc)}</loc><lastmod>${hoy}</lastmod><changefreq>${xml(p.frecuencia || 'monthly')}</changefreq><priority>${pri.toFixed(pri * 100 % 10 ? 2 : 1)}</priority>${alt}</url>`;
+    return ids.map((l) => `<url><loc>${xml(urlIdioma(d, p, l))}</loc><lastmod>${hoy}</lastmod><changefreq>${xml(p.frecuencia || 'monthly')}</changefreq><priority>${pri.toFixed(pri * 100 % 10 ? 2 : 1)}</priority>${alt}</url>`);
   });
   return '<?xml version="1.0" encoding="UTF-8"?>\n'
     + '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'

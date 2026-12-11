@@ -260,7 +260,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <body>
 <div class="wrap">
 <header><a class="logo" href="/${lang === 'es' ? '' : '?lang=' + lang}">Babyl<b>∞</b>n</a>
-<nav class="nav"><a href="/boutique.html${lang === 'es' ? '' : '?lang=' + lang}">${esc(tx(lang).boutique)}</a></nav></header>
+<nav class="nav"><a href="/boutique${lang === 'es' ? '' : '?lang=' + lang}">${esc(tx(lang).boutique)}</a></nav></header>
 ${cuerpo}
 <footer>© Babyloon · <a href="/privacidad.html">Privacidad</a> · <a href="/envios-y-devoluciones.html">Envíos y devoluciones</a> · <a href="/contacto.html">Contacto</a></footer>
 </div>
@@ -312,7 +312,7 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
     const catN = nombreCategoria(cats, p.category, lang);
     const catR = `/boutique/c/${slugCategoria(cats, p.category)}`;
     const marca = p.brand || t.sel;
-    const comprar = `/boutique.html?p=${p.id}${lang === 'es' ? '' : '&lang=' + lang}`;
+    const comprar = `/boutique?p=${p.id}${lang === 'es' ? '' : '&lang=' + lang}`;
     const canon = BASE + buena + idq;
     const rel = ps.filter((x) => x.category === p.category && x.id !== p.id && vendeEn(x, pais)).slice(0, 8);
     // 11-dic · Envío y devoluciones, para los resultados de producto de Google.
@@ -342,12 +342,12 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
           ...(envioLd ? { shippingDetails: envioLd } : {}), hasMerchantReturnPolicy: devolucionLd } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: t.inicio, item: BASE + '/' },
-        { '@type': 'ListItem', position: 2, name: t.boutique, item: BASE + '/boutique.html' },
+        { '@type': 'ListItem', position: 2, name: t.boutique, item: BASE + '/boutique' },
         { '@type': 'ListItem', position: 3, name: catN, item: BASE + catR },
         { '@type': 'ListItem', position: 4, name: n, item: canon }] }] };
     // 11-dic · El plazo visible es el mismo que cobra el carrito y declaran feed y datos estructurados.
     const envio = dMin && dMax ? t.envio.replace('{a}', dMin).replace('{b}', dMax) : '';
-    const cuerpo = `<div class="migas"><a href="/${idq}">${esc(t.inicio)}</a> › <a href="/boutique.html${idq}">${esc(t.boutique)}</a> › <a href="${esc(catR + idq)}">${esc(catN)}</a></div>
+    const cuerpo = `<div class="migas"><a href="/${idq}">${esc(t.inicio)}</a> › <a href="/boutique${idq}">${esc(t.boutique)}</a> › <a href="${esc(catR + idq)}">${esc(catN)}</a></div>
 <article class="ficha">
 <div class="galeria"><img class="prin" src="${esc(imgs[0] || '')}" alt="${esc(n)}" />
 ${imgs.length > 1 ? `<div class="minis">${imgs.slice(1, 7).map((i) => `<img src="${esc(i)}" alt="${esc(n)}" loading="lazy" />`).join('')}</div>` : ''}</div>
@@ -380,12 +380,12 @@ ${rel.length ? `<h2>${esc(t.relacionados)}</h2><div class="rejilla">${rel.map((x
         mainEntity: { '@type': 'ItemList', itemListElement: lista.slice(0, 50).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: BASE + rutaProducto(x) + idq, name: nombre(x, lang) })) } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: t.inicio, item: BASE + '/' },
-        { '@type': 'ListItem', position: 2, name: t.boutique, item: BASE + '/boutique.html' },
+        { '@type': 'ListItem', position: 2, name: t.boutique, item: BASE + '/boutique' },
         { '@type': 'ListItem', position: 3, name: catN, item: canon }] }] };
-    const cuerpo = `<div class="migas"><a href="/${idq}">${esc(t.inicio)}</a> › <a href="/boutique.html${idq}">${esc(t.boutique)}</a></div>
+    const cuerpo = `<div class="migas"><a href="/${idq}">${esc(t.inicio)}</a> › <a href="/boutique${idq}">${esc(t.boutique)}</a></div>
 <h1>${esc(catN)}</h1><p class="intro">${esc(t.desc_c.replace('{c}', catN))} · ${lista.length} ${esc(t.productos)}</p>
 <div class="rejilla">${lista.map((x) => tarjeta(x, lang, pais, fx, idq)).join('')}</div>
-<p><a class="btn" href="/boutique.html?cat=${encodeURIComponent(cat)}${lang === 'es' ? '' : '&lang=' + lang}">${esc(t.volver)}</a></p>`;
+<p><a class="btn" href="/boutique?cat=${encodeURIComponent(cat)}${lang === 'es' ? '' : '&lang=' + lang}">${esc(t.volver)}</a></p>`;
     return html(pagina({ lang, titulo: t.titulo_c.replace('{c}', catN), desc: corta(t.desc_c.replace('{c}', catN), 158), canonica: canon,
       alternas: alt(base), img: c?.foto || lista[0]?.image_url, cuerpo, ld }));
   }
@@ -469,7 +469,7 @@ async function feed(ctx, k, pais, canal) {
 <rss version="2.0" xmlns:g="http://base.google.com/ns/1.0">
 <channel>
 <title>Babyloon Boutique · ${pais}</title>
-<link>${BASE}/boutique.html</link>
+<link>${BASE}/boutique</link>
 <description>Babyloon Boutique — ${pais} (${moneda})</description>
 ${items.join('\n')}
 </channel>
