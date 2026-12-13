@@ -676,3 +676,66 @@
   if (document.readyState !== 'loading') setTimeout(arranca, 0);
   else document.addEventListener('DOMContentLoaded', arranca);
 })();
+
+/* ═══════════════════════════════════════════════════════════════════
+   13-dic-2026 · Google Analytics 4
+   Solo con «Medición» aceptada. El identificador (G-XXXXXXX) sale del panel
+   (Marketing → Integraciones → Google Analytics) por pixeles_publicos, igual
+   que los píxeles de Meta y TikTok. IP anonimizada y sin señales de
+   publicidad de Google. Recibe los eventos de la Boutique con los nombres
+   de comercio electrónico de GA4.
+   ═══════════════════════════════════════════════════════════════════ */
+(function () {
+  var cargado = false;
+  var MAPA_GA = { ver_producto: 'view_item', anadir_al_carrito: 'add_to_cart', empezar_pago: 'begin_checkout', pedido_hecho: 'purchase', descarga_app: 'generate_lead' };
+  function puede() { try { return !!(window.BBLCookies && window.BBLCookies.permite('medicion')); } catch (_) { return false; } }
+  function datosGA(nombre, p) {
+    p = p || {};
+    var d = {}, v = p.total != null ? p.total : p.precio;
+    if (v != null && !isNaN(Number(v))) { d.value = Number(v); d.currency = String(p.moneda || 'EUR').toUpperCase(); }
+    if (p.producto) d.items = [{ item_id: String(p.sku || String(p.producto).slice(0, 8)), item_name: p.nombre ? String(p.nombre).slice(0, 100) : undefined, price: d.value, quantity: 1 }];
+    else if (p.skus && p.skus.length) d.items = p.skus.slice(0, 50).map(function (s) { return { item_id: String(s) }; });
+    if (nombre === 'pedido_hecho') { d.transaction_id = String(p.pedido || p.referencia || Date.now()); if (d.value == null) { d.value = 0; d.currency = 'EUR'; } }
+    return d;
+  }
+  function enganchar() {
+    var tries = 0;
+    (function mira() {
+      var P = window.BBLPresencia;
+      if (P && typeof P.evento === 'function' && !P.__ga) {
+        var original = P.evento;
+        P.evento = function (nombre, props) {
+          try { var ev = MAPA_GA[nombre]; if (ev && window.gtag && puede()) window.gtag('event', ev, datosGA(nombre, props)); } catch (_) {}
+          return original.apply(this, arguments);
+        };
+        P.__ga = true; return;
+      }
+      if (++tries < 40) setTimeout(mira, 250);
+    })();
+  }
+  function cargarGA(id) {
+    if (!/^G-[A-Z0-9]{4,16}$/.test(String(id || ''))) return;
+    var s = document.createElement('script'); s.async = true;
+    s.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(id);
+    document.head.appendChild(s);
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', String(id), { anonymize_ip: true, allow_google_signals: false, allow_ad_personalization_signals: false });
+    enganchar();
+  }
+  function arranca() {
+    if (cargado || !puede()) return;
+    cargado = true;
+    try {
+      var cli = (typeof sb !== 'undefined' && sb) || window.__sbClient || null;
+      if (cli && cli.rpc) cli.rpc('pixeles_publicos').then(function (r) { if (r && !r.error && r.data && r.data.ga4) cargarGA(r.data.ga4); }, function () {});
+    } catch (_) {}
+  }
+  document.addEventListener('bbl:cookies', function () {
+    if (puede()) arranca();
+    else { try { window['ga-disable-' + ((window.__gaId) || '')] = true; } catch (_) {} }
+  });
+  if (document.readyState !== 'loading') setTimeout(arranca, 0);
+  else document.addEventListener('DOMContentLoaded', arranca);
+})();
