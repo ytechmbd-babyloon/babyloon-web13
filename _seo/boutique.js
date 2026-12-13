@@ -289,6 +289,8 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
   if (ruta === '/sitemap-boutique.xml') return sitemapBoutique(ctx, clavePublica);
   const mf = /^\/feeds\/merchant-([a-z]{2})\.xml$/.exec(ruta);
   if (mf) return feed(ctx, clavePublica, mf[1].toUpperCase(), url.searchParams.get('canal'));
+  if (ruta === '/feeds/meta-paises.csv') return metaPaises(ctx, clavePublica);
+  if (ruta === '/feeds/meta-idiomas.csv') return metaIdiomas(ctx, clavePublica);
 
   const [ps, fxf, cats] = await Promise.all([productos(ctx, clavePublica), tipos(ctx, clavePublica), categorias(ctx, clavePublica)]);
   if (!Array.isArray(ps)) return null;                 // sin datos: que siga la web normal
@@ -424,6 +426,52 @@ function envioXml(e, pais, moneda) {
   const t = Number.isInteger(e.dias_min) && Number.isInteger(e.dias_max)
     ? `<g:min_transit_time>${e.dias_min}</g:min_transit_time><g:max_transit_time>${e.dias_max}</g:max_transit_time>` : '';
   return `<g:shipping><g:country>${pais}</g:country><g:price>${Number(e.envio).toFixed(2)} ${moneda}</g:price>${t}</g:shipping>`;
+}
+
+/* ── 13-dic-2026 · Catálogo localizado de Meta ─────────────────────────────
+   El catálogo de Meta tiene un feed principal (merchant-es.xml?canal=meta) y,
+   encima, estos dos «feeds de anulación», enlazados por el id:
+     /feeds/meta-paises.csv   id, override (país), price, sale_price, link, availability
+     /feeds/meta-idiomas.csv  id, override (idioma de Meta), title, description
+   Un producto sin fila para un país no se muestra en ese país (así lo hace Meta),
+   que es justo lo que queremos con lo que no se envía allí. */
+const META_IDIOMA = { en: 'en_XX', fr: 'fr_XX', de: 'de_DE', pt: 'pt_XX', it: 'it_IT', sv: 'sv_SE' };
+const csvCelda = (v) => `"${String(v ?? '').replace(/"/g, '""').replace(/[\r\n]+/g, ' ')}"`;
+const csv = (filas) => new Response(filas.map((f) => f.map(csvCelda).join(',')).join('\n') + '\n',
+  { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'public, max-age=1800' } });
+const idFeed = (p) => p.sku || String(p.id).slice(0, 8);
+async function metaPaises(ctx, k) {
+  const [ps, fxf] = await Promise.all([productos(ctx, k), tipos(ctx, k)]);
+  if (!Array.isArray(ps)) return null;
+  const fx = mapaFx(fxf);
+  const filas = [['id', 'override', 'price', 'sale_price', 'link', 'availability']];
+  for (const [pais, { moneda, lang }] of Object.entries(PAISES)) {
+    if (pais === 'ES') continue;                       // España es el feed principal
+    for (const p of ps) {
+      if (p.apto_anuncios === false || !vendeEn(p, 'ES') || !vendeEn(p, pais)) continue;
+      const v = convertir(p.price, p.currency, moneda, fx);
+      if (v == null || v <= 0) continue;
+      const vo = rebaja(p, v, moneda, fx);
+      const link = `${BASE}${rutaProducto(p)}?pais=${pais}${lang === 'es' ? '' : '&lang=' + lang}`
+        + `&utm_source=meta&utm_medium=paid_social&utm_campaign=catalogo_${pais.toLowerCase()}`;
+      filas.push([idFeed(p), pais, `${(vo || v).toFixed(2)} ${moneda}`, vo ? `${v.toFixed(2)} ${moneda}` : '', link,
+        p.in_stock === false ? 'out of stock' : 'in stock']);
+    }
+  }
+  return csv(filas);
+}
+async function metaIdiomas(ctx, k) {
+  const [ps, cats] = await Promise.all([productos(ctx, k), categorias(ctx, k)]);
+  if (!Array.isArray(ps)) return null;
+  const langs = [...new Set(Object.values(PAISES).map((x) => x.lang))].filter((l) => META_IDIOMA[l]);
+  const filas = [['id', 'override', 'title', 'description']];
+  for (const l of langs) for (const p of ps) {
+    if (p.apto_anuncios === false || !vendeEn(p, 'ES')) continue;
+    if (!p['name_' + l]) continue;                    // sin nombre en ese idioma en el diccionario: que se vea el principal
+    filas.push([idFeed(p), META_IDIOMA[l], corta(nombre(p, l), 150),
+      corta(descripcionRica(p, l, nombreCategoria(cats, p.category, l), tx(l), p.shipping_days_min, p.shipping_days_max), 4900)]);
+  }
+  return csv(filas);
 }
 
 /* ── Feed para Google Merchant Center / Bing / Meta / Pinterest ────────── */

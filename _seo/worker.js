@@ -38,7 +38,7 @@ export default {
 
     // 27-nov · La boutique, visible para Google (páginas de producto y de
     // categoría, su sitemap y los feeds de Shopping). Ver boutique.js.
-    if (ruta.startsWith('/boutique/p/') || ruta.startsWith('/boutique/c/') || ruta === '/sitemap-boutique.xml' || ruta.startsWith('/feeds/merchant-')) {
+    if (ruta.startsWith('/boutique/p/') || ruta.startsWith('/boutique/c/') || ruta === '/sitemap-boutique.xml' || ruta.startsWith('/feeds/merchant-') || ruta.startsWith('/feeds/meta-')) {
       try {
         fijarFuente(env && env.BOUTIQUE_FUENTE);
         const seo = await publicado(env, ctx);
