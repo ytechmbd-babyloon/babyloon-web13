@@ -446,7 +446,8 @@ async function metaPaises(ctx, k) {
   const fx = mapaFx(fxf);
   const filas = [['id', 'override', 'price', 'sale_price', 'link', 'availability']];
   for (const [pais, { moneda, lang }] of Object.entries(PAISES)) {
-    if (pais === 'ES') continue;                       // España es el feed principal
+    // 13-dic · España también: el feed principal de Meta no deja cambiar su enlace, así que
+    // aquí va el enlace de España con utm_source=meta (Meta usa el del país sobre el principal).
     for (const p of ps) {
       if (p.apto_anuncios === false || !vendeEn(p, 'ES') || !vendeEn(p, pais)) continue;
       const v = convertir(p.price, p.currency, moneda, fx);
