@@ -36,9 +36,14 @@ export const PAISES = {
   ES: { moneda: 'EUR', lang: 'es' }, FR: { moneda: 'EUR', lang: 'fr' }, PT: { moneda: 'EUR', lang: 'pt' },
   DE: { moneda: 'EUR', lang: 'de' }, IT: { moneda: 'EUR', lang: 'it' }, AT: { moneda: 'EUR', lang: 'de' },
   GB: { moneda: 'GBP', lang: 'en' }, US: { moneda: 'USD', lang: 'en' }, SE: { moneda: 'SEK', lang: 'sv' },
+  // 13-dic-2026 · Nuevos países (decisión de Andrés): textos de nuestros diccionarios, en el
+  // idioma que tenemos para cada uno (aún no hay nombres de producto en nl, pl, da, fi ni hu).
+  NL: { moneda: 'EUR', lang: 'en' }, BE: { moneda: 'EUR', lang: 'fr' }, IE: { moneda: 'EUR', lang: 'en' },
+  FI: { moneda: 'EUR', lang: 'en' }, PL: { moneda: 'PLN', lang: 'en' }, DK: { moneda: 'DKK', lang: 'en' },
+  HU: { moneda: 'HUF', lang: 'en' },
 };
 const LANGS_DESC = ['es', 'en', 'de', 'fr', 'pt', 'it', 'sv', 'ar', 'ja', 'ru', 'zh', 'ko'];
-const SIMBOLO = { EUR: '€', USD: '$', GBP: '£', SEK: 'kr' };
+const SIMBOLO = { EUR: '€', USD: '$', GBP: '£', SEK: 'kr', PLN: 'zł', DKK: 'kr.', HUF: 'Ft' };
 const COLS = 'id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,sku,paises_de_venta,shipping_days_min,shipping_days_max,updated_at,edicion_limitada_hasta,apto_anuncios,'
   + LANGS_DESC.map((l) => 'description_' + l).join(',') + ',description';
 
@@ -426,7 +431,7 @@ function envioXml(e, pais, moneda) {
    cada enlace lleva su origen (utm_*) para saber qué red vende. Y etiquetas
    para segmentar campañas (Performance Max, catálogos de Meta/TikTok/Pinterest):
      custom_label_0 categoría · 1 lujo/destacado/normal · 2 edicion_limitada
-     custom_label_3 franja de precio (0-20, 20-50, 50-100, 100+ en la moneda del país) */
+     custom_label_3 franja de precio (0-20, 20-50, 50-100, 100+ en euros; 13-dic) */
 const CANALES = { meta: ['meta', 'paid_social'], tiktok: ['tiktok', 'paid_social'], pinterest: ['pinterest', 'paid_social'], google: ['google', 'shopping'] };
 function franja(v) { return v < 20 ? '0-20' : v < 50 ? '20-50' : v < 100 ? '50-100' : '100+'; }
 async function feed(ctx, k, pais, canal) {
@@ -454,7 +459,7 @@ async function feed(ctx, k, pais, canal) {
     const etiquetas = `<g:custom_label_0>${xmlEsc(p.category || 'otros')}</g:custom_label_0>`
       + `<g:custom_label_1>${p.is_luxury ? 'lujo' : p.is_featured ? 'destacado' : 'normal'}</g:custom_label_1>`
       + (limitada ? '<g:custom_label_2>edicion_limitada</g:custom_label_2>' : '')
-      + `<g:custom_label_3>${franja(v)}</g:custom_label_3>`
+      + `<g:custom_label_3>${franja(convertir(p.price, p.currency, 'EUR', fx) ?? v)}</g:custom_label_3>`   // 13-dic · franja en euros, igual en todos los países
       + (limitada && vo ? `<g:sale_price_effective_date>${new Date().toISOString().slice(0, 19)}Z/${new Date(p.edicion_limitada_hasta).toISOString().slice(0, 19)}Z</g:sale_price_effective_date>` : '');
     const precio = vo ? `<g:price>${vo.toFixed(2)} ${moneda}</g:price><g:sale_price>${v.toFixed(2)} ${moneda}</g:sale_price>` : `<g:price>${v.toFixed(2)} ${moneda}</g:price>`;
     items.push(`<item><g:id>${xmlEsc(p.sku || String(p.id).slice(0, 8))}</g:id><g:title>${xmlEsc(corta(nombre(p, lang), 150))}</g:title>`
