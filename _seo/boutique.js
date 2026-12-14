@@ -93,6 +93,15 @@ const categorias = (ctx, k) => leer(ctx, 'categorias.json', '/rest/v1/rpc/catego
 // Merchant Center usa lo configurado en su cuenta.
 const envios = (ctx, k, pais, moneda) => leer(ctx, `envios-${pais}.json`,
   `/rest/v1/rpc/envios_boutique?p_pais=${pais}&p_moneda=${moneda}`, k);
+// 14-dic-2026 · Boutique inteligente, fase 3 (Andrés Arias): si el mismo producto está en
+// varios proveedores, en cada país solo va la oferta ganadora. La base dice cuáles no
+// ganan y dónde. Si no responde, no se oculta nada (todo como antes).
+const ocultas = async (ctx, k) => {
+  const j = await leer(ctx, 'ocultas.json', '/rest/v1/rpc/ofertas_ocultas', k);
+  const m = new Map();
+  for (const o of Array.isArray(j) ? j : []) if (o && o.id && Array.isArray(o.paises)) m.set(o.id, new Set(o.paises));
+  return m;
+};
 
 /* ── El precio: la misma cuenta que money.js ──────────────────────────── */
 const BUFFER_PCT = 3;
@@ -197,6 +206,8 @@ function nombre(p, l) {
 const corta = (s, n) => (s.length > n ? s.slice(0, s.lastIndexOf(' ', n - 1) > n * 0.6 ? s.lastIndexOf(' ', n - 1) : n - 1).trim() + '…' : s);
 const imagenes = (p) => [p.image_url, ...(Array.isArray(p.images) ? p.images : [])].filter((x, i, a) => x && /^https:\/\//.test(x) && a.indexOf(x) === i).slice(0, 10);
 const vendeEn = (p, pais) => Array.isArray(p.paises_de_venta) && p.paises_de_venta.includes(pais);
+/** Se vende y además es la oferta que se enseña en ese país (fase 3). */
+const seEnsenaEn = (p, pais, oc) => vendeEn(p, pais) && !(oc && oc.get(p.id)?.has(pais));
 function nombreCategoria(cats, cat, l) {
   const c = (cats || []).find((x) => x.categoria === cat);
   return c ? (c.nombres?.[l] || c.nombres?.en || c.nombres?.es || cat) : cat;
@@ -292,7 +303,7 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
   if (ruta === '/feeds/meta-paises.csv') return metaPaises(ctx, clavePublica);
   if (ruta === '/feeds/meta-idiomas.csv') return metaIdiomas(ctx, clavePublica);
 
-  const [ps, fxf, cats] = await Promise.all([productos(ctx, clavePublica), tipos(ctx, clavePublica), categorias(ctx, clavePublica)]);
+  const [ps, fxf, cats, oc] = await Promise.all([productos(ctx, clavePublica), tipos(ctx, clavePublica), categorias(ctx, clavePublica), ocultas(ctx, clavePublica)]);
   if (!Array.isArray(ps)) return null;                 // sin datos: que siga la web normal
   const fx = mapaFx(fxf);
   const pais = elegirPais(url, request);
@@ -321,7 +332,7 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
     const marca = p.brand || t.sel;
     const comprar = `/boutique?p=${p.id}${lang === 'es' ? '' : '&lang=' + lang}`;
     const canon = BASE + buena + idq;
-    const rel = ps.filter((x) => x.category === p.category && x.id !== p.id && vendeEn(x, pais)).slice(0, 8);
+    const rel = ps.filter((x) => x.category === p.category && x.id !== p.id && seEnsenaEn(x, pais, oc)).slice(0, 8);
     // 11-dic · Envío y devoluciones, para los resultados de producto de Google.
     const envL = await envios(ctx, clavePublica, pais, moneda);
     const eP = Array.isArray(envL) ? envL.find((e) => e.id === p.id) : null;
@@ -377,7 +388,7 @@ ${rel.length ? `<h2>${esc(t.relacionados)}</h2><div class="rejilla">${rel.map((x
     const c = (cats || []).find((x) => x.slug === mc[1]) || null;
     const cat = c ? c.categoria : ps.find((x) => slug(x.category) === mc[1])?.category;
     if (!cat) return null;
-    const lista = ps.filter((x) => x.category === cat && vendeEn(x, pais));
+    const lista = ps.filter((x) => x.category === cat && seEnsenaEn(x, pais, oc));
     if (!lista.length) return null;
     const catN = nombreCategoria(cats, cat, lang);
     const base = `/boutique/c/${mc[1]}`;
@@ -441,7 +452,7 @@ const csv = (filas) => new Response(filas.map((f) => f.map(csvCelda).join(',')).
   { headers: { 'Content-Type': 'text/csv; charset=utf-8', 'Cache-Control': 'public, max-age=1800' } });
 const idFeed = (p) => p.sku || String(p.id).slice(0, 8);
 async function metaPaises(ctx, k) {
-  const [ps, fxf] = await Promise.all([productos(ctx, k), tipos(ctx, k)]);
+  const [ps, fxf, oc] = await Promise.all([productos(ctx, k), tipos(ctx, k), ocultas(ctx, k)]);
   if (!Array.isArray(ps)) return null;
   const fx = mapaFx(fxf);
   const filas = [['id', 'override', 'price', 'sale_price', 'link', 'availability']];
@@ -449,7 +460,8 @@ async function metaPaises(ctx, k) {
     // 13-dic · España también: el feed principal de Meta no deja cambiar su enlace, así que
     // aquí va el enlace de España con utm_source=meta (Meta usa el del país sobre el principal).
     for (const p of ps) {
-      if (p.apto_anuncios === false || !vendeEn(p, 'ES') || !vendeEn(p, pais)) continue;
+      // 14-dic · sin fila en el país donde otra oferta del mismo producto gana: Meta no lo enseña allí
+      if (p.apto_anuncios === false || !vendeEn(p, 'ES') || !seEnsenaEn(p, pais, oc)) continue;
       const v = convertir(p.price, p.currency, moneda, fx);
       if (v == null || v <= 0) continue;
       const vo = rebaja(p, v, moneda, fx);
@@ -486,13 +498,15 @@ function franja(v) { return v < 20 ? '0-20' : v < 50 ? '20-50' : v < 100 ? '50-1
 async function feed(ctx, k, pais, canal) {
   if (!PAISES[pais]) return null;
   const { moneda, lang } = PAISES[pais];
-  const [ps, fxf, cats, env] = await Promise.all([productos(ctx, k), tipos(ctx, k), categorias(ctx, k), envios(ctx, k, pais, moneda)]);
+  const [ps, fxf, cats, env, oc] = await Promise.all([productos(ctx, k), tipos(ctx, k), categorias(ctx, k), envios(ctx, k, pais, moneda), ocultas(ctx, k)]);
   if (!Array.isArray(ps)) return null;
   const fx = mapaFx(fxf);
   const envioDe = new Map(Array.isArray(env) ? env.map((e) => [e.id, e]) : []);
   const items = [];
   for (const p of ps) {
-    if (!vendeEn(p, pais)) continue;
+    // 14-dic · Fase 3: la oferta que no gana en este país no va a su feed. El feed principal
+    // de Meta (merchant-es?canal=meta) la conserva: Meta la oculta por país con meta-paises.csv.
+    if (canal === 'meta' ? !vendeEn(p, pais) : !seEnsenaEn(p, pais, oc)) continue;
     // 9-dic · Solo lo apto para anuncios (Administrador → Boutique → Catálogo para anuncios):
     // sin avisos pendientes (descripción pobre, promesa de salud, aclarante,
     // zona íntima, SKU no válido) o revisado por el equipo, y no marcado fuera.
