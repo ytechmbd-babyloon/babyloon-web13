@@ -116,7 +116,17 @@
     (categoria ? '&category=eq.' + encodeURIComponent(categoria) : '') +
     '&order=is_luxury.desc.nullslast,is_featured.desc.nullslast,rank.asc.nullslast&limit=' + limite;
 
-  fetch(url, { headers: { apikey: CLAVE, Authorization: 'Bearer ' + CLAVE } })
+  // 14-dic-2026 · Fase 3: en cada país, solo la oferta ganadora de cada producto
+  // (ofertas_ocultas). Si esa consulta falla, se enseña todo, como antes.
+  var cab = { headers: { apikey: CLAVE, Authorization: 'Bearer ' + CLAVE } };
+  fetch(API + 'rpc/ofertas_ocultas', cab)
+    .then(function (r) { return r.ok ? r.json() : []; })
+    .catch(function () { return []; })
+    .then(function (oc) {
+      var ids = (Array.isArray(oc) ? oc : []).filter(function (o) { return Array.isArray(o.paises) && o.paises.indexOf(pais) >= 0; })
+        .map(function (o) { return String(o.id); }).filter(function (id) { return /^[0-9a-f-]{36}$/i.test(id); });
+      return fetch(url + (ids.length ? '&id=not.in.(' + ids.join(',') + ')' : ''), cab);
+    })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function (ps) {
       var rej = raiz.querySelector('.rej');

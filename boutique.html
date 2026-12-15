@@ -974,6 +974,19 @@
   function esc(s){return (s||'').replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));}
 
   let cache={};
+  // 14-dic-2026 · Boutique inteligente, fase 3 (Andrés Arias): si el mismo producto
+  // está en varios proveedores, en cada país solo se enseña la oferta ganadora.
+  // La base dice cuáles no ganan y dónde (ofertas_ocultas). Si no responde, se ve todo.
+  let OCULTAS=null;
+  async function ocultasEn(pais){
+    if(!pais) return [];
+    if(OCULTAS===null){
+      try{ const {data,error}=await sb.rpc('ofertas_ocultas'); OCULTAS=(!error&&Array.isArray(data))?data:[]; }
+      catch(_){ OCULTAS=[]; }
+    }
+    return OCULTAS.filter(o=>Array.isArray(o.paises)&&o.paises.includes(pais)).map(o=>o.id)
+      .filter(id=>/^[0-9a-f-]{36}$/i.test(String(id)));
+  }
   async function load(reset){
     if(state.loading||(state.done&&!reset))return;
     state.loading=true;
@@ -985,6 +998,7 @@
     // 61.7 · Donde se VENDE, no sólo donde envía el proveedor: en la UE,
     // sin ficha de seguridad firmada no se vende (lo calcula la base).
     if(state.country) qb=qb.contains('paises_de_venta',[state.country]);
+    if(state.country){ const oc=await ocultasEn(state.country); if(oc.length) qb=qb.not('id','in','('+oc.join(',')+')'); }
     if(state.cat) qb=qb.eq('category',state.cat);
     // 6-dic · Se busca también en el nombre del idioma de quien mira y en inglés.
     if(state.q){
