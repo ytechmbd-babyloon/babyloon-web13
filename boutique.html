@@ -245,6 +245,9 @@
     padding-top:10px}
   .prod .price{font-size:16px;color:var(--cream)}
   .prod .price s{color:var(--mauve);font-size:12px;margin-right:6px}
+  /* 15-dic · sin IVA: lo paga la clienta al recibirlo */
+  .prod .price .imp{display:block;font-size:10.5px;color:var(--mauve);letter-spacing:.02em}
+  .pm-iva-imp{font-size:12.5px;line-height:1.45;color:var(--mauve);margin:6px 0 10px}
   .prod .add{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
     background:none;color:var(--gold);cursor:pointer;font-size:18px;line-height:1;
     transition:.25s;display:flex;align-items:center;justify-content:center}
@@ -950,9 +953,40 @@
   function convert(price, fromCur){ return Money.convert(price, fromCur, dispCur()); }
   function fmtPrice(price, fromCur){ return Money.priceIn(price, fromCur, dispCur()); }
 
+  /* 15-dic-2026 · Sin número IOSS (Andrés Arias): lo que sale de fuera de la UE
+     hacia la UE se vende SIN IVA y la clienta paga el IVA de importación al
+     recibirlo. Qué productos y con qué tipo lo dice la base
+     (productos_iva_en_destino), igual que al cobrar (cobro_de_carrito): aquí no
+     se decide nada. Si no responde, se enseña el precio con IVA; el cobro lo
+     corrige a la baja. */
+  let IVAIMP={pais:null,ids:new Set(),tipo:0,aviso:''};
+  async function ivaImpEn(pais){
+    if(!pais){ IVAIMP={pais:null,ids:new Set(),tipo:0,aviso:''}; return; }
+    const L=(BBL.lang||'es').slice(0,2);
+    if(IVAIMP.pais===pais && IVAIMP.lang===L) return;
+    try{
+      const [r,a]=await Promise.all([
+        sb.rpc('productos_iva_en_destino',{p_pais:pais}),
+        sb.rpc('aviso_iva_importacion',{p_lang:L})]);
+      const d=r&&r.data;
+      if(!r.error&&d&&d.activo===true){
+        IVAIMP={pais,lang:L,ids:new Set((d.ids||[]).map(String)),tipo:Number(d.tipo_iva)||0,
+                aviso:String((a&&!a.error&&a.data)||d.aviso||'')};
+        return;
+      }
+    }catch(_){}
+    IVAIMP={pais,lang:L,ids:new Set(),tipo:0,aviso:''};
+  }
+  function sinIvaImp(p){ return !!(p&&IVAIMP.ids.has(String(p.id))); }
+  function precioDe(p,v){ return (v!=null&&sinIvaImp(p))?Number(v)/(1+IVAIMP.tipo/100):v; }
+  const IMP_CORTO={es:'Sin IVA · se paga al recibir',en:'Excl. VAT · paid on delivery',fr:'HT · TVA payée à la livraison',
+    de:'Ohne MwSt. · bei Lieferung zu zahlen',it:'IVA esclusa · si paga alla consegna',pt:'Sem IVA · pago na entrega'};
+  function impCorto(){ const L=(BBL.lang||'es').slice(0,2); return IMP_CORTO[L]||IMP_CORTO.en; }
+
   function cardHTML(p){
-    const price=p.price!=null?fmtPrice(p.price,p.currency):'';
-    const orig=p.original_price&&p.original_price>p.price?`<s>${fmtPrice(p.original_price,p.currency)}</s>`:'';
+    const price=p.price!=null?fmtPrice(precioDe(p,p.price),p.currency):'';
+    const orig=p.original_price&&p.original_price>p.price?`<s>${fmtPrice(precioDe(p,p.original_price),p.currency)}</s>`:'';
+    const imp=sinIvaImp(p)?`<span class="imp">${esc(impCorto())}</span>`:'';
     return `<article class="prod" data-id="${p.id}">
       <div class="ph">
         ${p.is_featured?`<span class="badge">${BBL.t('featured')}</span>`:''}
@@ -965,7 +999,7 @@
         ${p.brand?`<span class="brand">${esc(p.brand)}</span>`:`<span class="brand">${BBL.t('by_babyloon')}</span>`}
         <h3>${esc(BBL.prodName(p))}</h3>
         <div class="foot">
-          <div class="price">${orig}${price}</div>
+          <div class="price">${orig}${price}${imp}</div>
           <button class="add" data-add="${p.id}" aria-label="Añadir">+</button>
         </div>
       </div>
@@ -999,6 +1033,7 @@
     // sin ficha de seguridad firmada no se vende (lo calcula la base).
     if(state.country) qb=qb.contains('paises_de_venta',[state.country]);
     if(state.country){ const oc=await ocultasEn(state.country); if(oc.length) qb=qb.not('id','in','('+oc.join(',')+')'); }
+    await ivaImpEn(state.country);   // 15-dic · sin IVA si lo paga al recibir
     if(state.cat) qb=qb.eq('category',state.cat);
     // 6-dic · Se busca también en el nombre del idioma de quien mira y en inglés.
     if(state.q){
@@ -1117,9 +1152,14 @@
     document.getElementById('pmBrand').textContent=p.brand||BBL.t('by_babyloon');
     document.getElementById('pmName').textContent=BBL.prodName(p);
     document.getElementById('pmDesc').textContent=(BBL.prodDesc(p)||'').slice(0,420);
-    const price=p.price!=null?fmtPrice(p.price,p.currency):'';
-    const orig=p.original_price&&p.original_price>p.price?`<s>${fmtPrice(p.original_price,p.currency)}</s>`:'';
+    const price=p.price!=null?fmtPrice(precioDe(p,p.price),p.currency):'';
+    const orig=p.original_price&&p.original_price>p.price?`<s>${fmtPrice(precioDe(p,p.original_price),p.currency)}</s>`:'';
     document.getElementById('pmPrice').innerHTML=orig+price;
+    // 15-dic · el aviso, ANTES de comprar: sin IVA, se paga al recibir
+    let av=document.getElementById('pmIvaImp');
+    if(!av){ av=document.createElement('p'); av.id='pmIvaImp'; av.className='pm-iva-imp';
+      document.getElementById('pmPrice').insertAdjacentElement('afterend',av); }
+    av.textContent=sinIvaImp(p)?IVAIMP.aviso:''; av.hidden=!sinIvaImp(p);
     cargaSeguridad(p);
     pm.classList.add('open');document.body.style.overflow='hidden';}
   /* 61.7 · Seguridad del producto (GPSR). Sólo se enseña una ficha
@@ -1221,7 +1261,7 @@
     try{ if(window.BBLPresencia) BBLPresencia.evento('anadir_al_carrito',
       {producto:p.id, sku:p.sku||null, nombre:(p.name||'').slice(0,60), precio:p.price, moneda:p.currency||'EUR'}); }catch(_){}
 const ex=cart.find(i=>i.id===p.id);
-    if(ex)ex.qty++;else cart.push({id:p.id,sku:p.sku||null,name:BBL.prodName(p),price:p.price,currency:p.currency,image_url:p.image_url,qty:1});
+    if(ex)ex.qty++;else cart.push({id:p.id,sku:p.sku||null,name:BBL.prodName(p),price:precioDe(p,p.price),currency:p.currency,image_url:p.image_url,qty:1,imp:sinIvaImp(p)||undefined});
     saveCart();renderCart();}
   function renderCart(){
     const n=cart.reduce((a,i)=>a+i.qty,0);

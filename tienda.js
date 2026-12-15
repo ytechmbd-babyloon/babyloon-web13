@@ -119,6 +119,21 @@
   // 14-dic-2026 · Fase 3: en cada país, solo la oferta ganadora de cada producto
   // (ofertas_ocultas). Si esa consulta falla, se enseña todo, como antes.
   var cab = { headers: { apikey: CLAVE, Authorization: 'Bearer ' + CLAVE } };
+  // 15-dic-2026 · Sin IOSS: lo que llega de fuera de la UE a la UE va sin IVA (lo paga la
+  // clienta al recibirlo). Lo dice la base; si no responde, precios como antes.
+  var IMP = { ids: {}, tipo: 0 };
+  var IMP_TXT = { es: 'Sin IVA · se paga al recibir', en: 'Excl. VAT · paid on delivery', fr: 'HT · TVA payée à la livraison',
+    de: 'Ohne MwSt. · bei Lieferung', it: 'IVA esclusa · alla consegna', pt: 'Sem IVA · pago na entrega' };
+  var impPedido = fetch(API + 'rpc/productos_iva_en_destino?p_pais=' + encodeURIComponent(pais), cab)
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (j) {
+      if (j && j.activo === true && Array.isArray(j.ids)) {
+        IMP.tipo = Number(j.tipo_iva) || 0;
+        j.ids.forEach(function (id) { IMP.ids[String(id)] = true; });
+      }
+    })
+    .catch(function () {});
+  function neto(p, v) { return (v != null && IMP.ids[String(p.id)]) ? Number(v) / (1 + IMP.tipo / 100) : v; }
   fetch(API + 'rpc/ofertas_ocultas', cab)
     .then(function (r) { return r.ok ? r.json() : []; })
     .catch(function () { return []; })
@@ -128,6 +143,7 @@
       return fetch(url + (ids.length ? '&id=not.in.(' + ids.join(',') + ')' : ''), cab);
     })
     .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function (ps) { return impPedido.then(function () { return ps; }); })
     .then(function (ps) {
       var rej = raiz.querySelector('.rej');
       if (!ps || !ps.length) { rej.outerHTML = '<div class="vacio">' + esc(T[4]) + '</div>'; return; }
@@ -137,7 +153,8 @@
           '<div class="f" style="background-image:url(\'' + esc(String(p.image_url).replace(/'/g, '%27')) + '\')" role="img" aria-label="' + esc(nombre(p)) + '"></div>' +
           '<div class="d">' + (p.brand ? '<div class="m">' + esc(p.brand) + '</div>' : '') +
           '<div class="n">' + esc(nombre(p)) + '</div>' +
-          '<div class="pr"><b>' + esc(precio(p.price, p.currency)) + '</b>' + (rebaja ? '<s>' + esc(precio(p.original_price, p.currency)) + '</s>' : '') + '</div>' +
+          '<div class="pr"><b>' + esc(precio(neto(p, p.price), p.currency)) + '</b>' + (rebaja ? '<s>' + esc(precio(neto(p, p.original_price), p.currency)) + '</s>' : '') + '</div>' +
+          (IMP.ids[String(p.id)] ? '<div class="m">' + esc(IMP_TXT[idioma] || IMP_TXT.en) + '</div>' : '') +
           '<div class="v">' + esc(T[2]) + ' →</div></div></a>';
       }).join('');
     })
