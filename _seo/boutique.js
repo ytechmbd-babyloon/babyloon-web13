@@ -103,6 +103,28 @@ const ocultas = async (ctx, k) => {
   return m;
 };
 
+// 15-dic-2026 · Sin número IOSS (Andrés Arias): lo que sale de fuera de la UE hacia la UE
+// se vende SIN IVA y la clienta paga el IVA de importación al recibirlo. La base dice qué
+// productos y con qué tipo (productos_iva_en_destino), lo mismo que cobra el carrito.
+// Esos productos no van a los feeds de la UE (Google y Meta piden precio con IVA) y su
+// ficha enseña el precio sin IVA con el aviso. Si la base no responde, todo como antes.
+const PAISES_UE = new Set(['ES', 'FR', 'PT', 'DE', 'IT', 'AT', 'SE', 'NL', 'BE', 'IE', 'FI', 'PL', 'DK', 'HU']);
+const ivaImp = async (ctx, k, pais) => {
+  if (!PAISES_UE.has(pais)) return null;
+  const j = await leer(ctx, `iva-imp-${pais}.json`, `/rest/v1/rpc/productos_iva_en_destino?p_pais=${pais}`, k);
+  if (!j || j.activo !== true || !Array.isArray(j.ids) || !j.ids.length) return null;
+  return { ids: new Set(j.ids.map(String)), tipo: Number(j.tipo_iva) || 0 };
+};
+const esImp = (p, ii) => !!(ii && ii.ids.has(String(p.id)));
+/** El producto con sus precios sin IVA cuando la clienta lo paga al recibirlo. */
+const conPrecioPais = (p, ii) => (esImp(p, ii) ? { ...p,
+  price: p.price == null ? p.price : Number(p.price) / (1 + ii.tipo / 100),
+  original_price: p.original_price == null ? p.original_price : Number(p.original_price) / (1 + ii.tipo / 100) } : p);
+const avisoImp = async (ctx, k, lang) => {
+  const j = await leer(ctx, `aviso-imp-${lang}.json`, `/rest/v1/rpc/aviso_iva_importacion?p_lang=${lang}`, k);
+  return typeof j === 'string' ? j : '';
+};
+
 /* ── El precio: la misma cuenta que money.js ──────────────────────────── */
 const BUFFER_PCT = 3;
 function convertir(importe, de, a, fx) {
@@ -284,7 +306,8 @@ ${cuerpo}
 </html>`;
 }
 
-function tarjeta(p, lang, pais, fx, idq) {
+function tarjeta(p0, lang, pais, fx, idq, ii) {
+  const p = conPrecioPais(p0, ii);
   const v = convertir(p.price, p.currency, PAISES[pais].moneda, fx);
   return `<a class="tarjeta" href="${esc(rutaProducto(p) + idq)}"><img src="${esc(p.image_url)}" alt="${esc(nombre(p, lang))}" loading="lazy" />
 <div><h3>${esc(corta(nombre(p, lang), 70))}</h3>${v != null ? `<span>${esc(formato(v, PAISES[pais].moneda, lang))}</span>` : ''}</div></a>`;
@@ -303,10 +326,10 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
   if (ruta === '/feeds/meta-paises.csv') return metaPaises(ctx, clavePublica);
   if (ruta === '/feeds/meta-idiomas.csv') return metaIdiomas(ctx, clavePublica);
 
-  const [ps, fxf, cats, oc] = await Promise.all([productos(ctx, clavePublica), tipos(ctx, clavePublica), categorias(ctx, clavePublica), ocultas(ctx, clavePublica)]);
+  const pais = elegirPais(url, request);
+  const [ps, fxf, cats, oc, ii] = await Promise.all([productos(ctx, clavePublica), tipos(ctx, clavePublica), categorias(ctx, clavePublica), ocultas(ctx, clavePublica), ivaImp(ctx, clavePublica, pais)]);
   if (!Array.isArray(ps)) return null;                 // sin datos: que siga la web normal
   const fx = mapaFx(fxf);
-  const pais = elegirPais(url, request);
   const moneda = PAISES[pais].moneda;
   const t = tx(lang);
   const idq = lang === 'es' ? '' : `?lang=${lang}`;
@@ -325,8 +348,11 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
     const imgs = imagenes(p);
     const vende = vendeEn(p, pais);
     const enStock = p.in_stock !== false && vende;
-    const v = convertir(p.price, p.currency, moneda, fx);
-    const vo = rebaja(p, v, moneda, fx);
+    const imp = esImp(p, ii);                          // 15-dic · sin IVA: lo paga al recibir
+    const pp = conPrecioPais(p, ii);
+    const v = convertir(pp.price, pp.currency, moneda, fx);
+    const vo = rebaja(pp, v, moneda, fx);
+    const textoIva = imp ? (await avisoImp(ctx, clavePublica, lang)) || t.iva : t.iva;
     const catN = nombreCategoria(cats, p.category, lang);
     const catR = `/boutique/c/${slugCategoria(cats, p.category)}`;
     const marca = p.brand || t.sel;
@@ -353,7 +379,9 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
     const ld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Product', name: n, description: corta(dRica, 4900), image: imgs, sku: p.sku || String(p.id).slice(0, 8),
         brand: { '@type': 'Brand', name: marca }, category: catN, url: canon,
-        offers: v == null ? undefined : { '@type': 'Offer', url: canon, priceCurrency: moneda, price: v.toFixed(2),
+        // 15-dic · sin IVA (importación a cargo de la clienta): sin oferta en los datos estructurados,
+        // que en la UE piden el precio con IVA.
+        offers: v == null || imp ? undefined : { '@type': 'Offer', url: canon, priceCurrency: moneda, price: v.toFixed(2),
           availability: enStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
           itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', '@id': BASE + '/#organization', name: 'Babyloon', url: BASE },
           priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
@@ -370,16 +398,16 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
 <div class="galeria"><img class="prin" src="${esc(imgs[0] || '')}" alt="${esc(n)}" />
 ${imgs.length > 1 ? `<div class="minis">${imgs.slice(1, 7).map((i) => `<img src="${esc(i)}" alt="${esc(n)}" loading="lazy" />`).join('')}</div>` : ''}</div>
 <div><div class="marca">${esc(marca)}</div><h1>${esc(n)}</h1>
-${v != null ? `<div class="precio">${vo ? `<s>${esc(formato(vo, moneda, lang))}</s>` : ''}${esc(formato(v, moneda, lang))}</div><div class="iva">${esc(t.iva)}</div>` : ''}
+${v != null ? `<div class="precio">${vo ? `<s>${esc(formato(vo, moneda, lang))}</s>` : ''}${esc(formato(v, moneda, lang))}</div><div class="iva">${esc(textoIva)}</div>` : ''}
 <span class="estado${enStock ? '' : ' no'}">${esc(enStock ? t.disponible : t.agotado)}</span>
 ${envio ? `<div class="envio">${esc(envio)}</div>` : ''}
 <div><a class="btn" href="${esc(comprar)}">${esc(t.comprar)}</a></div>
 <div class="desc">${esc(d)}</div></div>
 </article>
-${rel.length ? `<h2>${esc(t.relacionados)}</h2><div class="rejilla">${rel.map((x) => tarjeta(x, lang, pais, fx, idq)).join('')}</div>` : ''}`;
+${rel.length ? `<h2>${esc(t.relacionados)}</h2><div class="rejilla">${rel.map((x) => tarjeta(x, lang, pais, fx, idq, ii)).join('')}</div>` : ''}`;
     return html(pagina({ lang, titulo: `${corta(n, 55)} · ${t.boutique} Babyloon`, desc: corta(dRica, 158), canonica: canon,
       alternas: alt(buena), img: imgs[0], cuerpo, ld, tipoOg: 'product',
-      extraHead: v != null ? `<meta property="product:price:amount" content="${v.toFixed(2)}" />\n<meta property="product:price:currency" content="${moneda}" />` : '' }));
+      extraHead: v != null && !imp ? `<meta property="product:price:amount" content="${v.toFixed(2)}" />\n<meta property="product:price:currency" content="${moneda}" />` : '' }));
   }
 
   /* Categoría */
@@ -402,7 +430,7 @@ ${rel.length ? `<h2>${esc(t.relacionados)}</h2><div class="rejilla">${rel.map((x
         { '@type': 'ListItem', position: 3, name: catN, item: canon }] }] };
     const cuerpo = `<div class="migas"><a href="/${idq}">${esc(t.inicio)}</a> › <a href="/boutique${idq}">${esc(t.boutique)}</a></div>
 <h1>${esc(catN)}</h1><p class="intro">${esc(t.desc_c.replace('{c}', catN))} · ${lista.length} ${esc(t.productos)}</p>
-<div class="rejilla">${lista.map((x) => tarjeta(x, lang, pais, fx, idq)).join('')}</div>
+<div class="rejilla">${lista.map((x) => tarjeta(x, lang, pais, fx, idq, ii)).join('')}</div>
 <p><a class="btn" href="/boutique?cat=${encodeURIComponent(cat)}${lang === 'es' ? '' : '&lang=' + lang}">${esc(t.volver)}</a></p>`;
     return html(pagina({ lang, titulo: t.titulo_c.replace('{c}', catN), desc: corta(t.desc_c.replace('{c}', catN), 158), canonica: canon,
       alternas: alt(base), img: c?.foto || lista[0]?.image_url, cuerpo, ld }));
@@ -456,6 +484,7 @@ async function metaPaises(ctx, k) {
   if (!Array.isArray(ps)) return null;
   const fx = mapaFx(fxf);
   const filas = [['id', 'override', 'price', 'sale_price', 'link', 'availability']];
+  const imps = Object.fromEntries(await Promise.all(Object.keys(PAISES).map(async (x) => [x, await ivaImp(ctx, k, x)])));
   for (const [pais, { moneda, lang }] of Object.entries(PAISES)) {
     // 13-dic · España también: el feed principal de Meta no deja cambiar su enlace, así que
     // aquí va el enlace de España con utm_source=meta (Meta usa el del país sobre el principal).
@@ -467,8 +496,9 @@ async function metaPaises(ctx, k) {
       const vo = rebaja(p, v, moneda, fx);
       const link = `${BASE}${rutaProducto(p)}?pais=${pais}${lang === 'es' ? '' : '&lang=' + lang}`
         + `&utm_source=meta&utm_medium=paid_social&utm_campaign=catalogo_${pais.toLowerCase()}`;
+      // 15-dic · sin IVA en ese país (lo paga al recibir): Meta no lo anuncia allí.
       filas.push([idFeed(p), pais, `${(vo || v).toFixed(2)} ${moneda}`, vo ? `${v.toFixed(2)} ${moneda}` : '', link,
-        p.in_stock === false ? 'out of stock' : 'in stock']);
+        p.in_stock === false || esImp(p, imps[pais]) ? 'out of stock' : 'in stock']);
     }
   }
   return csv(filas);
@@ -498,7 +528,7 @@ function franja(v) { return v < 20 ? '0-20' : v < 50 ? '20-50' : v < 100 ? '50-1
 async function feed(ctx, k, pais, canal) {
   if (!PAISES[pais]) return null;
   const { moneda, lang } = PAISES[pais];
-  const [ps, fxf, cats, env, oc] = await Promise.all([productos(ctx, k), tipos(ctx, k), categorias(ctx, k), envios(ctx, k, pais, moneda), ocultas(ctx, k)]);
+  const [ps, fxf, cats, env, oc, ii] = await Promise.all([productos(ctx, k), tipos(ctx, k), categorias(ctx, k), envios(ctx, k, pais, moneda), ocultas(ctx, k), ivaImp(ctx, k, pais)]);
   if (!Array.isArray(ps)) return null;
   const fx = mapaFx(fxf);
   const envioDe = new Map(Array.isArray(env) ? env.map((e) => [e.id, e]) : []);
@@ -511,6 +541,9 @@ async function feed(ctx, k, pais, canal) {
     // sin avisos pendientes (descripción pobre, promesa de salud, aclarante,
     // zona íntima, SKU no válido) o revisado por el equipo, y no marcado fuera.
     if (p.apto_anuncios === false) continue;
+    // 15-dic · sin IVA en este país (lo paga al recibir): fuera del feed, que pide precio con IVA.
+    // El principal de Meta lo conserva y meta-paises.csv lo deja «out of stock» en la UE.
+    if (canal !== 'meta' && esImp(p, ii)) continue;
     const v = convertir(p.price, p.currency, moneda, fx);
     if (v == null || v <= 0) continue;
     const vo = rebaja(p, v, moneda, fx);

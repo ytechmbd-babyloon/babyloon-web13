@@ -91,6 +91,7 @@
   .s-total b{font-family:var(--serif);font-size:30px;font-weight:500}
 
   .s-iva{font-size:11.5px;color:var(--mauve);text-align:right;margin-top:6px;line-height:1.5}
+  .imp-tag{font-size:11px;color:var(--mauve);font-weight:400}
   /* 36.3 · la casilla de las condiciones */
   .ck-acepto{display:flex;gap:10px;align-items:flex-start;margin:14px 0 4px;
     font-size:12.5px;color:var(--smoke);line-height:1.5;cursor:pointer}
@@ -439,6 +440,12 @@
       txt += ' ' + T('ck_envio_dias','Entrega estimada:') + ' ' + p.dias_min + '–' + p.dias_max + ' '
            + T('ck_dias','días') + '.';
     }
+    // 15-dic · lo que llega de fuera de la UE va sin IVA: se dice antes de pagar.
+    if(IMP_IDS.size && IMP_AVISO){
+      txt = IMP_TODO ? IMP_AVISO + (txt.indexOf(T('ck_envio_dias','Entrega estimada:'))>=0
+                         ? ' ' + txt.slice(txt.indexOf(T('ck_envio_dias','Entrega estimada:'))) : '')
+                     : txt + ' ✈︎ ' + IMP_AVISO;
+    }
     caja.textContent = txt;
     caja.style.display = '';
   }
@@ -572,12 +579,24 @@
   // boutique_products e ignora cualquier precio que salga del navegador.
   let SUB=0, DISC=0, TOT=0, SHIP=0, DISC_TIPO=isPrivee?'privee':null;
   let ENVIOS=[], LINEAS=[], VENTANAS=null;   // 35.3 · el reparto lo dice el servidor
+  // 15-dic-2026 · líneas sin IVA (la clienta paga el IVA de importación al recibir) y su aviso
+  let IMP_IDS=new Set(), IMP_AVISO='', IMP_TODO=false;
   let TOTAL_FIJADO=false;   // true cuando los importes vienen del servidor
+  // 15-dic · con el carrito ya valorado, el importe de cada línea es el del
+  // servidor (el del navegador pudo guardarse con otro precio).
+  function lineaFijada(i){
+    if(TOTAL_FIJADO){
+      const l=LINEAS.find(x=>String(x.product_id)===String(i.id)
+        && (!i.variant_id || String(x.variant_id||'')===String(i.variant_id)));
+      if(l && l.line_total!=null) return fmt(Number(l.line_total));
+    }
+    return Money.priceIn(i.price*i.qty, i.currency, CUR);
+  }
   function renderSummary(){
     document.getElementById('sumItems').innerHTML=cart.map(i=>`
       <div class="s-item"><img src="${safeUrl(i.image_url)}" alt=""/>
-        <div class="si"><h4>${esc(i.name)}</h4><small>${esc(T('ck_cantidad','Cantidad'))}: ${i.qty}</small></div>
-        <div class="sp">${Money.priceIn(i.price*i.qty, i.currency, CUR)}</div></div>`).join('');
+        <div class="si"><h4>${esc(i.name)}${IMP_IDS.has(String(i.id))?' <span class="imp-tag">✈︎</span>':''}</h4><small>${esc(T('ck_cantidad','Cantidad'))}: ${i.qty}</small></div>
+        <div class="sp">${lineaFijada(i)}</div></div>`).join('');
     // Cada linea se convierte y luego se suman ya convertidas, igual
     // que hace cart_get en el backend: el redondeo a .99 no es lineal.
     if(!TOTAL_FIJADO){
@@ -670,6 +689,15 @@
     ENVIOS   = Array.isArray(data.envio_detalle) ? data.envio_detalle : [];
     LINEAS   = Array.isArray(data.lineas) ? data.lineas : [];
     VENTANAS = data.ventanas || null;
+    IMP_IDS  = new Set(LINEAS.filter(l=>l && l.iva_en_destino===true).map(l=>String(l.product_id)));
+    IMP_TODO = IMP_IDS.size>0 && LINEAS.every(l=>l && l.iva_en_destino===true);
+    IMP_AVISO = '';
+    if(IMP_IDS.size){
+      try{ const a=await sb.rpc('aviso_iva_importacion',{p_lang:(BBL.lang||'es').slice(0,2)});
+           IMP_AVISO = (!a.error && a.data) ? String(a.data) : String(data.aviso_importacion||''); }
+      catch(_){ IMP_AVISO = String(data.aviso_importacion||''); }
+    }
+    pintaIva();
     TOT  = Number(data.total)||0;
     TOTAL_FIJADO=true;
     renderSummary();
