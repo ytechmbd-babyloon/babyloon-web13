@@ -21,7 +21,7 @@
    imágenes, los estilos y los scripts van directos, sin pasar por aquí.
    ═══════════════════════════════════════════════════════════════════════ */
 
-import { boutique, fijarFuente } from './boutique.js';
+import { boutique, fijarFuente, enlacesCategorias } from './boutique.js';
 
 const SUPABASE = 'https://qphatjblvojnfyghwmjy.supabase.co';
 // Clave pública (rol anon), la misma que llevan las páginas de la web.
@@ -97,6 +97,12 @@ export default {
              .on('meta[name="theme-color"]', quitar)
              .on('meta[name="application-name"]', quitar)
              .on('meta[name="apple-mobile-web-app-title"]', quitar);
+    }
+    // 18-dic-2026 · Portada y Boutique: enlaces a las páginas de categoría (en su idioma) antes del pie.
+    if ((clave === '/' || clave === '/boutique.html') && (!d.boutique || d.boutique.activa !== false)) {
+      let nav = '';
+      try { fijarFuente(env && env.BOUTIQUE_FUENTE); nav = await enlacesCategorias(ctx, CLAVE_PUBLICA, lang); } catch (e) { console.error('seo · categorías', e); }
+      if (nav) rw = rw.on('footer', { element(el) { el.before(nav, { html: true }); } });
     }
     if (pedido && lang === pedido) rw = rw.on('html', { element(el) { el.setAttribute('lang', lang); if (lang === 'ar') el.setAttribute('dir', 'rtl'); } });
 
