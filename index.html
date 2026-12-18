@@ -654,6 +654,7 @@
 
 <link rel="stylesheet" href="movil.css?v=1" />
 <link rel="stylesheet" href="estetica.css?v=2" />
+<link rel="stylesheet" href="controles.css?v=1">
 </head>
 <body>
 <script src="entrada.js?v=4"></script>
@@ -689,7 +690,7 @@
     <div class="nav-right">
       <div id="langSwitch"></div>
       <button class="btn btn-ghost" data-auth="login" data-i18n="nav_entrar">Acceder</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menú">
+      <button class="menu-toggle" id="menuToggle" data-i18n-aria="a_menu" aria-label="Menú">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
     </div>
@@ -700,7 +701,7 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero-bg"><img src="img/hero.jpg" alt="Belleza de lujo a domicilio" fetchpriority="high"></div>
+    <div class="hero-bg"><img src="img/hero.jpg" data-i18n-alt="a_hero" alt="Belleza de lujo a domicilio" fetchpriority="high"></div>
     <div class="hero-overlay"></div>
     <div class="wrap" style="position:relative;z-index:2">
       <p class="eyebrow" style="margin-bottom:22px" data-i18n="hero_eyebrow">Belleza de lujo, a demanda</p>
@@ -753,11 +754,11 @@
         <p data-i18n="p_svc_sub">Profesionales de élite para cada arte de la belleza, en la ubicación que elijas.</p>
       </div>
       <div class="svc-grid">
-        <div class="svc-card reveal" data-svc><img src="img/svc-maquillaje.jpg" alt="Maquillaje" loading="lazy"><div class="svc-cap"><span class="ec">01</span><h3 data-i18n="svc_n1">Maquillaje</h3><p class="svc-desc" data-i18n="svc_d1">Editorial, nupcial, social o pasarela. El arte del maquillaje para cada ocasión, en tu casa.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
-        <div class="svc-card reveal" data-svc><img src="img/svc-cabello.jpg" alt="Peinado" loading="lazy"><div class="svc-cap"><span class="ec">02</span><h3 data-i18n="svc_n2">Peinado</h3><p class="svc-desc" data-i18n="svc_d2">Recogidos, ondas, alisados y peinados de novia o evento. Tu cabello, una declaración.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
-        <div class="svc-card reveal" data-svc><img src="img/svc-unas.jpg" alt="Uñas" loading="lazy"><div class="svc-cap"><span class="ec">03</span><h3 data-i18n="svc_n3">Uñas</h3><p class="svc-desc" data-i18n="svc_d3">Manicura, pedicura, nail art y esmaltado de larga duración con acabado impecable.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
-        <div class="svc-card reveal" data-svc><img src="img/svc-estetica.jpg" alt="Estética" loading="lazy"><div class="svc-cap"><span class="ec">04</span><h3 data-i18n="svc_n4">Estética</h3><p class="svc-desc" data-i18n="svc_d4">Tratamientos faciales, cejas, pestañas y cuidado de la piel, a domicilio.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
-        <div class="svc-card reveal" data-svc><img src="img/svc-masajes.jpg" alt="Masajes" loading="lazy"><div class="svc-cap"><span class="ec">05</span><h3 data-i18n="svc_n5">Masajes</h3><p class="svc-desc" data-i18n="svc_d5">Relajante, descontracturante o drenaje linfático. Bienestar profesional donde estés.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
+        <div class="svc-card reveal" data-svc><img src="img/svc-maquillaje.jpg" data-i18n-alt="svc_n1" alt="Maquillaje" loading="lazy"><div class="svc-cap"><span class="ec">01</span><h3 data-i18n="svc_n1">Maquillaje</h3><p class="svc-desc" data-i18n="svc_d1">Editorial, nupcial, social o pasarela. El arte del maquillaje para cada ocasión, en tu casa.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
+        <div class="svc-card reveal" data-svc><img src="img/svc-cabello.jpg" data-i18n-alt="svc_n2" alt="Peinado" loading="lazy"><div class="svc-cap"><span class="ec">02</span><h3 data-i18n="svc_n2">Peinado</h3><p class="svc-desc" data-i18n="svc_d2">Recogidos, ondas, alisados y peinados de novia o evento. Tu cabello, una declaración.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
+        <div class="svc-card reveal" data-svc><img src="img/svc-unas.jpg" data-i18n-alt="svc_n3" alt="Uñas" loading="lazy"><div class="svc-cap"><span class="ec">03</span><h3 data-i18n="svc_n3">Uñas</h3><p class="svc-desc" data-i18n="svc_d3">Manicura, pedicura, nail art y esmaltado de larga duración con acabado impecable.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
+        <div class="svc-card reveal" data-svc><img src="img/svc-estetica.jpg" data-i18n-alt="svc_n4" alt="Estética" loading="lazy"><div class="svc-cap"><span class="ec">04</span><h3 data-i18n="svc_n4">Estética</h3><p class="svc-desc" data-i18n="svc_d4">Tratamientos faciales, cejas, pestañas y cuidado de la piel, a domicilio.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
+        <div class="svc-card reveal" data-svc><img src="img/svc-masajes.jpg" data-i18n-alt="svc_n5" alt="Masajes" loading="lazy"><div class="svc-cap"><span class="ec">05</span><h3 data-i18n="svc_n5">Masajes</h3><p class="svc-desc" data-i18n="svc_d5">Relajante, descontracturante o drenaje linfático. Bienestar profesional donde estés.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
         <div class="svc-card reveal" data-svc><img src="img/svc-privee.jpg" alt="Privée" loading="lazy"><div class="svc-cap"><span class="ec">06</span><h3 data-i18n="svc_n6">Privée</h3><p class="svc-desc" data-i18n="svc_d6">Reserva privada para bodas y eventos en fecha futura. Servicio totalmente individual con garantía de prestación: ante una cancelación de última hora activamos una lista de respaldo. Disponible incluso en el país al que viajas.</p><a class="svc-book" href="#app" data-app-open data-i18n="svc_book">Reservar en la app →</a></div></div>
       </div>
     </div>
@@ -833,7 +834,7 @@
       </div>
       <div class="edu-grid">
         <a class="edu-banner reveal" href="academia.html">
-          <img src="img/worlds-a.jpg" alt="Autocuidado" loading="lazy">
+          <img src="img/worlds-a.jpg" data-i18n-alt="sc_title" alt="Autocuidado" loading="lazy">
           <div class="edu-cap">
             <span class="ec" data-i18n="sc_tag">Para ti</span>
             <h3 data-i18n="sc_title">Autocuidado</h3>
@@ -842,7 +843,7 @@
           </div>
         </a>
         <a class="edu-banner reveal" href="academia.html">
-          <img src="img/worlds-b.jpg" alt="Academia" loading="lazy">
+          <img src="img/worlds-b.jpg" data-i18n-alt="ac_title" alt="Academia" loading="lazy">
           <div class="edu-cap">
             <span class="ec" data-i18n="ac_tag">Para profesionales</span>
             <h3 data-i18n="ac_title">Academia Babyloon</h3>
@@ -1131,7 +1132,7 @@
 <!-- ── MODAL AUTH ── -->
 <div class="overlay" id="authOverlay">
   <div class="modal">
-    <button class="close" id="authClose" aria-label="Cerrar">×</button>
+    <button class="close" id="authClose" data-i18n-aria="a_cerrar" aria-label="Cerrar">×</button>
     <div class="m-logo">
       <svg class="inf" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>
     </div>
@@ -1161,7 +1162,7 @@
     </div>
     <div class="field">
       <label data-i18n="f_email">Correo electrónico</label>
-      <input type="email" id="fEmail" placeholder="tu@correo.com" autocomplete="email" />
+      <input type="email" id="fEmail" data-i18n-ph="ph_email" placeholder="tu@correo.com" autocomplete="email" />
     </div>
     <div class="field">
       <label data-i18n="f_pass">Contraseña</label>
@@ -1179,7 +1180,8 @@
 </div>
 
 <script src="app-link.js?v=2"></script>
-<script src="i18n.js?v=11"></script>
+<script src="i18n.js?v=12"></script>
+<script src="i18n-auditoria.js?v=1"></script>
 <script src="i18n-nav-gana.js?v=1"></script>
 <script src="i18n-politicas.js?v=1"></script>
 <script src="i18n-paginas.js?v=5"></script>

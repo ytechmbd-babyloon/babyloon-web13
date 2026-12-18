@@ -109,7 +109,7 @@
 
 <header><div class="nav">
   <a href="index.html" class="brand"><svg class="inf" width="34" height="17" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>Babyloon</a>
-  <a href="index.html" class="back">← Inicio</a>
+  <a href="index.html" class="back">← <span data-i18n="cn_inicio">Inicio</span></a>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -159,11 +159,11 @@
   <label class="fld"><span id="customLbl">O importe personalizado</span><input id="customAmt" type="number" inputmode="decimal" placeholder="75" /></label>
 
   <div class="row">
-    <label class="fld"><span data-i18n="gc_rname">Nombre de quien lo recibe</span><input id="rName" placeholder="María" /></label>
-    <label class="fld"><span data-i18n="gc_remail">Email de quien lo recibe</span><input id="rEmail" type="email" placeholder="maria@email.com" /></label>
+    <label class="fld"><span data-i18n="gc_rname">Nombre de quien lo recibe</span><input id="rName" data-i18n-ph="gc_ph_rname" placeholder="María" /></label>
+    <label class="fld"><span data-i18n="gc_remail">Email de quien lo recibe</span><input id="rEmail" type="email" data-i18n-ph="gc_ph_remail" placeholder="maria@email.com" /></label>
   </div>
-  <label class="fld"><span data-i18n="gc_sname">Tu nombre</span><input id="sName" placeholder="Andrés" /></label>
-  <label class="fld"><span data-i18n="gc_msg">Mensaje (opcional)</span><textarea id="msg" placeholder="Un detalle para ti…"></textarea></label>
+  <label class="fld"><span data-i18n="gc_sname">Tu nombre</span><input id="sName" data-i18n-ph="gc_ph_sname" placeholder="Andrés" /></label>
+  <label class="fld"><span data-i18n="gc_msg">Mensaje (opcional)</span><textarea id="msg" data-i18n-ph="gc_ph_msg" placeholder="Un detalle para ti…"></textarea></label>
   <button class="btn-gold" id="buyBtn"><span data-i18n="gc_pay">Pagar y enviar</span> <span id="btnAmt">…</span></button>
   <div class="msg" id="buyMsg"></div>
   <p class="hint" data-i18n="gc_secure">Pago seguro con Stripe. Al pagar recibes el código para compartirlo.</p>
@@ -182,7 +182,8 @@
 
 <script src="supabase-js-2.117.1.min.js"></script>
 <script src="conexion.js?v=1"></script>
-<script src="i18n.js?v=11"></script>
+<script src="i18n.js?v=12"></script>
+<script src="i18n-auditoria.js?v=1"></script>
 <script src="i18n-index.js?v=4"></script>
 <script src="i18n-index-it.js?v=1"></script>
 <script src="i18n-index-nl.js?v=1"></script>
