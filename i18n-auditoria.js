@@ -33,6 +33,7 @@ BBL.extend({
 "mv_l_boutique": "Boutique · envío a {p}",
 "mv_l_novias": "Novias y eventos",
 "mv_en": "En",
+"au_cargando": "Cargando…",
 "foot_terms": "Términos",
 "foot_priv": "Privacidad",
 "cn_inicio": "Inicio"
@@ -69,6 +70,7 @@ BBL.extend({
 "mv_l_boutique": "Boutique · delivery to {p}",
 "mv_l_novias": "Brides and events",
 "mv_en": "In",
+"au_cargando": "Loading…",
 "foot_terms": "Terms",
 "foot_priv": "Privacy",
 "cn_inicio": "Home"
@@ -105,6 +107,7 @@ BBL.extend({
 "mv_l_boutique": "Boutique · envio para {p}",
 "mv_l_novias": "Noivas e eventos",
 "mv_en": "Em",
+"au_cargando": "A carregar…",
 "foot_terms": "Termos",
 "foot_priv": "Privacidade",
 "cn_inicio": "Início"
@@ -141,6 +144,7 @@ BBL.extend({
 "mv_l_boutique": "Boutique · livraison : {p}",
 "mv_l_novias": "Mariées et événements",
 "mv_en": "À",
+"au_cargando": "Chargement…",
 "foot_terms": "Conditions",
 "foot_priv": "Confidentialité",
 "cn_inicio": "Accueil"
@@ -177,6 +181,7 @@ BBL.extend({
 "mv_l_boutique": "Boutique · Versand nach {p}",
 "mv_l_novias": "Bräute und Events",
 "mv_en": "In",
+"au_cargando": "Wird geladen…",
 "foot_terms": "AGB",
 "foot_priv": "Datenschutz",
 "cn_inicio": "Start"
@@ -213,6 +218,7 @@ BBL.extend({
 "mv_l_boutique": "Boutique · spedizione in {p}",
 "mv_l_novias": "Spose ed eventi",
 "mv_en": "A",
+"au_cargando": "Caricamento…",
 "foot_terms": "Termini",
 "foot_priv": "Privacy",
 "cn_inicio": "Home"
@@ -249,6 +255,7 @@ BBL.extend({
 "mv_l_boutique": "Boutique · verzending naar {p}",
 "mv_l_novias": "Bruiden en events",
 "mv_en": "In",
+"au_cargando": "Laden…",
 "foot_terms": "Voorwaarden",
 "foot_priv": "Privacy",
 "cn_inicio": "Start"
@@ -285,6 +292,7 @@ BBL.extend({
 "mv_l_boutique": "Butik · dostawa: {p}",
 "mv_l_novias": "Panny młode i wydarzenia",
 "mv_en": "W",
+"au_cargando": "Ładowanie…",
 "foot_terms": "Regulamin",
 "foot_priv": "Prywatność",
 "cn_inicio": "Start"
@@ -321,6 +329,7 @@ BBL.extend({
 "mv_l_boutique": "Boutique · αποστολή: {p}",
 "mv_l_novias": "Νύφες και εκδηλώσεις",
 "mv_en": "Στο",
+"au_cargando": "Φόρτωση…",
 "foot_terms": "Όροι",
 "foot_priv": "Απόρρητο",
 "cn_inicio": "Αρχική"
@@ -357,6 +366,7 @@ BBL.extend({
 "mv_l_boutique": "Butik · szállítás: {p}",
 "mv_l_novias": "Menyasszonyok és események",
 "mv_en": "Hely:",
+"au_cargando": "Betöltés…",
 "foot_terms": "Feltételek",
 "foot_priv": "Adatvédelem",
 "cn_inicio": "Kezdőlap"
@@ -393,6 +403,7 @@ BBL.extend({
 "mv_l_boutique": "Бутик · доставка: {p}",
 "mv_l_novias": "Невесты и события",
 "mv_en": "В",
+"au_cargando": "Загрузка…",
 "foot_terms": "Условия",
 "foot_priv": "Конфиденциальность",
 "cn_inicio": "Главная"
@@ -429,6 +440,7 @@ BBL.extend({
 "mv_l_boutique": "البوتيك · الشحن إلى {p}",
 "mv_l_novias": "العرائس والمناسبات",
 "mv_en": "في",
+"au_cargando": "جارٍ التحميل…",
 "foot_terms": "الشروط",
 "foot_priv": "الخصوصية",
 "cn_inicio": "الرئيسية"
@@ -465,6 +477,7 @@ BBL.extend({
 "mv_l_boutique": "精品店 · 配送至{p}",
 "mv_l_novias": "新娘与活动",
 "mv_en": "地点",
+"au_cargando": "加载中…",
 "foot_terms": "条款",
 "foot_priv": "隐私",
 "cn_inicio": "首页"
@@ -501,6 +514,7 @@ BBL.extend({
 "mv_l_boutique": "ブティック · {p}へ配送",
 "mv_l_novias": "ブライダル・イベント",
 "mv_en": "場所",
+"au_cargando": "読み込み中…",
 "foot_terms": "利用規約",
 "foot_priv": "プライバシー",
 "cn_inicio": "ホーム"
@@ -537,6 +551,7 @@ BBL.extend({
 "mv_l_boutique": "부티크 · {p} 배송",
 "mv_l_novias": "신부 & 이벤트",
 "mv_en": "지역",
+"au_cargando": "불러오는 중…",
 "foot_terms": "약관",
 "foot_priv": "개인정보",
 "cn_inicio": "홈"
@@ -573,6 +588,7 @@ BBL.extend({
 "mv_l_boutique": "Boutique · leverans till {p}",
 "mv_l_novias": "Brudar och event",
 "mv_en": "I",
+"au_cargando": "Laddar…",
 "foot_terms": "Villkor",
 "foot_priv": "Integritet",
 "cn_inicio": "Start"

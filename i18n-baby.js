@@ -135,3 +135,177 @@ BBL.extend({
    bb_chip_c1:'Какие у меня записи?',bb_chip_c2:'Где мой заказ?',bb_chip_c3:'Посоветуйте что-нибудь для моей кожи',
    bb_chip_p1:'Что у меня на этой неделе?',bb_chip_p2:'Сколько я заработала?',bb_chip_p3:'Почему мне не приходят заявки?'}
 });
+
+/* 18-dic-2026 · JESS en italiano, neerlandés, polaco, griego y húngaro también en las páginas que no
+   cargan i18n-5-resto.js (las 50 de ciudad y Para profesionales), y los nombres de sus botones. */
+BBL.extend({
+"it": {
+"bb_abrir": "Parla con JESS",
+"bb_ph": "Scrivi a JESS…",
+"bb_sub_visitante": "Ti racconto cos’è Babyloon",
+"bb_sub_cliente": "Le tue prenotazioni e i tuoi ordini",
+"bb_sub_pro": "La tua agenda e i tuoi guadagni",
+"bb_legal": "JESS è un assistente automatico. Non condividere mai dati di pagamento.",
+"bb_error": "Non sono riuscita a rispondere. Riprova tra poco.",
+"bb_saludo_visitante": "Sono JESS. Posso dirti cos’è Babyloon in due righe, o rispondere a quello che ti ha portato qui.",
+"bb_saludo_cliente": "Ciao, {n}. Posso controllare le tue prenotazioni e i tuoi ordini, e aiutarti a scegliere. Di cosa hai bisogno?",
+"bb_saludo_cliente_sin": "Ciao. Posso controllare le tue prenotazioni e i tuoi ordini, e aiutarti a scegliere. Di cosa hai bisogno?",
+"bb_saludo_pro": "Ciao, {n}. La tua agenda, i tuoi guadagni e il tuo profilo sono qui. Da dove cominciamo?",
+"bb_saludo_pro_sin": "Ciao. La tua agenda, i tuoi guadagni e il tuo profilo sono qui. Da dove cominciamo?",
+"bb_chip_v1": "Cos’è Babyloon?",
+"bb_chip_v2": "Lavorate nella mia città?",
+"bb_chip_v3": "Sono professionista, come entro?",
+"bb_chip_c1": "Che appuntamenti ho?",
+"bb_chip_c2": "Dov’è il mio ordine?",
+"bb_chip_c3": "Consigliami qualcosa per la mia pelle",
+"bb_chip_p1": "Cosa ho questa settimana?",
+"bb_chip_p2": "Quanto ho guadagnato?",
+"bb_chip_p3": "Perché non ricevo richieste?",
+"bb_a_cerrar": "Chiudi",
+"bb_a_enviar": "Invia"
+},
+"nl": {
+"bb_abrir": "Praat met JESS",
+"bb_ph": "Schrijf naar JESS…",
+"bb_sub_visitante": "Ik vertel je wat Babyloon is",
+"bb_sub_cliente": "Je boekingen en bestellingen",
+"bb_sub_pro": "Je agenda en je inkomsten",
+"bb_legal": "JESS is een geautomatiseerde assistent. Deel nooit betaalgegevens.",
+"bb_error": "Ik kon niet antwoorden. Probeer het zo opnieuw.",
+"bb_saludo_visitante": "Ik ben JESS. Ik kan je in twee regels vertellen wat Babyloon is, of antwoorden op wat je hier bracht.",
+"bb_saludo_cliente": "Hoi, {n}. Ik kan je boekingen en bestellingen nakijken en je helpen kiezen. Wat heb je nodig?",
+"bb_saludo_cliente_sin": "Hoi. Ik kan je boekingen en bestellingen nakijken en je helpen kiezen. Wat heb je nodig?",
+"bb_saludo_pro": "Hoi, {n}. Je agenda, je inkomsten en je profiel staan hier. Waar beginnen we?",
+"bb_saludo_pro_sin": "Hoi. Je agenda, je inkomsten en je profiel staan hier. Waar beginnen we?",
+"bb_chip_v1": "Wat is Babyloon?",
+"bb_chip_v2": "Werken jullie in mijn stad?",
+"bb_chip_v3": "Ik ben professional, hoe doe ik mee?",
+"bb_chip_c1": "Welke afspraken heb ik?",
+"bb_chip_c2": "Waar is mijn bestelling?",
+"bb_chip_c3": "Raad iets aan voor mijn huid",
+"bb_chip_p1": "Wat heb ik deze week?",
+"bb_chip_p2": "Hoeveel heb ik verdiend?",
+"bb_chip_p3": "Waarom krijg ik geen aanvragen?",
+"bb_a_cerrar": "Sluiten",
+"bb_a_enviar": "Versturen"
+},
+"pl": {
+"bb_abrir": "Porozmawiaj z JESS",
+"bb_ph": "Napisz do JESS…",
+"bb_sub_visitante": "Opowiem ci, czym jest Babyloon",
+"bb_sub_cliente": "Twoje rezerwacje i zamówienia",
+"bb_sub_pro": "Twój grafik i twoje zarobki",
+"bb_legal": "JESS to automatyczna asystentka. Nigdy nie podawaj danych płatniczych.",
+"bb_error": "Nie udało mi się odpowiedzieć. Spróbuj za chwilę.",
+"bb_saludo_visitante": "Jestem JESS. Mogę w dwóch zdaniach powiedzieć, czym jest Babyloon, albo odpowiedzieć na to, co cię tu przywiodło.",
+"bb_saludo_cliente": "Cześć, {n}. Mogę sprawdzić twoje rezerwacje i zamówienia oraz pomóc ci wybrać. Czego potrzebujesz?",
+"bb_saludo_cliente_sin": "Cześć. Mogę sprawdzić twoje rezerwacje i zamówienia oraz pomóc ci wybrać. Czego potrzebujesz?",
+"bb_saludo_pro": "Cześć, {n}. Twój grafik, twoje zarobki i twój profil są tutaj. Od czego zaczynamy?",
+"bb_saludo_pro_sin": "Cześć. Twój grafik, twoje zarobki i twój profil są tutaj. Od czego zaczynamy?",
+"bb_chip_v1": "Czym jest Babyloon?",
+"bb_chip_v2": "Działacie w moim mieście?",
+"bb_chip_v3": "Jestem profesjonalistką, jak dołączyć?",
+"bb_chip_c1": "Jakie mam wizyty?",
+"bb_chip_c2": "Gdzie jest moje zamówienie?",
+"bb_chip_c3": "Poleć coś na moją skórę",
+"bb_chip_p1": "Co mam w tym tygodniu?",
+"bb_chip_p2": "Ile zarobiłam?",
+"bb_chip_p3": "Dlaczego nie dostaję zgłoszeń?",
+"bb_a_cerrar": "Zamknij",
+"bb_a_enviar": "Wyślij"
+},
+"el": {
+"bb_abrir": "Μίλα στη JESS",
+"bb_ph": "Γράψε στη JESS…",
+"bb_sub_visitante": "Σου λέω τι είναι η Babyloon",
+"bb_sub_cliente": "Τα ραντεβού και οι παραγγελίες σου",
+"bb_sub_pro": "Το πρόγραμμα και τα κέρδη σου",
+"bb_legal": "Η JESS είναι αυτόματη βοηθός. Μην μοιράζεσαι ποτέ στοιχεία πληρωμής.",
+"bb_error": "Δεν μπόρεσα να απαντήσω. Δοκίμασε ξανά σε λίγο.",
+"bb_saludo_visitante": "Είμαι η JESS. Μπορώ να σου πω σε δύο γραμμές τι είναι η Babyloon, ή να απαντήσω σε ό,τι σε έφερε εδώ.",
+"bb_saludo_cliente": "Γεια σου, {n}. Μπορώ να δω τα ραντεβού και τις παραγγελίες σου, και να σε βοηθήσω να διαλέξεις. Τι χρειάζεσαι;",
+"bb_saludo_cliente_sin": "Γεια σου. Μπορώ να δω τα ραντεβού και τις παραγγελίες σου, και να σε βοηθήσω να διαλέξεις. Τι χρειάζεσαι;",
+"bb_saludo_pro": "Γεια σου, {n}. Το πρόγραμμα, τα κέρδη και το προφίλ σου είναι εδώ. Από πού ξεκινάμε;",
+"bb_saludo_pro_sin": "Γεια σου. Το πρόγραμμα, τα κέρδη και το προφίλ σου είναι εδώ. Από πού ξεκινάμε;",
+"bb_chip_v1": "Τι είναι η Babyloon;",
+"bb_chip_v2": "Δουλεύετε στην πόλη μου;",
+"bb_chip_v3": "Είμαι επαγγελματίας, πώς μπαίνω;",
+"bb_chip_c1": "Τι ραντεβού έχω;",
+"bb_chip_c2": "Πού είναι η παραγγελία μου;",
+"bb_chip_c3": "Πρότεινέ μου κάτι για την επιδερμίδα μου",
+"bb_chip_p1": "Τι έχω αυτή την εβδομάδα;",
+"bb_chip_p2": "Πόσα έχω κερδίσει;",
+"bb_chip_p3": "Γιατί δεν μου έρχονται αιτήματα;",
+"bb_a_cerrar": "Κλείσιμο",
+"bb_a_enviar": "Αποστολή"
+},
+"hu": {
+"bb_abrir": "Beszélj JESS-szel",
+"bb_ph": "Írj JESS-nek…",
+"bb_sub_visitante": "Elmondom, mi az a Babyloon",
+"bb_sub_cliente": "A foglalásaid és a rendeléseid",
+"bb_sub_pro": "A naptárad és a bevételed",
+"bb_legal": "A JESS automata asszisztens. Soha ne oszd meg a fizetési adataid.",
+"bb_error": "Nem tudtam válaszolni. Próbáld újra kicsit később.",
+"bb_saludo_visitante": "JESS vagyok. Két sorban elmondom, mi az a Babyloon, vagy válaszolok arra, amiért idejöttél.",
+"bb_saludo_cliente": "Szia, {n}. Megnézem a foglalásaid és a rendeléseid, és segítek választani. Mire van szükséged?",
+"bb_saludo_cliente_sin": "Szia. Megnézem a foglalásaid és a rendeléseid, és segítek választani. Mire van szükséged?",
+"bb_saludo_pro": "Szia, {n}. A naptárad, a bevételed és a profilod itt van. Hol kezdjük?",
+"bb_saludo_pro_sin": "Szia. A naptárad, a bevételed és a profilod itt van. Hol kezdjük?",
+"bb_chip_v1": "Mi az a Babyloon?",
+"bb_chip_v2": "Dolgoztok az én városomban?",
+"bb_chip_v3": "Szakember vagyok, hogyan csatlakozom?",
+"bb_chip_c1": "Milyen időpontjaim vannak?",
+"bb_chip_c2": "Hol van a rendelésem?",
+"bb_chip_c3": "Ajánlj valamit a bőrömre",
+"bb_chip_p1": "Mi van ezen a héten?",
+"bb_chip_p2": "Mennyit kerestem?",
+"bb_chip_p3": "Miért nem kapok megkereséseket?",
+"bb_a_cerrar": "Bezárás",
+"bb_a_enviar": "Küldés"
+},
+"es": {
+"bb_a_cerrar": "Cerrar",
+"bb_a_enviar": "Enviar"
+},
+"en": {
+"bb_a_cerrar": "Close",
+"bb_a_enviar": "Send"
+},
+"pt": {
+"bb_a_cerrar": "Fechar",
+"bb_a_enviar": "Enviar"
+},
+"fr": {
+"bb_a_cerrar": "Fermer",
+"bb_a_enviar": "Envoyer"
+},
+"de": {
+"bb_a_cerrar": "Schließen",
+"bb_a_enviar": "Senden"
+},
+"ru": {
+"bb_a_cerrar": "Закрыть",
+"bb_a_enviar": "Отправить"
+},
+"ar": {
+"bb_a_cerrar": "إغلاق",
+"bb_a_enviar": "إرسال"
+},
+"zh": {
+"bb_a_cerrar": "关闭",
+"bb_a_enviar": "发送"
+},
+"ja": {
+"bb_a_cerrar": "閉じる",
+"bb_a_enviar": "送信"
+},
+"ko": {
+"bb_a_cerrar": "닫기",
+"bb_a_enviar": "보내기"
+},
+"sv": {
+"bb_a_cerrar": "Stäng",
+"bb_a_enviar": "Skicka"
+}
+});

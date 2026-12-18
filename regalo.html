@@ -273,7 +273,7 @@
 <script src="supabase-js-2.117.1.min.js"></script>
 <script src="conexion.js?v=1"></script>
 <script src="i18n.js?v=12"></script>
-<script src="i18n-auditoria.js?v=2"></script>
+<script src="i18n-auditoria.js?v=3"></script>
 <script src="i18n-index.js?v=4"></script>
 <script src="i18n-index-it.js?v=1"></script>
 <script src="i18n-index-nl.js?v=1"></script>
@@ -410,6 +410,9 @@
     $('paneBuy').classList.toggle('on',w==='buy');$('paneRedeem').classList.toggle('on',w==='redeem');}
   $('tabBuy').addEventListener('click',()=>tab('buy'));
   $('tabRedeem').addEventListener('click',()=>tab('redeem'));
+  // 18-dic · Desde el correo de la tarjeta: regalo.html?codigo=BL-…#canjear abre «Canjear» con el código puesto.
+  try{ const q=new URLSearchParams(location.search), c=(q.get('codigo')||'').trim().toUpperCase();
+    if(c || location.hash==='#canjear'){ tab('redeem'); if(c && /^[A-Z0-9-]{6,30}$/.test(c)) $('redeemCode').value=c; } }catch(_){}
 
   // COMPRAR → Stripe Checkout
   $('buyBtn').addEventListener('click',async()=>{
@@ -425,7 +428,8 @@
         headers:{'Authorization':`Bearer ${session?session.access_token:SUPABASE_KEY}`,'apikey':SUPABASE_KEY,'Content-Type':'application/json'},
         body:JSON.stringify({action:'create',amount:state.amount,currency:MONEDA,design_id:state.design,occasion:state.occasion||'',
           recipient_email:$('rEmail').value.trim(),recipient_name:$('rName').value.trim(),
-          sender_name:$('sName').value.trim(),sender_id:session?session.user.id:null,message:$('msg').value.trim(),origin:location.origin})});
+          sender_name:$('sName').value.trim(),sender_id:session?session.user.id:null,message:$('msg').value.trim(),origin:location.origin,
+          idioma:((window.BBL&&BBL.lang)||'es')})});  // 18-dic · el correo a quien la recibe sale en este idioma
       const d=await r.json();
       if(d.url){
         // Se va a Stripe: el evento se manda ANTES de salir de la página,
