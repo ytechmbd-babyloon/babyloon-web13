@@ -48,18 +48,104 @@
 
   /* preview de la tarjeta */
   .preview{max-width:400px;margin:0 auto 34px}
-  .gcard{position:relative;aspect-ratio:1.62;border-radius:18px;overflow:hidden;padding:24px;display:flex;flex-direction:column;
-    box-shadow:0 30px 70px -30px rgba(0,0,0,.7);transition:background .6s ease}
-  .gcard .stars{position:absolute;inset:0;opacity:0;transition:opacity .6s}
-  .gcard.galaxy .stars{opacity:1}
-  .gcard .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,.75)}
-  .gcard .gc-top{display:flex;align-items:center;gap:8px}
-  .gcard .gc-brand{font-family:var(--serif);font-size:20px;font-weight:500}
-  .gcard .gc-label{margin-left:auto;font-size:8.5px;letter-spacing:.28em}
-  .gcard .gc-amt{font-family:var(--serif);font-size:44px;font-weight:600;margin:auto 0;line-height:1}
-  .gcard .gc-bottom{display:flex;justify-content:space-between;font-size:9.5px;letter-spacing:.14em}
-  .gcard .shimmer{position:absolute;top:0;bottom:0;width:40%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.14),transparent);
-    transform:skewX(-18deg);animation:shim 4.5s ease-in-out infinite}
+  /* 18-dic-2026 · Cuatro tarjetas distintas, no un degradado con cuatro colores.
+     Cada tema tiene su composición, su ornamento y su tipografía. Las medidas van
+     en cqw (ancho de la tarjeta), así la misma tarjeta sirve de vista previa y de
+     miniatura en el selector de diseño. */
+  .gcard{position:relative;aspect-ratio:1.62;border-radius:18px;overflow:hidden;container-type:inline-size;
+    box-shadow:0 30px 70px -30px rgba(0,0,0,.7);isolation:isolate}
+  .gcard > *{position:absolute}
+  .gcard .gc-deco,.gcard .gc-deco i{position:absolute;display:block;pointer-events:none}
+  .gcard .gc-deco{inset:0;z-index:0}
+  .gcard .stars{inset:0;opacity:0;z-index:0}
+  .gcard .stars i{position:absolute;width:2px;height:2px;border-radius:50%;background:rgba(255,255,255,.8)}
+  .gcard .gc-top,.gcard .gc-amt,.gcard .gc-bottom{z-index:2}
+  .gcard .gc-top{display:flex;align-items:center;gap:2cqw}
+  .gcard .gc-brand{font-family:var(--serif);font-weight:500;font-size:5.2cqw;line-height:1}
+  .gcard .gc-label{font-size:2.2cqw;letter-spacing:.28em;text-transform:uppercase;white-space:nowrap}
+  .gcard .gc-amt{line-height:1;white-space:nowrap}
+  .gcard .gc-bottom{display:flex;font-size:2.4cqw;letter-spacing:.14em;text-transform:uppercase}
+  .gcard .gc-bottom span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+  .gcard .inf{width:7cqw;height:auto}
+  .gcard .inf path{stroke:currentColor;stroke-width:4}
+  .gcard .shimmer{display:none}
+
+  /* ── Champagne · art déco: abanico dorado, doble marco, todo centrado ── */
+  .gcard.t-champagne{color:#2A1F0C;
+    background:radial-gradient(130% 100% at 50% 115%,#F8E7B8 0,#E2C487 34%,#C9A462 66%,#A9843F 100%)}
+  .gcard.t-champagne .d1{left:50%;bottom:-62cqw;width:130cqw;aspect-ratio:1;transform:translateX(-50%);border-radius:50%;
+    background:repeating-conic-gradient(from 0deg,rgba(255,246,214,.42) 0 3deg,transparent 3deg 9deg);
+    -webkit-mask:radial-gradient(circle,#000 30%,transparent 70%);mask:radial-gradient(circle,#000 30%,transparent 70%)}
+  .gcard.t-champagne .d2{inset:3.6cqw;border:1px solid rgba(42,31,12,.55);border-radius:10px;
+    outline:1px solid rgba(42,31,12,.3);outline-offset:-1.6cqw}
+  .gcard.t-champagne .d3{left:50%;top:24cqw;width:22cqw;height:1px;transform:translateX(-50%);
+    background:linear-gradient(90deg,transparent,rgba(42,31,12,.6),transparent)}
+  .gcard.t-champagne .gc-top{left:0;right:0;top:7.5cqw;flex-direction:column;gap:1.2cqw}
+  .gcard.t-champagne .gc-brand{letter-spacing:.32em;text-transform:uppercase;font-size:4.2cqw;padding-left:.32em}
+  .gcard.t-champagne .gc-label{font-size:1.9cqw;letter-spacing:.5em;padding-left:.5em;opacity:.8}
+  .gcard.t-champagne .inf{width:6cqw}
+  .gcard.t-champagne .gc-amt{left:0;right:0;top:29cqw;text-align:center;font-family:var(--serif);font-weight:600;font-size:13cqw}
+  .gcard.t-champagne .gc-bottom{left:0;right:0;bottom:7.5cqw;flex-direction:column;align-items:center;gap:.8cqw;font-size:2cqw;letter-spacing:.3em}
+  .gcard.t-champagne .shimmer{display:block;top:0;bottom:0;width:40%;z-index:1;
+    background:linear-gradient(100deg,transparent,rgba(255,255,255,.22),transparent);transform:skewX(-18deg);animation:shim 4.5s ease-in-out infinite}
+
+  /* ── Rose Gold · seda y monograma: dos aros de agua, importe en cursiva ── */
+  .gcard.t-rosegold{color:#3A1816;
+    background:linear-gradient(155deg,#FBE3DC 0%,#E8B7AD 38%,#C98C83 70%,#9C5F59 100%)}
+  .gcard.t-rosegold .d1{inset:0;background:linear-gradient(118deg,transparent 28%,rgba(255,255,255,.38) 44%,transparent 58%),
+    linear-gradient(118deg,transparent 58%,rgba(255,255,255,.18) 68%,transparent 78%)}
+  .gcard.t-rosegold .d2,.gcard.t-rosegold .d3{top:8cqw;width:34cqw;aspect-ratio:1;border-radius:50%;
+    border:1.4cqw solid rgba(255,255,255,.3)}
+  .gcard.t-rosegold .d2{right:24cqw}
+  .gcard.t-rosegold .d3{right:2cqw}
+  .gcard.t-rosegold .gc-top{left:6cqw;right:6cqw;top:6cqw}
+  .gcard.t-rosegold .gc-brand{font-style:italic;font-size:6cqw;font-weight:500}
+  .gcard.t-rosegold .gc-label{margin-left:auto;border:1px solid rgba(58,24,22,.45);border-radius:40px;padding:1cqw 2.4cqw;font-size:1.9cqw}
+  .gcard.t-rosegold .gc-amt{left:6cqw;bottom:13cqw;font-family:var(--serif);font-style:italic;font-weight:500;font-size:15cqw}
+  .gcard.t-rosegold .gc-bottom{left:6cqw;right:6cqw;bottom:6cqw;justify-content:space-between;gap:3cqw;font-size:2.1cqw}
+
+  /* ── Galaxy · espacio: nebulosa, órbita alrededor del símbolo, importe luminoso ── */
+  .gcard.t-galaxy{color:#EDE7FF;
+    background:radial-gradient(60% 70% at 18% 25%,rgba(140,96,255,.55),transparent 70%),
+      radial-gradient(55% 60% at 85% 80%,rgba(255,96,176,.32),transparent 70%),
+      linear-gradient(140deg,#0B0820 0%,#1B1440 50%,#07051A 100%)}
+  .gcard.t-galaxy .stars{opacity:1}
+  .gcard.t-galaxy .d1{left:46cqw;top:9cqw;width:48cqw;height:22cqw;border-radius:50%;
+    border:1px solid rgba(237,231,255,.4);transform:rotate(-18deg)}
+  .gcard.t-galaxy .d2{left:88cqw;top:12cqw;width:2.6cqw;height:2.6cqw;border-radius:50%;
+    background:radial-gradient(circle,#FFE9B0,#C8A96A 60%,transparent 72%);box-shadow:0 0 3cqw rgba(255,214,140,.8)}
+  .gcard.t-galaxy .d3{left:62cqw;top:12cqw;width:18cqw;height:18cqw;border-radius:50%;
+    background:radial-gradient(circle,rgba(200,180,255,.35),transparent 70%)}
+  .gcard.t-galaxy .gc-top,.gcard.t-pastel .gc-top{display:contents}
+  .gcard.t-galaxy .gc-top > *,.gcard.t-pastel .gc-top > *{position:absolute;z-index:2}
+  .gcard.t-galaxy .inf{left:59cqw;top:13.5cqw;width:15cqw;filter:drop-shadow(0 0 2cqw rgba(190,170,255,.9))}
+  .gcard.t-galaxy .gc-brand{left:6cqw;bottom:6cqw;font-family:var(--sans);font-weight:300;letter-spacing:.42em;text-transform:uppercase;font-size:3cqw}
+  .gcard.t-galaxy .gc-label{right:4.5cqw;top:8cqw;writing-mode:vertical-rl;transform:rotate(180deg);font-size:1.9cqw;letter-spacing:.5em;opacity:.75}
+  .gcard.t-galaxy .gc-amt{left:6cqw;top:8cqw;font-family:var(--sans);font-weight:200;font-size:12cqw;letter-spacing:.02em;
+    text-shadow:0 0 4cqw rgba(170,140,255,.9)}
+  .gcard.t-galaxy .gc-bottom{left:6cqw;bottom:13cqw;flex-direction:column;gap:1cqw;font-size:2.1cqw;letter-spacing:.24em;opacity:.9}
+
+  /* ── Pastel · minimalista tipo entrada: círculos de color y troquel ── */
+  .gcard.t-pastel{color:#4A3A44;background:#FBF7F4}
+  .gcard.t-pastel .d1{left:44cqw;top:-12cqw;width:34cqw;height:34cqw;border-radius:50%;
+    background:radial-gradient(circle at 30% 70%,#F2C9D3 0 38%,transparent 39%),
+      radial-gradient(circle at 62% 42%,rgba(205,191,232,.85) 0 36%,transparent 37%),
+      radial-gradient(circle at 50% 80%,rgba(190,224,208,.85) 0 30%,transparent 31%)}
+  .gcard.t-pastel .d2{left:74cqw;top:0;bottom:0;width:0;border-left:2px dashed rgba(74,58,68,.28)}
+  .gcard.t-pastel .d2::before,.gcard.t-pastel .d2::after{content:"";position:absolute;left:-3.4cqw;width:6.4cqw;height:6.4cqw;border-radius:50%;background:var(--plum)}
+  .gcard.t-pastel .d2::before{top:-3.2cqw}
+  .gcard.t-pastel .d2::after{bottom:-3.2cqw}
+  .gcard.t-pastel .d3{left:0;top:0;bottom:0;width:1.8cqw;background:linear-gradient(#F2C9D3,#CDBFE8,#BEE0D0)}
+  .gcard.t-pastel .inf{left:7cqw;top:7.2cqw;width:6cqw}
+  .gcard.t-pastel .gc-brand{left:15cqw;top:7cqw;font-family:var(--sans);font-weight:600;font-size:3.6cqw;letter-spacing:.18em;text-transform:uppercase}
+  .gcard.t-pastel .gc-label{left:80cqw;top:9cqw;writing-mode:vertical-rl;font-size:1.9cqw;letter-spacing:.45em;font-weight:500}
+  .gcard.t-pastel .gc-amt{left:7cqw;bottom:16cqw;font-family:var(--sans);font-weight:600;font-size:13cqw;letter-spacing:-.02em}
+  .gcard.t-pastel .gc-bottom{left:7cqw;right:30cqw;bottom:7cqw;flex-direction:column;gap:1cqw;font-size:2.1cqw;letter-spacing:.16em;font-weight:500}
+
+  /* miniaturas del selector: la misma tarjeta, más pequeña */
+  .gcard.mini{border-radius:9px;box-shadow:none}
+  .gcard.mini .shimmer{animation:none;display:none}
+
   @keyframes shim{0%{left:-45%}55%,100%{left:130%}}
   @media(prefers-reduced-motion:reduce){.shimmer{animation:none;opacity:0}}
 
@@ -71,9 +157,12 @@
   .occ .em{font-size:24px}.occ .nm{font-size:12px;color:var(--cream-dim);margin-top:6px;word-break:keep-all}
   .occ.on .nm{color:var(--cream)}
   .des-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:30px}
-  .des{aspect-ratio:1.5;border-radius:12px;cursor:pointer;border:2px solid transparent;transition:.25s;position:relative;overflow:hidden}
+  .des{cursor:pointer;border:2px solid transparent;border-radius:12px;padding:3px;transition:.25s;position:relative}
+  .des:hover{border-color:rgba(200,169,106,.45)}
   .des.on{border-color:var(--gold);transform:translateY(-2px)}
-  .des span{position:absolute;bottom:6px;left:0;right:0;text-align:center;font-size:8.5px;letter-spacing:.05em;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+  .des:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+  .des > span{display:block;text-align:center;font-size:10px;letter-spacing:.08em;color:var(--cream-dim);margin-top:6px}
+  .des.on > span{color:var(--gold)}
   .amounts{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
   .amt{flex:1;min-width:60px;background:rgba(0,0,0,.2);border:1px solid var(--line);border-radius:10px;padding:14px 6px;text-align:center;cursor:pointer;font-family:var(--serif);font-size:21px;color:var(--cream);transition:.2s}
   .amt.on{border-color:var(--gold);background:rgba(201,169,110,.12);color:var(--gold)}
@@ -126,13 +215,14 @@
 <section class="pane on" id="paneBuy"><div class="wrap" id="buyWrap">
   <!-- preview -->
   <div class="preview">
-    <div class="gcard" id="gcard">
+    <div class="gcard t-champagne" id="gcard">
+      <div class="gc-deco" aria-hidden="true"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
       <div class="stars" id="stars"></div>
       <div class="shimmer"></div>
       <div class="gc-top">
         <svg class="inf" width="26" height="13" viewBox="0 0 120 60" style="filter:none"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z" id="gcInf"/></svg>
         <span class="gc-brand" id="gcBrand">Babyloon</span>
-        <span class="gc-label" id="gcLabel">GIFT CARD</span>
+        <span class="gc-label" id="gcLabel" data-i18n="gc_eyebrow">Tarjeta regalo</span>
       </div>
       <div class="gc-amt" id="gcAmt">…</div>
       <div class="gc-bottom">
@@ -246,11 +336,8 @@
   function paint(){
     const d=DESIGNS.find(x=>x.id===state.design);
     const g=$('gcard');
-    g.style.background='linear-gradient(135deg,'+d.grad.join(',')+')';
-    g.style.color=d.text;
-    g.classList.toggle('galaxy',!!d.stars);
-    document.getElementById('gcInf').setAttribute('stroke',d.text);
-    document.getElementById('gcInf').setAttribute('fill','none');
+    // 18-dic · Cada tema es una tarjeta distinta: lo decide su clase (t-<tema>), no un degradado.
+    g.className='gcard t-'+d.id;
     // 61.68 · En la moneda de quien la compra: el importe ya esta en ella y
     // no se convierte, solo se escribe con el formateador compartido.
     $('gcAmt').textContent=imp(state.amount);
@@ -271,9 +358,16 @@
     state.occasion=el.dataset.o;
     document.querySelectorAll('.occ').forEach(x=>x.classList.toggle('on',x===el));paint();});
   // diseños
-  $('desGrid').innerHTML=DESIGNS.map(d=>`<div class="des${d.id===state.design?' on':''}" data-d="${d.id}" style="background:linear-gradient(135deg,${d.grad.join(',')})"><span>${d.name}</span></div>`).join('');
+  // 18-dic · El selector enseña la tarjeta de verdad de cada tema, en pequeño.
+  const MINI_STARS=(()=>{let h='';for(let i=0;i<12;i++){h+='<i style="left:'+(7+i*7.9)%100+'%;top:'+((i*37)%90+5)+'%"></i>';}return h;})();
+  const INF='<svg class="inf" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z" fill="none"/></svg>';
+  $('desGrid').innerHTML=DESIGNS.map(d=>`<div class="des${d.id===state.design?' on':''}" data-d="${d.id}" role="button" tabindex="0" aria-label="${d.name}">
+    <div class="gcard mini t-${d.id}" aria-hidden="true"><div class="gc-deco"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
+      <div class="stars">${MINI_STARS}</div><div class="gc-top">${INF}<span class="gc-brand">Babyloon</span></div>
+      <div class="gc-amt">${d.id==='pastel'||d.id==='galaxy'?'100':'∞'}</div></div><span>${d.name}</span></div>`).join('');
   $('desGrid').addEventListener('click',e=>{const el=e.target.closest('.des');if(!el)return;
     state.design=el.dataset.d;document.querySelectorAll('.des').forEach(x=>x.classList.toggle('on',x===el));paint();});
+  $('desGrid').addEventListener('keydown',e=>{ if((e.key==='Enter'||e.key===' ')&&e.target.closest('.des')){ e.preventDefault(); e.target.closest('.des').click(); } });
   // importes · 61.68: los dice el servidor, en la moneda de quien compra
   function pintaImportes(){
     $('amounts').innerHTML=IMPORTES.map(v=>
