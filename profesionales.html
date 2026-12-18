@@ -123,6 +123,7 @@
 <link rel="stylesheet" href="movil.css?v=1" />
 
 <link rel="stylesheet" href="estetica.css?v=2" />
+<link rel="stylesheet" href="controles.css?v=1">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E723F"/><stop offset=".42" stop-color="#F3E0BC"/><stop offset=".72" stop-color="#C9A96E"/><stop offset="1" stop-color="#9C8050"/></linearGradient></defs></svg>
@@ -175,7 +176,7 @@
 
 <script src="supabase-js-2.117.1.min.js"></script>
 <script src="conexion.js?v=1"></script>
-<script src="i18n.js?v=11"></script>
+<script src="i18n.js?v=12"></script>
 <script src="i18n-paginas.js?v=5"></script>
 <script src="i18n-ciudad-nombres.js?v=3"></script>
 <script src="i18n-index.js?v=4"></script>
@@ -261,10 +262,11 @@
         <div class="pro-photo">${p.avatar_url?`<img src="${esc(p.avatar_url)}" alt="${nm}" loading="lazy">`:`<div class="noimg">${initials(p.full_name)}</div>`}
           ${verified?'<div class="vbadge">✓ '+esc(BBL.t('pf_verified'))+'</div>':''}</div>
         <div class="pro-body"><h3>${nm}</h3>
-          <div class="spec">${esc(p.specialty||BBL.t('pf_beauty'))}</div>
+          <div class="spec">${p.specialty?`<span data-tr>${esc(p.specialty)}</span>`:esc(BBL.t('pf_beauty'))}</div>
           <div class="meta"><span class="rate">★ ${Number(rating).toFixed(1)}</span><span class="city">${esc(ciudadDe(p))}</span></div>
         </div></article>`;
     }).join('');
+    try{ if(window.BBLPerfilPro) BBLPerfilPro.traducir(grid); }catch(_){}
     grid.querySelectorAll('.pro').forEach(el=>el.addEventListener('click',()=>openProfile(PROS[el.dataset.i])));
   }
 
@@ -280,7 +282,7 @@
         ${p.avatar_url?`<img class="av" src="${esc(p.avatar_url)}" alt="${nm}">`:`<div class="av" style="display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:40px;color:var(--mauve)">${initials(p.full_name)}</div>`}
         <div class="pv">
           <h2>${nm}</h2>
-          <div class="spec">${esc(p.specialty||BBL.t('pf_beauty'))}${p.verification_status==='verified'?' · ✓ '+esc(BBL.t('pf_verified')):''}</div>
+          <div class="spec">${p.specialty?`<span data-tr>${esc(p.specialty)}</span>`:esc(BBL.t('pf_beauty'))}${p.verification_status==='verified'?' · ✓ '+esc(BBL.t('pf_verified')):''}</div>
           <div class="stats">
             <div class="stat"><b>★ ${Number(rating).toFixed(1)}</b><span>${esc(BBL.t('pf_rating'))}</span></div>
             <div class="stat"><b>${p.completed_services||0}</b><span>${esc(BBL.t('pf_services'))}</span></div>
@@ -289,16 +291,18 @@
         </div>
       </div>
       <div class="profile-body">
-        ${p.bio?`<h4>${esc(BBL.t('pf_about'))}</h4><div class="bio">${esc(p.bio)}</div>`:''}
-        ${specs.length?`<h4>${esc(BBL.t('pf_specialties'))}</h4><div class="tags">${specs.map(s=>`<span>${esc(s)}</span>`).join('')}</div>`:''}
+        ${p.bio?`<h4>${esc(BBL.t('pf_about'))}</h4><div class="bio" data-tr>${esc(p.bio)}</div>`:''}
+        ${specs.length?`<h4>${esc(BBL.t('pf_specialties'))}</h4><div class="tags">${specs.map(s=>`<span data-tr>${esc(s)}</span>`).join('')}</div>`:''}
         <h4>${esc(BBL.t('pf_portfolio'))}</h4>
-        <div class="gallery" id="gallery"><div class="loading" style="grid-column:1/-1">Cargando…</div></div>
+        <div class="gallery" id="gallery" data-visor><div class="loading" style="grid-column:1/-1">Cargando…</div></div>
       </div>
       <div class="book-bar">
         <span class="note">${esc(BBL.t('pf_book_note'))}</span>
         <button class="btn-gold" id="bookBtn">${esc(BBL.t('pf_book'))}</button>
       </div>`;
     ov.classList.add('on'); document.body.style.overflow='hidden';
+    // 18-dic · Lo que escribe la profesional, en el idioma de quien mira (perfil-pro.js).
+    try{ if(window.BBLPerfilPro) BBLPerfilPro.traducir(box); }catch(_){}
     document.getElementById('pClose').addEventListener('click',closeProfile);
     document.getElementById('bookBtn').addEventListener('click',()=>{ const o=document.querySelector('[data-app-open]'); if(o){o.click();} else location.href='index.html#app'; });
     // portfolio
@@ -316,6 +320,7 @@
   load();
   document.addEventListener('bbl:lang',load);
 </script>
+<script src="perfil-pro.js?v=1"></script>
 <script src="cookies.js?v=8"></script>
 <script src="presencia.js?v=4"></script>
 <script src="baby.js?v=3"></script>

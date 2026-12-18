@@ -1,0 +1,21 @@
+/* 18-dic-2026 · Selectores y calendarios visibles en el tema oscuro.
+   Sin `color-scheme: dark`, el navegador pinta la flecha de los desplegables, el icono
+   del calendario y la lista de opciones en colores de tema claro: negro sobre el fondo
+   oscuro de Babyloon, y no se veía dónde pulsar. Aquí solo se cambia el esquema de
+   color de los controles nativos, el color de las opciones y el foco; el diseño de
+   cada página sigue siendo el suyo. */
+select,
+input[type=date], input[type=time], input[type=datetime-local],
+input[type=month], input[type=week] { color-scheme: dark; cursor: pointer; }
+select option, select optgroup { background-color: #1B1219; color: #F9F5EE; }
+input[type=date]::-webkit-calendar-picker-indicator,
+input[type=time]::-webkit-calendar-picker-indicator,
+input[type=datetime-local]::-webkit-calendar-picker-indicator,
+input[type=month]::-webkit-calendar-picker-indicator,
+input[type=week]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 1; }
+select:hover,
+input[type=date]:hover, input[type=time]:hover, input[type=datetime-local]:hover { border-color: rgba(200,169,106,.6); }
+select:focus-visible,
+input[type=date]:focus-visible, input[type=time]:focus-visible,
+input[type=datetime-local]:focus-visible, input[type=month]:focus-visible {
+  outline: 2px solid rgba(200,169,106,.75); outline-offset: 2px; }

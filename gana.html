@@ -270,7 +270,7 @@
   <p style="margin-top:22px;font-size:13px"><a href="afiliadas.html" data-i18n="gn_cond">Condiciones del programa</a></p>
 </div></section>
 
-<footer><div class="wrap">© 2026 Babyloon · <a href="terminos.html">Términos</a> · <a href="privacidad.html">Privacidad</a> · <a href="afiliadas.html" data-i18n="gn_cond">Condiciones del programa</a> · <a href="boutique.html" data-i18n="nav_boutique">Boutique</a></div></footer>
+<footer><div class="wrap">© 2026 Babyloon · <a href="terminos.html" data-i18n="foot_terms">Términos</a> · <a href="privacidad.html" data-i18n="foot_priv">Privacidad</a> · <a href="afiliadas.html" data-i18n="gn_cond">Condiciones del programa</a> · <a href="boutique.html" data-i18n="nav_boutique">Boutique</a></div></footer>
 
 <!-- Unirse -->
 <div class="ov" id="ovUnir" role="dialog" aria-modal="true"><div class="card">
@@ -279,7 +279,7 @@
   <h3 id="uTit" data-i18n="gn_unir_t">Únete al programa</h3>
   <p id="uTxt"></p>
   <div class="campo"><label for="uCod" data-i18n="gn_codigo">Elige tu código (opcional)</label>
-    <input id="uCod" maxlength="30" autocomplete="off" placeholder="tu-nombre" /></div>
+    <input id="uCod" maxlength="30" autocomplete="off" data-i18n-ph="gn_ph_cod" placeholder="tu-nombre" /></div>
   <label class="chk"><input type="checkbox" id="uAcepto" /><span><span data-i18n="gn_acepto">He leído y acepto las condiciones del programa</span> · <a href="afiliadas.html" target="_blank" rel="noopener" data-i18n="gn_cond">Condiciones del programa</a></span></label>
   <button class="btn btn-gold" style="width:100%" type="button" id="uGo" disabled data-i18n="gn_unirme">Unirme</button>
   <div class="msg" id="uMsg"></div>
@@ -294,7 +294,8 @@
   const sb = window.__sbClient || window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
   window.__sbClient = sb;
 </script>
-<script src="i18n.js?v=11"></script>
+<script src="i18n.js?v=12"></script>
+<script src="i18n-auditoria.js?v=1"></script>
 <script src="i18n-auth.js?v=1"></script>
 <script src="i18n-auth-extra.js?v=2"></script>
 <script src="i18n-aceptacion.js?v=1"></script>

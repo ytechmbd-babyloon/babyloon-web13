@@ -197,7 +197,8 @@
   };
 
   function idioma() {
-    var l = (window.BBL && window.BBL.lang) ||
+    var guardado = null; try { guardado = localStorage.getItem('bbl_lang'); } catch (_) {}
+    var l = (window.BBL && window.BBL.lang) || guardado ||
             document.documentElement.getAttribute('lang') ||
             (navigator.language || 'es');
     l = String(l).slice(0, 2).toLowerCase();

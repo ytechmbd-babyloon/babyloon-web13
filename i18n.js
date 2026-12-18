@@ -150,7 +150,11 @@
   let saved=null; try{saved=localStorage.getItem('bbl_lang');}catch(_){}
   let needsGeo=false, lang;
   let qp=null; try{qp=new URLSearchParams(location.search).get('lang');}catch(_){}
-  if(qp && DICT[qp]) lang=qp;                          // 0) ?lang=xx (enlaces hreflang, SEO)
+  if(qp && DICT[qp]){ lang=qp;                          // 0) ?lang=xx (enlaces hreflang, SEO)
+    /* 18-dic-2026 · Se guarda: quien llega a una página en alemán sigue en alemán en la
+       siguiente (carrito, pago, contacto…). Antes la página siguiente volvía al idioma
+       del navegador. */
+    try{localStorage.setItem('bbl_lang',qp);}catch(_){} }
   else if(saved && DICT[saved]) lang=saved;            // 1) elección explícita del usuario
   else { const dl=deviceLang();                         // 2) idioma del dispositivo
     if(dl) lang=dl; else { lang='en'; needsGeo=true; } } // 3) sin match → inglés + refinar por ubicación
@@ -203,7 +207,13 @@
       (root||document).querySelectorAll('[data-i18n-html]').forEach(el=>{
         const v=this.t(el.getAttribute('data-i18n-html'));if(v)el.innerHTML=this.htmlSeguro(v);});
       (root||document).querySelectorAll('[data-i18n-ph]').forEach(el=>{
-        const v=this.t(el.getAttribute('data-i18n-ph'));if(v)el.setAttribute('placeholder',v);});},
+        const v=this.t(el.getAttribute('data-i18n-ph'));if(v)el.setAttribute('placeholder',v);});
+      /* 18-dic-2026 · También el texto alternativo de las imágenes y las etiquetas de
+         los botones con icono (lectores de pantalla y buscadores). */
+      (root||document).querySelectorAll('[data-i18n-alt]').forEach(el=>{
+        const v=this.t(el.getAttribute('data-i18n-alt'));if(v)el.setAttribute('alt',v);});
+      (root||document).querySelectorAll('[data-i18n-aria]').forEach(el=>{
+        const v=this.t(el.getAttribute('data-i18n-aria'));if(v)el.setAttribute('aria-label',v);});},
     /* ── El nombre de una ciudad es una palabra, no un dato ──────────
        `ciudades_publicas()` las devuelve como están en `city_cost_index`:
        en español. Y así salían en las cuarenta y tres páginas de ciudad,

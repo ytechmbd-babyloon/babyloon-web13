@@ -581,6 +581,7 @@
 <link rel="stylesheet" href="movil.css?v=1" />
 
 <link rel="stylesheet" href="estetica.css?v=2" />
+<link rel="stylesheet" href="controles.css?v=1">
 </head>
 <body>
 
@@ -612,8 +613,8 @@
     <div class="nav-right">
       <div id="langSwitch"></div>
       <button class="btn btn-ghost" id="loginBtn" style="padding:10px 18px">Entrar</button>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menú"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-      <button class="cart-btn" id="cartBtn" aria-label="Carrito">
+      <button class="menu-toggle" id="menuToggle" data-i18n-aria="a_menu" aria-label="Menú"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <button class="cart-btn" id="cartBtn" data-i18n-aria="a_carrito" aria-label="Carrito">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M6 6h15l-1.5 9h-12z"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M6 6L5 3H2"/></svg>
         <span class="cart-count hide" id="cartCount">0</span>
       </button>
@@ -667,7 +668,7 @@
         <option value="price_desc" data-i18n="sort_price_desc">Precio ↓</option>
         <option value="new" data-i18n="sort_new">Novedades</option>
       </select>
-      <label class="ship-to"><span data-i18n="ship_to">Envío a</span><select id="countrySel" class="country-sel" aria-label="País de envío"></select></label>
+      <label class="ship-to"><span data-i18n="ship_to">Envío a</span><select id="countrySel" class="country-sel" data-i18n-aria="a_pais_envio" aria-label="País de envío"></select></label>
     </div>
   </div>
 </div>
@@ -702,9 +703,9 @@
   <div class="pm-card">
     <div class="pm-img">
       <img id="pmImg" alt="" />
-      <button class="pm-nav prev" id="pmPrev" type="button" aria-label="Anterior">
+      <button class="pm-nav prev" id="pmPrev" type="button" data-i18n-aria="a_anterior" aria-label="Anterior">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <button class="pm-nav next" id="pmNext" type="button" aria-label="Siguiente">
+      <button class="pm-nav next" id="pmNext" type="button" data-i18n-aria="a_siguiente" aria-label="Siguiente">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
       <div class="pm-count" id="pmCount"></div>
       <div class="pm-thumbs" id="pmThumbs"></div>
@@ -751,7 +752,8 @@
 </div>
 
 <script src="seguro.js?v=1"></script>
-<script src="i18n.js?v=11"></script>
+<script src="i18n.js?v=12"></script>
+<script src="i18n-auditoria.js?v=1"></script>
 <script src="i18n-nav-gana.js?v=1"></script>
 <script src="i18n-crecimiento.js?v=2"></script>
 <script src="i18n-invitada.js?v=2"></script>
@@ -1378,7 +1380,7 @@ const ex=cart.find(i=>i.id===p.id);
       /* 61.5 · Aquí se entra sin recargar la página, así que el aviso que
          sale al cargar no salta: se pregunta ahora, antes de cerrar. */
       if(window.BBLAceptacion && !(await BBLAceptacion.asegurar({forzar:true}))) return;
-      m.textContent='Sesión iniciada.';m.classList.add('ok');
+      m.textContent=BBL.t('au_sesion_ok');m.classList.add('ok');
       ponAcceso(BBL.t('nav_micuenta'));setTimeout(closeAuth,700);
     }catch(err){m.textContent=/Invalid login/i.test(err.message)?BBL.t('auth_bad'):err.message;m.classList.add('err');}
   });
