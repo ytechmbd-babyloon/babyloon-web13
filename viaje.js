@@ -145,6 +145,19 @@
       'color:var(--gold-lite,#F3E0BC);padding:12px 34px;border-radius:999px;font-family:var(--sans,sans-serif);',
       'font-size:12px;letter-spacing:.3em;text-transform:uppercase;cursor:pointer;transition:background .3s,color .3s}',
     '.mv-viaje .mvv-volver:hover{background:var(--gold,#C8A96A);color:#0D0B0F}',
+    /* 18-dic · Qué hay en el destino: enlaces a todo lo que se ofrece allí */
+    '.mv-destino{margin-top:14px;max-width:680px}',
+    '.mv-res .mv-celda-destino{grid-column:1/-1}',
+    '.mv-res .mv-celda-destino .mv-destino{margin-top:0}',
+    '.mv-viaje .mvv-llegada .mv-destino{max-width:none;background:rgba(13,11,15,.72);border:1px solid rgba(200,169,106,.25);',
+      'border-radius:20px;padding:16px 18px;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}',
+    '.mv-destino .mv-dt{font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold,#C8A96A);margin:0 0 10px}',
+    '.mv-destino .mv-enlaces{display:flex;flex-wrap:wrap;gap:8px}',
+    '.mv-destino .mv-enlaces a{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;',
+      'border:1px solid rgba(200,169,106,.45);color:var(--gold-lite,#F3E0BC);font-size:13px;text-decoration:none;',
+      'background:rgba(13,11,15,.4);transition:background .25s,color .25s,border-color .25s}',
+    '.mv-destino .mv-enlaces a:hover,.mv-destino .mv-enlaces a:focus-visible{background:var(--gold,#C8A96A);color:#0D0B0F;border-color:var(--gold,#C8A96A)}',
+    '.mv-destino .mv-enlaces a::after{content:"\\2192";opacity:.7}',
     'html.mvv-abierto,html.mvv-abierto body{overflow:hidden}',
     'html.mvv-abierto #bbl-baby-btn{opacity:0;pointer-events:none}',
     '@media(max-width:760px){.mv-viaje .mvv-llegada .mv-res{grid-template-columns:1fr 1fr}}',
@@ -208,7 +221,7 @@
   // no lo lanza nadie, y el titular y las dos celdas se quedaban en el
   // idioma de entrada. Se escuchan los dos.
   ['bbl:lang', 'bbl:idioma'].forEach(function (ev) {
-    document.addEventListener(ev, function () { pintarTitular(); pintarResultado(); });
+    document.addEventListener(ev, function () { pintarTitular(); renombrarOpciones(); pintarResultado(); });
   });
 
   /* ── el mundo, dibujado ──────────────────────────────────── */
@@ -325,6 +338,10 @@
     catch (_) { return (Number(v) || 0).toFixed(0) + ' ' + (mon || 'EUR'); }
   }
 
+  /* 18-dic · El nombre de la ciudad, en el idioma de la web (antes salía en español). */
+  function nombreCiudad(c) {
+    try { return (window.BBL && BBL.ciudad) ? BBL.ciudad(c.slug || c.ciudad) : c.ciudad; } catch (_) { return c.ciudad; }
+  }
   function celda(c, clave, porDefecto) {
     var libres = abre(c) ? (Number(c.profesionales) || 0) : 0;
     var linea = libres > 0
@@ -333,17 +350,41 @@
       : esc(T('mv_no_abre', 'Todavía no hemos abierto aquí: vamos a abrir muchas más ciudades'));
     return '<div class="mv-celda">' +
       '<div class="mv-donde">' + esc(T(clave, porDefecto)) + '</div>' +
-      '<div class="mv-ciudad">' + esc(c.ciudad) + '</div>' +
+      '<div class="mv-ciudad">' + esc(nombreCiudad(c)) + '</div>' +
       '<div class="mv-dato">' + linea + '<br>' +
         esc(T('mv_desde', 'Servicios desde')) + ' <b>' +
         esc(dinero(c.desde_local, c.moneda)) + '</b>' +
       '</div></div>';
   }
 
+  /* 18-dic-2026 · Elegir Madrid → Nueva York tiene que llevar a todo lo que hay en Nueva
+     York: sus servicios y precios (su página de ciudad), sus profesionales, la Boutique con
+     envío a ese país y Novias en esa ciudad. Son enlaces normales, en el idioma de la web. */
+  var ENVIA_A = ['AT','BE','DE','DK','ES','FI','FR','GB','HU','IE','IT','NL','PL','PT','SE','US'];
+  function nombrePais(iso) {
+    try { return new Intl.DisplayNames([(window.BBL && BBL.lang) || 'es'], { type: 'region' }).of(iso) || iso; }
+    catch (_) { return iso; }
+  }
+  function destinoHTML(c) {
+    if (!c || !c.slug) return '';
+    var nombre = nombreCiudad(c);
+    var iso = String(c.pais_iso || '').toUpperCase();
+    var l = [];
+    l.push('<a href="ciudad-' + encodeURIComponent(c.slug) + '.html">' + esc(T('mv_l_servicios', 'Servicios y precios')) + '</a>');
+    l.push('<a href="profesionales.html?ciudad=' + encodeURIComponent(c.ciudad) + (iso ? '&pais=' + iso : '') + '">' +
+      esc(T('mv_l_pros', 'Profesionales')) + '</a>');
+    if (ENVIA_A.indexOf(iso) !== -1)
+      l.push('<a href="boutique.html?ship=' + iso + '">' + esc(T('mv_l_boutique', 'Boutique · envío a {p}').replace('{p}', nombrePais(iso))) + '</a>');
+    l.push('<a href="novias.html?ciudad=' + encodeURIComponent(c.ciudad) + '">' + esc(T('mv_l_novias', 'Novias y eventos')) + '</a>');
+    return '<div class="mv-destino"><p class="mv-dt">' + esc(T('mv_que_hay', 'Qué te espera en {c}').replace('{c}', nombre)) + '</p>' +
+      '<nav class="mv-enlaces">' + l.join('') + '</nav></div>';
+  }
+
   function pintarResultado() {
     var caja = document.getElementById('mvRes');
     if (!caja || !DE || !A) return;
-    caja.innerHTML = celda(DE, 'mv_sales', 'Sales de') + celda(A, 'mv_llegas', 'Llegas a');
+    caja.innerHTML = celda(DE, 'mv_sales', 'Sales de') + celda(A, 'mv_llegas', 'Llegas a') +
+      ((A.slug !== DE.slug) ? '<div class="mv-celda mv-celda-destino">' + destinoHTML(A) + '</div>' : '');
     caja.hidden = false;
   }
 
@@ -412,10 +453,11 @@
     el.innerHTML =
       '<canvas aria-hidden="true"></canvas>' +
       '<div class="mvv-arriba"><div><p class="eyebrow">' + esc(T('mv_eyebrow', 'Modo Viaje')) + '</p>' +
-        '<div class="mvv-ruta">' + esc(DE.ciudad) + '<span>→</span>' + esc(A.ciudad) + '</div></div>' +
+        '<div class="mvv-ruta">' + esc(nombreCiudad(DE)) + '<span>→</span>' + esc(nombreCiudad(A)) + '</div></div>' +
         '<button class="mvv-cerrar" type="button" aria-label="' + esc(T('cerrar', 'Cerrar')) + '">×</button></div>' +
       '<div class="mvv-llegada" aria-live="polite"><div class="mv-res">' +
         celda(DE, 'mv_sales', 'Sales de') + celda(A, 'mv_llegas', 'Llegas a') + '</div>' +
+        destinoHTML(A) +
         '<button class="mvv-volver" type="button">← ' + esc(T('mv_eyebrow', 'Modo Viaje')) + '</button></div>';
     document.body.appendChild(el);
     document.documentElement.classList.add('mvv-abierto');
@@ -455,7 +497,8 @@
   function rellenar() {
     var sDe = document.getElementById('mvDe'), sA = document.getElementById('mvA');
     var ops = CIUDADES.map(function (c) {
-      return '<option value="' + esc(c.slug) + '">' + esc(c.ciudad) + ' · ' + esc(c.pais) + '</option>';
+      return '<option value="' + esc(c.slug) + '">' + esc(nombreCiudad(c)) + ' · ' +
+        esc(c.pais_iso ? nombrePais(String(c.pais_iso).toUpperCase()) : c.pais) + '</option>';
     }).join('');
     sDe.innerHTML = ops; sA.innerHTML = ops;
 
@@ -474,6 +517,17 @@
     sA.addEventListener('change', function () { tocado = true; elegir(); abrirViaje(); });
     elegir();
     alGlobo();
+  }
+
+  // 18-dic · Al cambiar de idioma, los nombres del desplegable también (sin perder lo elegido).
+  function renombrarOpciones() {
+    ['mvDe', 'mvA'].forEach(function (id) {
+      var sel = document.getElementById(id); if (!sel) return;
+      Array.prototype.forEach.call(sel.options, function (o) {
+        var c = CIUDADES.filter(function (x) { return x.slug === o.value; })[0];
+        if (c) o.textContent = nombreCiudad(c) + ' · ' + (c.pais_iso ? nombrePais(String(c.pais_iso).toUpperCase()) : c.pais);
+      });
+    });
   }
 
   function arrancar() {
