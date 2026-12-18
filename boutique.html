@@ -1079,7 +1079,10 @@
     load(true);});
   document.getElementById('sort').addEventListener('change',e=>{state.sort=e.target.value;load(true);});
   let st;document.getElementById('search').addEventListener('input',e=>{
-    clearTimeout(st);st=setTimeout(()=>{state.q=e.target.value.trim();load(true);},350);});
+    clearTimeout(st);st=setTimeout(()=>{state.q=e.target.value.trim();load(true);
+      // 18-dic · La búsqueda, como evento (medición propia y, con «Publicidad» aceptada, Meta y TikTok).
+      try{ if(state.q.length>=3 && state.q!==window.__bblUltimaBusqueda && window.BBLPresencia){ window.__bblUltimaBusqueda=state.q; BBLPresencia.evento('buscar',{q:state.q.slice(0,100)}); } }catch(_){}
+    },350);});
   loadMoreBtn.addEventListener('click',()=>load(false));
   addEventListener('scroll',()=>{if(state.done||state.loading)return;
     if(innerHeight+scrollY>document.body.offsetHeight-600)load(false);});
@@ -1434,7 +1437,7 @@ const ex=cart.find(i=>i.id===p.id);
   });
 </script>
 <script src="boutique-crecimiento.js?v=3"></script>
-<script src="cookies.js?v=7"></script>
+<script src="cookies.js?v=8"></script>
 <script src="presencia.js?v=4"></script>
 <script src="baby.js?v=3"></script>
 <script src="lujo.js?v=1"></script>

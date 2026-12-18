@@ -562,7 +562,8 @@
   var cargado = false, ids = null;
   var MAPA = {
     ver_producto: 'ViewContent', anadir_al_carrito: 'AddToCart',
-    empezar_pago: 'InitiateCheckout', pedido_hecho: 'Purchase', descarga_app: 'Lead'
+    empezar_pago: 'InitiateCheckout', pedido_hecho: 'Purchase', descarga_app: 'Lead',
+    buscar: 'Search'                                     /* 18-dic · búsqueda en la Boutique */
   };
   function puede() {
     try { return !!(window.BBLCookies && window.BBLCookies.permite('publicidad')); } catch (_) { return false; }
@@ -581,7 +582,13 @@
     if (v != null && !isNaN(Number(v))) { d.value = Number(v); d.currency = String(p.moneda || 'EUR').toUpperCase(); }
     if (p.articulos) d.num_items = Number(p.articulos) || undefined;
     if (nombre === 'pedido_hecho' && d.value == null) { d.value = 0; d.currency = 'EUR'; }
+    if (p.q) d.search_string = String(p.q).slice(0, 100);
     return d;
+  }
+  /* 18-dic-2026 · Identificador del evento: la compra lleva el nº de pedido, para que
+     Meta y TikTok no la cuenten dos veces si un día también se manda desde el servidor. */
+  function idEvento(nombre, p) {
+    return (nombre === 'pedido_hecho' && p && p.pedido) ? 'pedido_' + String(p.pedido) : undefined;
   }
   function engancharEventos() {
     var tries = 0;
@@ -592,9 +599,10 @@
         P.evento = function (nombre, props) {
           try {
             var ev = MAPA[nombre];
-            if (ev && window.fbq && puede()) window.fbq('track', ev, datos(nombre, props));
+            var eid = idEvento(nombre, props);
+            if (ev && window.fbq && puede()) window.fbq('track', ev, datos(nombre, props), eid ? { eventID: eid } : undefined);
             var et = MAPA_TT[nombre];
-            if (et && window.ttq && puede()) window.ttq.track(et, datosTT(nombre, props));
+            if (et && window.ttq && puede()) window.ttq.track(et, datosTT(nombre, props), eid ? { event_id: eid } : undefined);
           } catch (_) {}
           return original.apply(this, arguments);
         };
@@ -622,15 +630,30 @@
      TikTok Ads) y recibe los mismos eventos de la Boutique. */
   var MAPA_TT = {
     ver_producto: 'ViewContent', anadir_al_carrito: 'AddToCart',
-    empezar_pago: 'InitiateCheckout', pedido_hecho: 'CompletePayment', descarga_app: 'Download'
+    empezar_pago: 'InitiateCheckout', pedido_hecho: 'CompletePayment', descarga_app: 'Download',
+    buscar: 'Search'
   };
+  /* 18-dic-2026 · Formato actual de TikTok: content_type y la lista «contents» con TODOS
+     los productos (antes solo el primero), y el precio y la cantidad cuando se saben.
+     Los content_id son los g:id del catálogo (SKU u 8 primeros caracteres del id). */
   function datosTT(nombre, p) {
+    p = p || {};
     var m = datos(nombre, p), d = {};
     if (m.content_ids) {
-      d.content_id = m.content_ids[0]; d.content_type = 'product';
-      d.contents = [{ content_id: m.content_ids[0], content_name: m.content_name, quantity: 1 }];
+      var uno = m.content_ids.length === 1;
+      var precio = (p.precio != null && !isNaN(Number(p.precio))) ? Number(p.precio) : null;
+      d.content_type = 'product';
+      d.content_id = m.content_ids[0];
+      d.contents = m.content_ids.map(function (id) {
+        var c = { content_id: id, content_type: 'product', quantity: 1 };
+        if (uno && m.content_name) c.content_name = m.content_name;
+        if (uno && precio != null) c.price = precio;
+        if (uno && p.articulos) c.quantity = Number(p.articulos) || 1;
+        return c;
+      });
     }
     if (m.value != null) { d.value = m.value; d.currency = m.currency; }
+    if (m.search_string) d.search_string = m.search_string;
     return d;
   }
   function cargarTikTok(id) {
