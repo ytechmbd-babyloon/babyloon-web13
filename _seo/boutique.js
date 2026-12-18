@@ -49,22 +49,22 @@ const COLS = 'id,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,na
 
 /* ── Textos de la página (16 idiomas; los que falten, en español) ─────── */
 const TX = {
-  es: { boutique: 'Boutique', inicio: 'Inicio', comprar: 'Comprar en la Boutique', disponible: 'Disponible', agotado: 'Agotado', envio: 'Envío en {a}–{b} días', relacionados: 'También te puede gustar', ver: 'Ver producto', productos: 'productos', sel: 'Selección Babyloon', titulo_c: '{c} · Boutique Babyloon', desc_c: '{c}: productos de belleza seleccionados por profesionales de Babyloon, con envío a domicilio.', iva: 'Precio con impuestos incluidos.', volver: 'Ver toda la Boutique' },
-  en: { boutique: 'Boutique', inicio: 'Home', comprar: 'Buy in the Boutique', disponible: 'In stock', agotado: 'Sold out', envio: 'Delivery in {a}–{b} days', relacionados: 'You may also like', ver: 'View product', productos: 'products', sel: 'Babyloon Selection', titulo_c: '{c} · Babyloon Boutique', desc_c: '{c}: beauty products chosen by Babyloon professionals, delivered to your door.', iva: 'Price includes taxes.', volver: 'See the whole Boutique' },
-  pt: { boutique: 'Boutique', inicio: 'Início', comprar: 'Comprar na Boutique', disponible: 'Disponível', agotado: 'Esgotado', envio: 'Entrega em {a}–{b} dias', relacionados: 'Também podes gostar', ver: 'Ver produto', productos: 'produtos', sel: 'Seleção Babyloon', titulo_c: '{c} · Boutique Babyloon', desc_c: '{c}: produtos de beleza escolhidos por profissionais Babyloon, com entrega ao domicílio.', iva: 'Preço com impostos incluídos.', volver: 'Ver toda a Boutique' },
-  fr: { boutique: 'Boutique', inicio: 'Accueil', comprar: 'Acheter dans la Boutique', disponible: 'En stock', agotado: 'Épuisé', envio: 'Livraison en {a}–{b} jours', relacionados: 'Vous aimerez aussi', ver: 'Voir le produit', productos: 'produits', sel: 'Sélection Babyloon', titulo_c: '{c} · Boutique Babyloon', desc_c: '{c} : produits de beauté choisis par les professionnels Babyloon, livrés chez vous.', iva: 'Prix toutes taxes comprises.', volver: 'Voir toute la Boutique' },
-  de: { boutique: 'Boutique', inicio: 'Start', comprar: 'In der Boutique kaufen', disponible: 'Verfügbar', agotado: 'Ausverkauft', envio: 'Lieferung in {a}–{b} Tagen', relacionados: 'Das könnte dir auch gefallen', ver: 'Produkt ansehen', productos: 'Produkte', sel: 'Babyloon Auswahl', titulo_c: '{c} · Babyloon Boutique', desc_c: '{c}: Beauty-Produkte, ausgewählt von Babyloon-Profis, nach Hause geliefert.', iva: 'Preis inkl. Steuern.', volver: 'Ganze Boutique ansehen' },
-  it: { boutique: 'Boutique', inicio: 'Home', comprar: 'Acquista nella Boutique', disponible: 'Disponibile', agotado: 'Esaurito', envio: 'Consegna in {a}–{b} giorni', relacionados: 'Potrebbe piacerti anche', ver: 'Vedi prodotto', productos: 'prodotti', sel: 'Selezione Babyloon', titulo_c: '{c} · Boutique Babyloon', desc_c: '{c}: prodotti di bellezza scelti dai professionisti Babyloon, consegnati a casa.', iva: 'Prezzo tasse incluse.', volver: 'Vedi tutta la Boutique' },
-  nl: { boutique: 'Boutique', inicio: 'Home', comprar: 'Kopen in de Boutique', disponible: 'Op voorraad', agotado: 'Uitverkocht', envio: 'Levering in {a}–{b} dagen', relacionados: 'Misschien vind je dit ook mooi', ver: 'Product bekijken', productos: 'producten', sel: 'Babyloon Selectie', titulo_c: '{c} · Babyloon Boutique', desc_c: '{c}: beautyproducten gekozen door Babyloon-professionals, aan huis geleverd.', iva: 'Prijs inclusief belastingen.', volver: 'Bekijk de hele Boutique' },
-  pl: { boutique: 'Butik', inicio: 'Start', comprar: 'Kup w Butiku', disponible: 'Dostępny', agotado: 'Wyprzedany', envio: 'Dostawa w {a}–{b} dni', relacionados: 'Może ci się spodobać', ver: 'Zobacz produkt', productos: 'produktów', sel: 'Wybór Babyloon', titulo_c: '{c} · Butik Babyloon', desc_c: '{c}: kosmetyki wybrane przez profesjonalistów Babyloon, z dostawą do domu.', iva: 'Cena zawiera podatki.', volver: 'Zobacz cały Butik' },
-  el: { boutique: 'Boutique', inicio: 'Αρχική', comprar: 'Αγορά στη Boutique', disponible: 'Διαθέσιμο', agotado: 'Εξαντλήθηκε', envio: 'Παράδοση σε {a}–{b} ημέρες', relacionados: 'Μπορεί να σας αρέσει', ver: 'Δείτε το προϊόν', productos: 'προϊόντα', sel: 'Επιλογή Babyloon', titulo_c: '{c} · Boutique Babyloon', desc_c: '{c}: προϊόντα ομορφιάς επιλεγμένα από επαγγελματίες της Babyloon, με παράδοση στο σπίτι.', iva: 'Η τιμή περιλαμβάνει φόρους.', volver: 'Όλη η Boutique' },
-  hu: { boutique: 'Butik', inicio: 'Kezdőlap', comprar: 'Vásárlás a Butikban', disponible: 'Raktáron', agotado: 'Elfogyott', envio: 'Szállítás {a}–{b} nap alatt', relacionados: 'Ez is tetszhet', ver: 'Termék megtekintése', productos: 'termék', sel: 'Babyloon válogatás', titulo_c: '{c} · Babyloon Butik', desc_c: '{c}: a Babyloon szakemberei által válogatott szépségápolási termékek házhoz szállítással.', iva: 'Az ár tartalmazza az adókat.', volver: 'Az egész Butik' },
-  ru: { boutique: 'Бутик', inicio: 'Главная', comprar: 'Купить в Бутике', disponible: 'В наличии', agotado: 'Нет в наличии', envio: 'Доставка за {a}–{b} дн.', relacionados: 'Вам может понравиться', ver: 'Смотреть товар', productos: 'товаров', sel: 'Выбор Babyloon', titulo_c: '{c} · Бутик Babyloon', desc_c: '{c}: косметика, отобранная специалистами Babyloon, с доставкой на дом.', iva: 'Цена включает налоги.', volver: 'Весь Бутик' },
-  ar: { boutique: 'البوتيك', inicio: 'الرئيسية', comprar: 'اشترِ من البوتيك', disponible: 'متوفر', agotado: 'نفد', envio: 'التوصيل خلال {a}–{b} أيام', relacionados: 'قد يعجبك أيضًا', ver: 'عرض المنتج', productos: 'منتجات', sel: 'اختيار Babyloon', titulo_c: '{c} · بوتيك Babyloon', desc_c: '{c}: منتجات تجميل يختارها محترفو Babyloon مع التوصيل إلى المنزل.', iva: 'السعر شامل الضرائب.', volver: 'كل البوتيك' },
-  zh: { boutique: '精品店', inicio: '首页', comprar: '在精品店购买', disponible: '有货', agotado: '售罄', envio: '{a}–{b} 天送达', relacionados: '你可能也喜欢', ver: '查看商品', productos: '件商品', sel: 'Babyloon 精选', titulo_c: '{c} · Babyloon 精品店', desc_c: '{c}：由 Babyloon 专业人士挑选的美容产品，送货上门。', iva: '价格已含税。', volver: '查看整个精品店' },
-  ja: { boutique: 'ブティック', inicio: 'ホーム', comprar: 'ブティックで購入', disponible: '在庫あり', agotado: '売り切れ', envio: '{a}〜{b}日でお届け', relacionados: 'こちらもおすすめ', ver: '商品を見る', productos: '商品', sel: 'Babyloon セレクション', titulo_c: '{c} · Babyloon ブティック', desc_c: '{c}：Babyloon のプロが選んだ美容アイテムをご自宅へお届け。', iva: '税込価格です。', volver: 'ブティックをすべて見る' },
-  ko: { boutique: '부티크', inicio: '홈', comprar: '부티크에서 구매', disponible: '재고 있음', agotado: '품절', envio: '{a}–{b}일 내 배송', relacionados: '이런 상품은 어떠세요', ver: '상품 보기', productos: '개 상품', sel: 'Babyloon 셀렉션', titulo_c: '{c} · Babyloon 부티크', desc_c: '{c}: Babyloon 전문가가 고른 뷰티 제품을 집까지 배송합니다.', iva: '세금 포함 가격입니다.', volver: '부티크 전체 보기' },
-  sv: { boutique: 'Boutique', inicio: 'Hem', comprar: 'Köp i Boutiquen', disponible: 'I lager', agotado: 'Slutsåld', envio: 'Leverans inom {a}–{b} dagar', relacionados: 'Du kanske också gillar', ver: 'Visa produkt', productos: 'produkter', sel: 'Babyloon-urval', titulo_c: '{c} · Babyloon Boutique', desc_c: '{c}: skönhetsprodukter utvalda av Babyloons proffs, levererade hem.', iva: 'Priset inkluderar skatt.', volver: 'Se hela Boutiquen' },
+  es: { boutique: 'Boutique', inicio: 'Inicio', comprar: 'Comprar en la Boutique', disponible: 'Disponible', agotado: 'Agotado', envio: 'Envío en {a}–{b} días', relacionados: 'También te puede gustar', ver: 'Ver producto', productos: 'productos', sel: 'Selección Babyloon', titulo_c: '{c} · Boutique Babyloon', desc_c: '{c}: productos de belleza seleccionados por profesionales de Babyloon, con envío a domicilio.', iva: 'Precio con impuestos incluidos.', volver: 'Ver toda la Boutique', cats: 'Categorías de la Boutique' },
+  en: { boutique: 'Boutique', inicio: 'Home', comprar: 'Buy in the Boutique', disponible: 'In stock', agotado: 'Sold out', envio: 'Delivery in {a}–{b} days', relacionados: 'You may also like', ver: 'View product', productos: 'products', sel: 'Babyloon Selection', titulo_c: '{c} · Babyloon Boutique', desc_c: '{c}: beauty products chosen by Babyloon professionals, delivered to your door.', iva: 'Price includes taxes.', volver: 'See the whole Boutique', cats: 'Boutique categories' },
+  pt: { boutique: 'Boutique', inicio: 'Início', comprar: 'Comprar na Boutique', disponible: 'Disponível', agotado: 'Esgotado', envio: 'Entrega em {a}–{b} dias', relacionados: 'Também podes gostar', ver: 'Ver produto', productos: 'produtos', sel: 'Seleção Babyloon', titulo_c: '{c} · Boutique Babyloon', desc_c: '{c}: produtos de beleza escolhidos por profissionais Babyloon, com entrega ao domicílio.', iva: 'Preço com impostos incluídos.', volver: 'Ver toda a Boutique', cats: 'Categorias da Boutique' },
+  fr: { boutique: 'Boutique', inicio: 'Accueil', comprar: 'Acheter dans la Boutique', disponible: 'En stock', agotado: 'Épuisé', envio: 'Livraison en {a}–{b} jours', relacionados: 'Vous aimerez aussi', ver: 'Voir le produit', productos: 'produits', sel: 'Sélection Babyloon', titulo_c: '{c} · Boutique Babyloon', desc_c: '{c} : produits de beauté choisis par les professionnels Babyloon, livrés chez vous.', iva: 'Prix toutes taxes comprises.', volver: 'Voir toute la Boutique', cats: 'Catégories de la Boutique' },
+  de: { boutique: 'Boutique', inicio: 'Start', comprar: 'In der Boutique kaufen', disponible: 'Verfügbar', agotado: 'Ausverkauft', envio: 'Lieferung in {a}–{b} Tagen', relacionados: 'Das könnte dir auch gefallen', ver: 'Produkt ansehen', productos: 'Produkte', sel: 'Babyloon Auswahl', titulo_c: '{c} · Babyloon Boutique', desc_c: '{c}: Beauty-Produkte, ausgewählt von Babyloon-Profis, nach Hause geliefert.', iva: 'Preis inkl. Steuern.', volver: 'Ganze Boutique ansehen', cats: 'Boutique-Kategorien' },
+  it: { boutique: 'Boutique', inicio: 'Home', comprar: 'Acquista nella Boutique', disponible: 'Disponibile', agotado: 'Esaurito', envio: 'Consegna in {a}–{b} giorni', relacionados: 'Potrebbe piacerti anche', ver: 'Vedi prodotto', productos: 'prodotti', sel: 'Selezione Babyloon', titulo_c: '{c} · Boutique Babyloon', desc_c: '{c}: prodotti di bellezza scelti dai professionisti Babyloon, consegnati a casa.', iva: 'Prezzo tasse incluse.', volver: 'Vedi tutta la Boutique', cats: 'Categorie della Boutique' },
+  nl: { boutique: 'Boutique', inicio: 'Home', comprar: 'Kopen in de Boutique', disponible: 'Op voorraad', agotado: 'Uitverkocht', envio: 'Levering in {a}–{b} dagen', relacionados: 'Misschien vind je dit ook mooi', ver: 'Product bekijken', productos: 'producten', sel: 'Babyloon Selectie', titulo_c: '{c} · Babyloon Boutique', desc_c: '{c}: beautyproducten gekozen door Babyloon-professionals, aan huis geleverd.', iva: 'Prijs inclusief belastingen.', volver: 'Bekijk de hele Boutique', cats: 'Categorieën van de Boutique' },
+  pl: { boutique: 'Butik', inicio: 'Start', comprar: 'Kup w Butiku', disponible: 'Dostępny', agotado: 'Wyprzedany', envio: 'Dostawa w {a}–{b} dni', relacionados: 'Może ci się spodobać', ver: 'Zobacz produkt', productos: 'produktów', sel: 'Wybór Babyloon', titulo_c: '{c} · Butik Babyloon', desc_c: '{c}: kosmetyki wybrane przez profesjonalistów Babyloon, z dostawą do domu.', iva: 'Cena zawiera podatki.', volver: 'Zobacz cały Butik', cats: 'Kategorie Butiku' },
+  el: { boutique: 'Boutique', inicio: 'Αρχική', comprar: 'Αγορά στη Boutique', disponible: 'Διαθέσιμο', agotado: 'Εξαντλήθηκε', envio: 'Παράδοση σε {a}–{b} ημέρες', relacionados: 'Μπορεί να σας αρέσει', ver: 'Δείτε το προϊόν', productos: 'προϊόντα', sel: 'Επιλογή Babyloon', titulo_c: '{c} · Boutique Babyloon', desc_c: '{c}: προϊόντα ομορφιάς επιλεγμένα από επαγγελματίες της Babyloon, με παράδοση στο σπίτι.', iva: 'Η τιμή περιλαμβάνει φόρους.', volver: 'Όλη η Boutique', cats: 'Κατηγορίες της Boutique' },
+  hu: { boutique: 'Butik', inicio: 'Kezdőlap', comprar: 'Vásárlás a Butikban', disponible: 'Raktáron', agotado: 'Elfogyott', envio: 'Szállítás {a}–{b} nap alatt', relacionados: 'Ez is tetszhet', ver: 'Termék megtekintése', productos: 'termék', sel: 'Babyloon válogatás', titulo_c: '{c} · Babyloon Butik', desc_c: '{c}: a Babyloon szakemberei által válogatott szépségápolási termékek házhoz szállítással.', iva: 'Az ár tartalmazza az adókat.', volver: 'Az egész Butik', cats: 'Butik kategóriák' },
+  ru: { boutique: 'Бутик', inicio: 'Главная', comprar: 'Купить в Бутике', disponible: 'В наличии', agotado: 'Нет в наличии', envio: 'Доставка за {a}–{b} дн.', relacionados: 'Вам может понравиться', ver: 'Смотреть товар', productos: 'товаров', sel: 'Выбор Babyloon', titulo_c: '{c} · Бутик Babyloon', desc_c: '{c}: косметика, отобранная специалистами Babyloon, с доставкой на дом.', iva: 'Цена включает налоги.', volver: 'Весь Бутик', cats: 'Категории Бутика' },
+  ar: { boutique: 'البوتيك', inicio: 'الرئيسية', comprar: 'اشترِ من البوتيك', disponible: 'متوفر', agotado: 'نفد', envio: 'التوصيل خلال {a}–{b} أيام', relacionados: 'قد يعجبك أيضًا', ver: 'عرض المنتج', productos: 'منتجات', sel: 'اختيار Babyloon', titulo_c: '{c} · بوتيك Babyloon', desc_c: '{c}: منتجات تجميل يختارها محترفو Babyloon مع التوصيل إلى المنزل.', iva: 'السعر شامل الضرائب.', volver: 'كل البوتيك', cats: 'فئات البوتيك' },
+  zh: { boutique: '精品店', inicio: '首页', comprar: '在精品店购买', disponible: '有货', agotado: '售罄', envio: '{a}–{b} 天送达', relacionados: '你可能也喜欢', ver: '查看商品', productos: '件商品', sel: 'Babyloon 精选', titulo_c: '{c} · Babyloon 精品店', desc_c: '{c}：由 Babyloon 专业人士挑选的美容产品，送货上门。', iva: '价格已含税。', volver: '查看整个精品店', cats: '精品店分类' },
+  ja: { boutique: 'ブティック', inicio: 'ホーム', comprar: 'ブティックで購入', disponible: '在庫あり', agotado: '売り切れ', envio: '{a}〜{b}日でお届け', relacionados: 'こちらもおすすめ', ver: '商品を見る', productos: '商品', sel: 'Babyloon セレクション', titulo_c: '{c} · Babyloon ブティック', desc_c: '{c}：Babyloon のプロが選んだ美容アイテムをご自宅へお届け。', iva: '税込価格です。', volver: 'ブティックをすべて見る', cats: 'ブティックのカテゴリー' },
+  ko: { boutique: '부티크', inicio: '홈', comprar: '부티크에서 구매', disponible: '재고 있음', agotado: '품절', envio: '{a}–{b}일 내 배송', relacionados: '이런 상품은 어떠세요', ver: '상품 보기', productos: '개 상품', sel: 'Babyloon 셀렉션', titulo_c: '{c} · Babyloon 부티크', desc_c: '{c}: Babyloon 전문가가 고른 뷰티 제품을 집까지 배송합니다.', iva: '세금 포함 가격입니다.', volver: '부티크 전체 보기', cats: '부티크 카테고리' },
+  sv: { boutique: 'Boutique', inicio: 'Hem', comprar: 'Köp i Boutiquen', disponible: 'I lager', agotado: 'Slutsåld', envio: 'Leverans inom {a}–{b} dagar', relacionados: 'Du kanske också gillar', ver: 'Visa produkt', productos: 'produkter', sel: 'Babyloon-urval', titulo_c: '{c} · Babyloon Boutique', desc_c: '{c}: skönhetsprodukter utvalda av Babyloons proffs, levererade hem.', iva: 'Priset inkluderar skatt.', volver: 'Se hela Boutiquen', cats: 'Boutiquens kategorier' },
 };
 const tx = (l) => TX[l] || TX.es;
 
@@ -235,6 +235,21 @@ function nombreCategoria(cats, cat, l) {
   return c ? (c.nombres?.[l] || c.nombres?.en || c.nombres?.es || cat) : cat;
 }
 const slugCategoria = (cats, cat) => ((cats || []).find((x) => x.categoria === cat)?.slug) || slug(cat);
+/* 18-dic-2026 · Enlaces normales (<a href>) a las páginas de categoría, para que Google y Bing
+   las encuentren desde la portada, la Boutique y las demás categorías (antes solo por el sitemap). */
+function navCategorias(cats, lang, actual) {
+  const l = (cats || []).filter((c) => c.slug && c.categoria && Number(c.productos) > 0 && c.slug !== actual);
+  if (!l.length) return '';
+  const q = lang === 'es' ? '' : `?lang=${lang}`;
+  return `<nav class="bbl-cats" aria-label="${esc(tx(lang).cats)}" style="max-width:1120px;margin:40px auto 0;padding:18px max(18px,env(safe-area-inset-right)) 0 max(18px,env(safe-area-inset-left));border-top:1px solid rgba(255,255,255,.06);font-size:13px;line-height:2;color:#B9AEA4;text-align:center">`
+    + `<span style="letter-spacing:2px;text-transform:uppercase;font-size:11px;color:#C8A96A;margin-right:10px">${esc(tx(lang).cats)}</span>`
+    + l.map((c) => `<a href="/boutique/c/${esc(c.slug)}${q}" style="color:inherit;text-decoration:none;margin:0 9px;white-space:nowrap">${esc(nombreCategoria(cats, c.categoria, lang))}</a>`).join(' ')
+    + '</nav>';
+}
+/** Los enlaces a las categorías para las páginas normales de la web (los pone worker.js). */
+export async function enlacesCategorias(ctx, clavePublica, lang) {
+  try { return navCategorias(await categorias(ctx, clavePublica), TX[lang] ? lang : 'es', null); } catch (_) { return ''; }
+}
 
 function elegirPais(url, request) {
   const q = (url.searchParams.get('pais') || '').toUpperCase();
@@ -320,7 +335,7 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
   const lang = pedido && TX[pedido] ? pedido : 'es';
   const langsPag = (idiomasWeb && idiomasWeb.length ? idiomasWeb : Object.keys(TX)).filter((l) => TX[l]);
 
-  if (ruta === '/sitemap-boutique.xml') return sitemapBoutique(ctx, clavePublica);
+  if (ruta === '/sitemap-boutique.xml') return sitemapBoutique(ctx, clavePublica, langsPag);
   const mf = /^\/feeds\/merchant-([a-z]{2})\.xml$/.exec(ruta);
   if (mf) return feed(ctx, clavePublica, mf[1].toUpperCase(), url.searchParams.get('canal'));
   if (ruta === '/feeds/meta-paises.csv') return metaPaises(ctx, clavePublica);
@@ -431,7 +446,8 @@ ${rel.length ? `<h2>${esc(t.relacionados)}</h2><div class="rejilla">${rel.map((x
     const cuerpo = `<div class="migas"><a href="/${idq}">${esc(t.inicio)}</a> › <a href="/boutique${idq}">${esc(t.boutique)}</a></div>
 <h1>${esc(catN)}</h1><p class="intro">${esc(t.desc_c.replace('{c}', catN))} · ${lista.length} ${esc(t.productos)}</p>
 <div class="rejilla">${lista.map((x) => tarjeta(x, lang, pais, fx, idq, ii)).join('')}</div>
-<p><a class="btn" href="/boutique?cat=${encodeURIComponent(cat)}${lang === 'es' ? '' : '&lang=' + lang}">${esc(t.volver)}</a></p>`;
+<p><a class="btn" href="/boutique?cat=${encodeURIComponent(cat)}${lang === 'es' ? '' : '&lang=' + lang}">${esc(t.volver)}</a></p>
+${navCategorias(cats, lang, mc[1])}`;
     return html(pagina({ lang, titulo: t.titulo_c.replace('{c}', catN), desc: corta(t.desc_c.replace('{c}', catN), 158), canonica: canon,
       alternas: alt(base), img: c?.foto || lista[0]?.image_url, cuerpo, ld }));
   }
@@ -442,21 +458,25 @@ const html = (s) => new Response(s, { headers: { 'Content-Type': 'text/html; cha
 const xmlEsc = (s) => esc(s).replace(/'/g, '&apos;');
 
 /* ── Sitemap de la boutique ────────────────────────────────────────────── */
-async function sitemapBoutique(ctx, k) {
+async function sitemapBoutique(ctx, k, langs) {
   const [ps, cats] = await Promise.all([productos(ctx, k), categorias(ctx, k)]);
   if (!Array.isArray(ps)) return null;
   const hoy = new Date().toISOString().slice(0, 10);
   const filas = [];
   const usadas = new Set();
+  // 18-dic-2026 · Cada dirección con sus versiones por idioma, como el sitemap principal.
+  const alt = (ruta) => (langs || []).map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${xmlEsc(BASE + ruta + (l === 'es' ? '' : '?lang=' + l))}"/>`).join('')
+    + `<xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(BASE + ruta)}"/>`;
   for (const p of ps) {
     if (!Array.isArray(p.paises_de_venta) || !p.paises_de_venta.length) continue;
-    filas.push(`<url><loc>${xmlEsc(BASE + rutaProducto(p))}</loc><lastmod>${String(p.updated_at || hoy).slice(0, 10)}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority><image:image><image:loc>${xmlEsc(p.image_url)}</image:loc></image:image></url>`);
+    filas.push(`<url><loc>${xmlEsc(BASE + rutaProducto(p))}</loc><lastmod>${String(p.updated_at || hoy).slice(0, 10)}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority>${alt(rutaProducto(p))}<image:image><image:loc>${xmlEsc(p.image_url)}</image:loc></image:image></url>`);
     usadas.add(p.category);
   }
   for (const cat of usadas) {
-    filas.push(`<url><loc>${xmlEsc(`${BASE}/boutique/c/${slugCategoria(cats, cat)}`)}</loc><lastmod>${hoy}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority></url>`);
+    const rc = `/boutique/c/${slugCategoria(cats, cat)}`;
+    filas.push(`<url><loc>${xmlEsc(BASE + rc)}</loc><lastmod>${hoy}</lastmod><changefreq>weekly</changefreq><priority>0.8</priority>${alt(rc)}</url>`);
   }
-  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
+  return new Response('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n'
     + filas.join('\n') + '\n</urlset>\n', { headers: { 'Content-Type': 'application/xml; charset=utf-8', 'Cache-Control': 'public, max-age=1800' } });
 }
 
