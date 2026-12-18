@@ -227,6 +227,9 @@
       : ROL === 'cliente'   ? t('bb_sub_cliente', 'Tus reservas y tus pedidos')
       :                       t('bb_sub_visitante', 'Te cuento qué es Babyloon');
     inputEl.setAttribute('placeholder', t('bb_ph', 'Escribe a JESS…'));
+    // 18-dic · Los nombres de los botones (lectores de pantalla), en el idioma de la web.
+    try { document.getElementById('bbX').setAttribute('aria-label', t('bb_a_cerrar', 'Cerrar'));
+          document.getElementById('bbSend').setAttribute('aria-label', t('bb_a_enviar', 'Enviar')); } catch (_) {}
     document.getElementById('bbLegal').textContent =
       t('bb_legal', 'JESS es una asistente automática. No le des datos de pago.');
     pintarChips();
