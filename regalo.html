@@ -69,6 +69,13 @@
   .gcard .inf{width:7cqw;height:auto}
   .gcard .inf path{stroke:currentColor;stroke-width:4}
   .gcard .shimmer{display:none}
+  /* 20-dic · La ocasión: su ilustración y su saludo, en los colores del tema */
+  .gcard .gc-occ{display:none;z-index:1;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.2;opacity:.62;height:auto;aspect-ratio:1}
+  .gcard .gc-pat{display:none;inset:0;width:100%;height:100%;z-index:0;fill:none;stroke:currentColor;stroke-width:.7;stroke-linecap:round;opacity:.16}
+  .gcard.con-occ .gc-pat{display:block}
+  .gcard .gc-occ2{display:none}
+  .gcard .gc-greet{display:none;z-index:2;font-family:var(--serif);font-style:italic;white-space:nowrap;line-height:1}
+  .gcard.con-occ .gc-occ,.gcard.con-occ .gc-greet{display:block}
 
   /* ── Champagne · art déco: abanico dorado, doble marco, todo centrado ── */
   .gcard.t-champagne{color:#2A1F0C;
@@ -142,6 +149,22 @@
   .gcard.t-pastel .gc-amt{left:7cqw;bottom:16cqw;font-family:var(--sans);font-weight:600;font-size:13cqw;letter-spacing:-.02em}
   .gcard.t-pastel .gc-bottom{left:7cqw;right:30cqw;bottom:7cqw;flex-direction:column;gap:1cqw;font-size:2.1cqw;letter-spacing:.16em;font-weight:500}
 
+  /* 20-dic · Dónde va la ocasión en cada tema */
+  .gcard.t-champagne .gc-occ{right:7cqw;top:6.5cqw;width:15cqw;opacity:.55}
+  .gcard.t-champagne.con-occ .gc-occ2{display:block;left:7cqw;right:auto;transform:scaleX(-1)}
+  .gcard.t-champagne.con-occ .d3{top:27cqw}
+  .gcard.t-champagne .gc-greet{left:0;right:0;top:21cqw;text-align:center;font-size:3.6cqw}
+  .gcard.t-champagne.con-occ .gc-amt{top:30.5cqw}
+  .gcard.t-champagne .gc-pat{opacity:.13}
+  .gcard.t-rosegold .gc-occ{right:4cqw;bottom:10cqw;width:23cqw;opacity:.55}
+  .gcard.t-rosegold .gc-greet{left:6cqw;top:17cqw;font-size:4.4cqw}
+  .gcard.t-galaxy .gc-occ{right:10cqw;bottom:7cqw;width:21cqw;opacity:.85;filter:drop-shadow(0 0 1.2cqw rgba(190,170,255,.8))}
+  .gcard.t-galaxy .gc-greet{left:6cqw;top:23.5cqw;font-family:var(--sans);font-style:normal;font-weight:300;letter-spacing:.06em;font-size:3.3cqw}
+  .gcard.t-galaxy .gc-pat{opacity:.22}
+  .gcard.t-pastel .gc-occ{left:50cqw;top:14cqw;width:21cqw;opacity:.62}
+  .gcard.t-pastel .gc-greet{left:7cqw;top:17cqw;font-family:var(--sans);font-style:normal;font-weight:500;font-size:3.1cqw}
+  .gcard.t-pastel .gc-pat{opacity:.12}
+
   /* miniaturas del selector: la misma tarjeta, más pequeña */
   .gcard.mini{border-radius:9px;box-shadow:none}
   .gcard.mini .shimmer{animation:none;display:none}
@@ -154,7 +177,9 @@
   .occ{border:1px solid var(--line);border-radius:12px;padding:16px 8px;text-align:center;cursor:pointer;transition:.25s;background:rgba(0,0,0,.15)}
   .occ:hover{border-color:rgba(201,169,110,.5)}
   .occ.on{border-color:var(--gold);background:rgba(201,169,110,.1)}
-  .occ .em{font-size:24px}.occ .nm{font-size:12px;color:var(--cream-dim);margin-top:6px;word-break:keep-all}
+  .occ .em{display:flex;justify-content:center;height:28px;color:var(--gold)}
+  .occ .em svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  .occ:not(.on) .em{opacity:.78}.occ .nm{font-size:12px;color:var(--cream-dim);margin-top:6px;word-break:keep-all}
   .occ.on .nm{color:var(--cream)}
   .des-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:30px}
   .des{cursor:pointer;border:2px solid transparent;border-radius:12px;padding:3px;transition:.25s;position:relative}
@@ -224,6 +249,10 @@
         <span class="gc-brand" id="gcBrand">Babyloon</span>
         <span class="gc-label" id="gcLabel" data-i18n="gc_eyebrow">Tarjeta regalo</span>
       </div>
+      <svg class="gc-pat" id="gcPat" viewBox="0 0 162 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg>
+      <svg class="gc-occ" id="gcOcc" viewBox="0 0 100 100" aria-hidden="true"></svg>
+      <svg class="gc-occ gc-occ2" id="gcOcc2" viewBox="0 0 100 100" aria-hidden="true"></svg>
+      <span class="gc-greet" id="gcGreet"></span>
       <div class="gc-amt" id="gcAmt">…</div>
       <div class="gc-bottom">
         <span id="gcTo">PARA: —</span>
@@ -315,6 +344,14 @@
     {id:'boda',em:'💍',key:'occWedding',es:'Boda',grad:['#272018','#16110C']},
     {id:'madre',em:'🌸',key:'occMother',es:'Día de la madre',grad:['#2A1A22','#160D13']},
   ];
+  // 20-dic · Ilustración de cada ocasión (la tarjeta), su icono (el selector) y su saludo en 16 idiomas.
+  const OCC_SVG={"navidad": "<path d=\"M10 30Q50 46 90 26\"/><path d=\"M16.7 32.4L14.2 25.9M16.7 32.4L10.0 36.8M23.3 34.3L20.4 28.0M23.3 34.3L17.0 39.2M30.0 35.8L26.7 29.6M30.0 35.8L24.0 41.1M36.7 36.7L32.9 30.8M36.7 36.7L31.1 42.4M43.3 37.1L39.1 31.5M43.3 37.1L38.2 43.2M50.0 37.0L45.4 31.7M50.0 37.0L45.3 43.5M56.7 36.4L51.7 31.5M56.7 36.4L52.5 43.3M63.3 35.3L58.0 30.8M63.3 35.3L59.7 42.5M70.0 33.8L64.4 29.6M70.0 33.8L66.9 41.1M76.7 31.7L70.7 27.9M76.7 31.7L74.0 39.2M83.3 29.1L77.2 25.7M83.3 29.1L81.2 36.8\"/><path d=\"M50 38v18\"/><path d=\"M46 56h8v3h-8z\"/><circle cx=\"50\" cy=\"70\" r=\"11\"/><path d=\"M42 68c4-3 12-3 16 0M41 74c5 2 13 2 18 0\"/><path d=\"M22 58l1.6 4.4 4.4 1.6-4.4 1.6L22 70l-1.6-4.4-4.4-1.6 4.4-1.6z\"/><path d=\"M78 56l1.2 3.3 3.3 1.2-3.3 1.2L78 65l-1.2-3.3-3.3-1.2 3.3-1.2z\"/><circle cx=\"30\" cy=\"82\" r=\"1.2\"/><circle cx=\"70\" cy=\"86\" r=\"1.2\"/><circle cx=\"86\" cy=\"76\" r=\"1.2\"/>", "cumple": "<path d=\"M28 88h44\"/><rect x=\"32\" y=\"50\" width=\"8\" height=\"38\" rx=\"2\"/><rect x=\"46\" y=\"42\" width=\"8\" height=\"46\" rx=\"2\"/><rect x=\"60\" y=\"50\" width=\"8\" height=\"38\" rx=\"2\"/><path d=\"M36 44c-3-4 0-8 0-11c3 4 3 8 0 11z\"/><path d=\"M50 36c-3-4 0-8 0-11c3 4 3 8 0 11z\"/><path d=\"M64 44c-3-4 0-8 0-11c3 4 3 8 0 11z\"/><path d=\"M32 62l8-4M32 74l8-4M46 56l8-4M46 70l8-4M60 62l8-4M60 74l8-4\"/><path d=\"M18 30l4 2M80 22l-3 4M84 46l4-1M14 56l3-3M24 16l1 4\"/>", "parati": "<path d=\"M50 14C53 38 62 47 86 50C62 53 53 62 50 86C47 62 38 53 14 50C38 47 47 38 50 14Z\"/><path d=\"M80 14C80.8 20 82 21.2 88 22C82 22.8 80.8 24 80 30C79.2 24 78 22.8 72 22C78 21.2 79.2 20 80 14Z\"/><path d=\"M22 70C22.6 74.5 23.5 75.4 28 76C23.5 76.6 22.6 77.5 22 82C21.4 77.5 20.5 76.6 16 76C20.5 75.4 21.4 74.5 22 70Z\"/>", "amistad": "<ellipse cx=\"38\" cy=\"60\" rx=\"24\" ry=\"15\" transform=\"rotate(-28 38 60)\"/><ellipse cx=\"62\" cy=\"60\" rx=\"24\" ry=\"15\" transform=\"rotate(28 62 60)\"/><path d=\"M50 20c-2.5-5-10-5-10 1c0 5 10 10 10 10s10-5 10-10c0-6-7.5-6-10-1z\"/>", "boda": "<circle cx=\"40\" cy=\"62\" r=\"19\"/><circle cx=\"60\" cy=\"62\" r=\"19\"/><path d=\"M33 30l4-6h10l4 6-9 11z\"/><path d=\"M33 30h18M40 24l2 6 2-6M42 30v11\"/><path d=\"M70 22l1.5 4 4 1.5-4 1.5-1.5 4-1.5-4-4-1.5 4-1.5z\"/>", "madre": "<path d=\"M50 90C50 76 50 64 50 54\"/><path d=\"M50 78C40 76 33 68 32 60C42 61 48 68 50 78z\"/><path d=\"M50 70C58 66 64 60 66 52C57 53 52 60 50 70z\"/><path d=\"M50 54C38 52 33 38 36 26C42 32 46 32 50 22C54 32 58 32 64 26C67 38 62 52 50 54z\"/><path d=\"M50 54C47 46 47 36 50 28M50 54C53 46 53 36 50 28\"/>"};
+  const OCC_ICO={"navidad": "<path d=\"M50 14l2.5 7 7 2.5-7 2.5L50 33l-2.5-7-7-2.5 7-2.5z\"/><path d=\"M50 36L30 62h12L24 84h52L58 62h12z\"/><path d=\"M50 84v8\"/>", "cumple": "<path d=\"M24 88h52\"/><rect x=\"40\" y=\"44\" width=\"20\" height=\"44\" rx=\"3\"/><path d=\"M50 36c-6-6 0-14 0-20c6 6 6 14 0 20z\"/><path d=\"M40 60l20-8M40 74l20-8\"/>", "parati": "<path d=\"M50 14C53 38 62 47 86 50C62 53 53 62 50 86C47 62 38 53 14 50C38 47 47 38 50 14Z\"/><path d=\"M80 14C80.8 20 82 21.2 88 22C82 22.8 80.8 24 80 30C79.2 24 78 22.8 72 22C78 21.2 79.2 20 80 14Z\"/><path d=\"M22 70C22.6 74.5 23.5 75.4 28 76C23.5 76.6 22.6 77.5 22 82C21.4 77.5 20.5 76.6 16 76C20.5 75.4 21.4 74.5 22 70Z\"/>", "amistad": "<ellipse cx=\"38\" cy=\"54\" rx=\"24\" ry=\"15\" transform=\"rotate(-28 38 54)\"/><ellipse cx=\"62\" cy=\"54\" rx=\"24\" ry=\"15\" transform=\"rotate(28 62 54)\"/>", "boda": "<circle cx=\"38\" cy=\"58\" r=\"22\"/><circle cx=\"62\" cy=\"58\" r=\"22\"/><path d=\"M42 26l4-6h8l4 6-8 9z\"/>", "madre": "<path d=\"M50 92V54\"/><path d=\"M50 80C40 78 33 70 32 62C42 63 48 70 50 80z\"/><path d=\"M50 54C36 52 32 36 35 22C42 29 46 29 50 18C54 29 58 29 65 22C68 36 64 52 50 54z\"/>"};
+  const OCC_PAT={"navidad": "<path d=\"M5 1v8M1.5 3l7 4M8.5 3l-7 4\"/>", "cumple": "<path d=\"M2 7l5-4\"/><circle cx=\"8\" cy=\"8\" r=\"1\"/>", "parati": "<path d=\"M5 1C5.4 4 6 4.6 9 5C6 5.4 5.4 6 5 9C4.6 6 4 5.4 1 5C4 4.6 4.6 4 5 1Z\"/>", "amistad": "<path d=\"M5 3.2c-.8-1.6-3.4-1.6-3.4.4c0 1.7 3.4 3.6 3.4 3.6s3.4-1.9 3.4-3.6c0-2-2.6-2-3.4-.4z\"/>", "boda": "<circle cx=\"5\" cy=\"5.6\" r=\"3\"/><path d=\"M4 1.6l1-1 1 1\"/>", "madre": "<ellipse cx=\"5\" cy=\"5\" rx=\"1.8\" ry=\"3.6\"/>"};
+  const PAT_PUNTOS=[[10.9, 10.2, 38, 0.82], [34.6, 12.9, 83, 0.96], [56.0, 6.9, 19, 0.75], [84.8, 13.4, 115, 0.89], [110.4, 9.5, 85, 0.85], [136.1, 8.2, 125, 0.88], [2.5, 30.9, 51, 0.74], [29.3, 36.3, 72, 0.84], [57.1, 35.5, 5, 0.82], [83.8, 38.1, 146, 0.81], [108.2, 35.7, 76, 0.83], [143.3, 32.0, 114, 1.11], [11.1, 57.3, 110, 0.77], [31.9, 62.5, 30, 1.01], [66.0, 61.0, 88, 0.8], [91.9, 54.6, 49, 0.9], [119.9, 64.1, 29, 1.05], [138.5, 63.7, 80, 1.0], [115.9, 69.5, 170, 0.77], [11.8, 57.1, 27, 0.74], [102.7, 34.7, 11, 1.05], [108.1, 22.8, 170, 1.04]];
+  const patron=id=>PAT_PUNTOS.map(([x,y,r,k])=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${k*0.62}) translate(-5 -5)">${OCC_PAT[id]}</g>`).join('');
+  const OCC_SALUDO={"navidad": {"es": "Feliz Navidad", "en": "Merry Christmas", "pt": "Feliz Natal", "fr": "Joyeux Noël", "de": "Frohe Weihnachten", "it": "Buon Natale", "nl": "Vrolijk kerstfeest", "pl": "Wesołych Świąt", "el": "Καλά Χριστούγεννα", "hu": "Boldog karácsonyt", "ru": "С Рождеством", "ar": "عيد ميلاد مجيد", "zh": "圣诞快乐", "ja": "メリークリスマス", "ko": "메리 크리스마스", "sv": "God jul"}, "cumple": {"es": "Feliz cumpleaños", "en": "Happy birthday", "pt": "Feliz aniversário", "fr": "Joyeux anniversaire", "de": "Alles Gute zum Geburtstag", "it": "Buon compleanno", "nl": "Gefeliciteerd", "pl": "Wszystkiego najlepszego", "el": "Χρόνια πολλά", "hu": "Boldog születésnapot", "ru": "С днём рождения", "ar": "عيد ميلاد سعيد", "zh": "生日快乐", "ja": "お誕生日おめでとう", "ko": "생일 축하해요", "sv": "Grattis på födelsedagen"}, "parati": {"es": "Para ti, con cariño", "en": "For you, with love", "pt": "Para ti, com carinho", "fr": "Pour toi, avec tendresse", "de": "Für dich, von Herzen", "it": "Per te, con affetto", "nl": "Voor jou, met liefde", "pl": "Dla Ciebie, z serca", "el": "Για σένα, με αγάπη", "hu": "Neked, szeretettel", "ru": "Для тебя, с любовью", "ar": "إليك، بكل حب", "zh": "送给你，满满的爱", "ja": "あなたへ、心をこめて", "ko": "당신에게, 사랑을 담아", "sv": "Till dig, med kärlek"}, "amistad": {"es": "Por nuestra amistad", "en": "To our friendship", "pt": "À nossa amizade", "fr": "À notre amitié", "de": "Auf unsere Freundschaft", "it": "Alla nostra amicizia", "nl": "Op onze vriendschap", "pl": "Za naszą przyjaźń", "el": "Για τη φιλία μας", "hu": "A barátságunkra", "ru": "За нашу дружбу", "ar": "لصداقتنا", "zh": "致我们的友谊", "ja": "私たちの友情に", "ko": "우리의 우정을 위해", "sv": "För vår vänskap"}, "boda": {"es": "Por vuestro amor", "en": "To your love", "pt": "Ao vosso amor", "fr": "À votre amour", "de": "Auf eure Liebe", "it": "Al vostro amore", "nl": "Op jullie liefde", "pl": "Za Waszą miłość", "el": "Στην αγάπη σας", "hu": "A szerelmetekre", "ru": "За вашу любовь", "ar": "لحبّكما", "zh": "祝你们爱情美满", "ja": "おふたりの愛に", "ko": "두 분의 사랑을 축하하며", "sv": "För er kärlek"}, "madre": {"es": "Feliz día de la madre", "en": "Happy Mother's Day", "pt": "Feliz Dia da Mãe", "fr": "Bonne fête des mères", "de": "Alles Liebe zum Muttertag", "it": "Buona festa della mamma", "nl": "Fijne Moederdag", "pl": "Z okazji Dnia Matki", "el": "Χρόνια πολλά, μαμά", "hu": "Boldog anyák napját", "ru": "С Днём матери", "ar": "عيد أم سعيد", "zh": "母亲节快乐", "ja": "母の日おめでとう", "ko": "어머니날을 축하해요", "sv": "Glad mors dag"}};
+  const saludo=id=>{const s=OCC_SALUDO[id]||{};const l=(window.BBL&&BBL.lang)||'es';return s[l]||s.en||s.es||'';};
   const DESIGNS=[
     {id:'champagne',name:'Champagne',grad:['#3A2C14','#CAA667','#8E6F38'],text:'#2A1F0C'},
     {id:'rosegold',name:'Rose Gold',grad:['#3A1E1C','#D9A39B','#9C5F59'],text:'#3A1816'},
@@ -346,14 +383,24 @@
     const to=$('rName').value.trim();
     $('gcTo').textContent=(T('gc_for','PARA')+': '+(to?to.toUpperCase():'—'));
     const occ=state.occasion?OCCASIONS.find(o=>o.id===state.occasion):null;
-    $('gcTag').textContent = occ ? (T(occ.key,occ.es).toUpperCase()) : '∞ '+T('gc_endless','BELLEZA SIN FIN');
+    // 20-dic · La ocasión pone su ilustración y su saludo; la línea de abajo vuelve a ser la de siempre.
+    $('gcTag').textContent = '∞ '+T('gc_endless','BELLEZA SIN FIN');
+    g.classList.toggle('con-occ', !!occ);
+    $('gcOcc').innerHTML = $('gcOcc2').innerHTML = occ ? OCC_SVG[occ.id] : '';
+    $('gcPat').innerHTML = occ ? patron(occ.id) : '';
+    $('gcGreet').textContent = occ ? saludo(occ.id) : '';
+    document.querySelectorAll('.des .gcard.mini').forEach(m=>{
+      m.classList.toggle('con-occ', !!occ);
+      const o=m.querySelector('.gc-occ'); if(o) o.innerHTML = occ ? OCC_SVG[occ.id] : '';
+      const pt=m.querySelector('.gc-pat'); if(pt) pt.innerHTML = occ ? patron(occ.id) : '';
+    });
     $('btnAmt').textContent=imp(state.amount);
   }
   // estrellas para galaxy
   (function(){const s=$('stars');let h='';for(let i=0;i<16;i++){h+='<i style="left:'+(Math.random()*100)+'%;top:'+(Math.random()*100)+'%;opacity:'+(0.4+Math.random()*0.6)+'"></i>';}s.innerHTML=h;})();
 
   // ocasiones
-  $('occGrid').innerHTML=OCCASIONS.map(o=>`<div class="occ" data-o="${o.id}"><div class="em">${o.em}</div><div class="nm" data-i18n="${o.key}">${o.es}</div></div>`).join('');
+  $('occGrid').innerHTML=OCCASIONS.map(o=>`<div class="occ" data-o="${o.id}"><div class="em"><svg viewBox="0 0 100 100" aria-hidden="true">${OCC_ICO[o.id]}</svg></div><div class="nm" data-i18n="${o.key}">${o.es}</div></div>`).join('');
   $('occGrid').addEventListener('click',e=>{const el=e.target.closest('.occ');if(!el)return;
     state.occasion=el.dataset.o;
     document.querySelectorAll('.occ').forEach(x=>x.classList.toggle('on',x===el));paint();});
@@ -364,6 +411,7 @@
   $('desGrid').innerHTML=DESIGNS.map(d=>`<div class="des${d.id===state.design?' on':''}" data-d="${d.id}" role="button" tabindex="0" aria-label="${d.name}">
     <div class="gcard mini t-${d.id}" aria-hidden="true"><div class="gc-deco"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
       <div class="stars">${MINI_STARS}</div><div class="gc-top">${INF}<span class="gc-brand">Babyloon</span></div>
+      <svg class="gc-pat" viewBox="0 0 162 100" preserveAspectRatio="xMidYMid slice"></svg><svg class="gc-occ" viewBox="0 0 100 100"></svg>
       <div class="gc-amt">${d.id==='pastel'||d.id==='galaxy'?'100':'∞'}</div></div><span>${d.name}</span></div>`).join('');
   $('desGrid').addEventListener('click',e=>{const el=e.target.closest('.des');if(!el)return;
     state.design=el.dataset.d;document.querySelectorAll('.des').forEach(x=>x.classList.toggle('on',x===el));paint();});
