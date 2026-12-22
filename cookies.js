@@ -690,6 +690,9 @@
     var m = datos(nombre, p), d = {};
     if (m.content_ids) d.line_items = m.content_ids.map(function (id) { return { product_id: id }; });
     if (m.content_ids && m.content_ids.length === 1 && m.content_name) d.line_items[0].product_name = m.content_name;
+    /* 22-dic · Pinterest pide la categoría del producto (si no, avisa «Product Category is missing»). */
+    if (m.content_ids && m.content_ids.length === 1 && p.categoria) d.line_items[0].product_category = String(p.categoria);
+    if (d.line_items && d.line_items.length === 1 && p.precio != null && !isNaN(Number(p.precio))) d.line_items[0].product_price = Number(p.precio);
     if (m.value != null) { d.value = m.value; d.currency = m.currency; }
     if (m.num_items) d.order_quantity = m.num_items;
     if (nombre === 'pedido_hecho' && p.pedido) d.order_id = String(p.pedido);

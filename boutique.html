@@ -1155,7 +1155,7 @@
   }
   function openProduct(p){if(!p)return;pmCurrent=p;
     // 6-dic · peldaño del embudo: ficha vista (para el laboratorio)
-    try{ if(window.BBLPresencia) BBLPresencia.evento('ver_producto',{producto:p.id, sku:p.sku||null, nombre:(p.name||'').slice(0,60), precio:p.price, moneda:p.currency||'EUR'}); }catch(_){}
+    try{ if(window.BBLPresencia) BBLPresencia.evento('ver_producto',{producto:p.id, sku:p.sku||null, nombre:(p.name||'').slice(0,60), precio:p.price, moneda:p.currency||'EUR', categoria:p.category||null}); }catch(_){}
    
     montaGaleria(p);
     document.getElementById('pmBrand').textContent=p.brand||BBL.t('by_babyloon');
@@ -1268,7 +1268,7 @@
   function saveCart(){try{localStorage.setItem('bbl_cart',JSON.stringify(cart));}catch(_){window._cart=cart;}carritoAlServidor(cart);}
   function addToCart(p){if(!p)return;
     try{ if(window.BBLPresencia) BBLPresencia.evento('anadir_al_carrito',
-      {producto:p.id, sku:p.sku||null, nombre:(p.name||'').slice(0,60), precio:p.price, moneda:p.currency||'EUR'}); }catch(_){}
+      {producto:p.id, sku:p.sku||null, nombre:(p.name||'').slice(0,60), precio:p.price, moneda:p.currency||'EUR', categoria:p.category||null}); }catch(_){}
 const ex=cart.find(i=>i.id===p.id);
     if(ex)ex.qty++;else cart.push({id:p.id,sku:p.sku||null,name:BBL.prodName(p),price:precioDe(p,p.price),currency:p.currency,image_url:p.image_url,qty:1,imp:sinIvaImp(p)||undefined});
     saveCart();renderCart();}
