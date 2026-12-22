@@ -40,7 +40,7 @@
       "c_med": "Medición",
       "c_med_d": "Nos dicen qué páginas se visitan y desde dónde se llega, para mejorar la web. Sin esto no medimos nada.",
       "c_pub": "Publicidad",
-      "c_pub_d": "Permiten a Meta (Facebook e Instagram) saber que vienes de un anuncio y mostrarte anuncios de Babyloon que te interesen. Sin esto no se carga ningún píxel publicitario.",
+      "c_pub_d": "Permiten a Meta (Facebook e Instagram), TikTok y Pinterest saber que vienes de un anuncio y mostrarte anuncios de Babyloon que te interesen. Sin esto no se carga ningún píxel publicitario.",
       "siempre": "Siempre activas",
       "mas": "Más información",
       "cerrar": "Cerrar"
@@ -58,7 +58,7 @@
       "c_med": "Measurement",
       "c_med_d": "They tell us which pages are visited and where people arrive from, so we can improve. Without this we measure nothing.",
       "c_pub": "Advertising",
-      "c_pub_d": "They let Meta (Facebook and Instagram) know you came from an ad and show you Babyloon ads you may like. Without this no advertising pixel is loaded.",
+      "c_pub_d": "They let Meta (Facebook and Instagram), TikTok and Pinterest know you came from an ad and show you Babyloon ads you may like. Without this no advertising pixel is loaded.",
       "siempre": "Always on",
       "mas": "Learn more",
       "cerrar": "Close"
@@ -76,7 +76,7 @@
       "c_med": "Medição",
       "c_med_d": "Dizem-nos que páginas são visitadas e de onde se chega, para melhorar. Sem isto não medimos nada.",
       "c_pub": "Publicidade",
-      "c_pub_d": "Permitem à Meta (Facebook e Instagram) saber que vens de um anúncio e mostrar-te anúncios da Babyloon do teu interesse. Sem isto não se carrega nenhum píxel publicitário.",
+      "c_pub_d": "Permitem à Meta (Facebook e Instagram), ao TikTok e ao Pinterest saber que vens de um anúncio e mostrar-te anúncios da Babyloon do teu interesse. Sem isto não se carrega nenhum píxel publicitário.",
       "siempre": "Sempre ativas",
       "mas": "Saber mais",
       "cerrar": "Fechar"
@@ -94,7 +94,7 @@
       "c_med": "Mesure",
       "c_med_d": "Elles nous indiquent quelles pages sont visitées et d'où viennent les visiteurs, pour améliorer le site. Sans cela nous ne mesurons rien.",
       "c_pub": "Publicité",
-      "c_pub_d": "Elles permettent à Meta (Facebook et Instagram) de savoir que vous venez d'une publicité et de vous montrer des publicités Babyloon susceptibles de vous intéresser. Sans cela, aucun pixel publicitaire n'est chargé.",
+      "c_pub_d": "Elles permettent à Meta (Facebook et Instagram), TikTok et Pinterest de savoir que vous venez d'une publicité et de vous montrer des publicités Babyloon susceptibles de vous intéresser. Sans cela, aucun pixel publicitaire n'est chargé.",
       "siempre": "Toujours actives",
       "mas": "En savoir plus",
       "cerrar": "Fermer"
@@ -112,7 +112,7 @@
       "c_med": "Messung",
       "c_med_d": "Sie sagen uns, welche Seiten besucht werden und woher die Besucher kommen. Ohne dies messen wir nichts.",
       "c_pub": "Werbung",
-      "c_pub_d": "Sie teilen Meta (Facebook und Instagram) mit, dass Sie über eine Anzeige gekommen sind, und zeigen Ihnen passende Babyloon-Anzeigen. Ohne dies wird kein Werbepixel geladen.",
+      "c_pub_d": "Sie teilen Meta (Facebook und Instagram), TikTok und Pinterest mit, dass Sie über eine Anzeige gekommen sind, und zeigen Ihnen passende Babyloon-Anzeigen. Ohne dies wird kein Werbepixel geladen.",
       "siempre": "Immer aktiv",
       "mas": "Mehr erfahren",
       "cerrar": "Schließen"
@@ -130,7 +130,7 @@
       "c_med": "Misurazione",
       "c_med_d": "Ci dicono quali pagine vengono visitate e da dove si arriva, per migliorare. Senza questo non misuriamo nulla.",
       "c_pub": "Pubblicità",
-      "c_pub_d": "Permettono a Meta (Facebook e Instagram) di sapere che arrivi da un annuncio e di mostrarti annunci Babyloon di tuo interesse. Senza questo non viene caricato alcun pixel pubblicitario.",
+      "c_pub_d": "Permettono a Meta (Facebook e Instagram), TikTok e Pinterest di sapere che arrivi da un annuncio e di mostrarti annunci Babyloon di tuo interesse. Senza questo non viene caricato alcun pixel pubblicitario.",
       "siempre": "Sempre attivi",
       "mas": "Maggiori informazioni",
       "cerrar": "Chiudi"
@@ -148,7 +148,7 @@
       "c_med": "Meting",
       "c_med_d": "Ze vertellen ons welke pagina's bezocht worden en waar bezoekers vandaan komen. Zonder dit meten we niets.",
       "c_pub": "Advertenties",
-      "c_pub_d": "Hiermee weet Meta (Facebook en Instagram) dat je via een advertentie komt en kan het je Babyloon-advertenties tonen die je interesseren. Zonder dit wordt geen advertentiepixel geladen.",
+      "c_pub_d": "Hiermee weten Meta (Facebook en Instagram), TikTok en Pinterest dat je via een advertentie komt en kunnen ze je Babyloon-advertenties tonen die je interesseren. Zonder dit wordt geen advertentiepixel geladen.",
       "siempre": "Altijd aan",
       "mas": "Meer informatie",
       "cerrar": "Sluiten"
@@ -166,7 +166,7 @@
       "c_med": "Pomiary",
       "c_med_d": "Mówią nam, które strony są odwiedzane i skąd przychodzą użytkownicy. Bez tego niczego nie mierzymy.",
       "c_pub": "Reklama",
-      "c_pub_d": "Pozwalają Meta (Facebook i Instagram) wiedzieć, że przychodzisz z reklamy, i pokazywać Ci interesujące reklamy Babyloon. Bez tego nie wczytujemy żadnego piksela reklamowego.",
+      "c_pub_d": "Pozwalają Meta (Facebook i Instagram), TikTokowi i Pinterestowi wiedzieć, że przychodzisz z reklamy, i pokazywać Ci interesujące reklamy Babyloon. Bez tego nie wczytujemy żadnego piksela reklamowego.",
       "siempre": "Zawsze włączone",
       "mas": "Więcej informacji",
       "cerrar": "Zamknij"
@@ -184,7 +184,7 @@
       "c_med": "Μέτρηση",
       "c_med_d": "Μας λένε ποιες σελίδες επισκέπτονται και από πού έρχονται, για να βελτιωθούμε. Χωρίς αυτό δεν μετράμε τίποτα.",
       "c_pub": "Διαφήμιση",
-      "c_pub_d": "Επιτρέπουν στη Meta (Facebook και Instagram) να γνωρίζει ότι ήρθες από μια διαφήμιση και να σου δείχνει διαφημίσεις της Babyloon που σε ενδιαφέρουν. Χωρίς αυτό δεν φορτώνεται κανένα διαφημιστικό pixel.",
+      "c_pub_d": "Επιτρέπουν στη Meta (Facebook και Instagram), στο TikTok και στο Pinterest να γνωρίζει ότι ήρθες από μια διαφήμιση και να σου δείχνει διαφημίσεις της Babyloon που σε ενδιαφέρουν. Χωρίς αυτό δεν φορτώνεται κανένα διαφημιστικό pixel.",
       "siempre": "Πάντα ενεργά",
       "mas": "Περισσότερα",
       "cerrar": "Κλείσιμο"
@@ -202,7 +202,7 @@
       "c_med": "Mérés",
       "c_med_d": "Megmondják, mely oldalakat látogatják és honnan érkeznek, hogy fejleszthessünk. Enélkül semmit nem mérünk.",
       "c_pub": "Hirdetések",
-      "c_pub_d": "Ezekből a Meta (Facebook és Instagram) tudja, hogy hirdetésből érkeztél, és neked szóló Babyloon-hirdetéseket mutathat. Enélkül egyetlen hirdetési pixel sem töltődik be.",
+      "c_pub_d": "Ezekből a Meta (Facebook és Instagram), a TikTok és a Pinterest tudja, hogy hirdetésből érkeztél, és neked szóló Babyloon-hirdetéseket mutathat. Enélkül egyetlen hirdetési pixel sem töltődik be.",
       "siempre": "Mindig aktív",
       "mas": "További információ",
       "cerrar": "Bezárás"
@@ -220,7 +220,7 @@
       "c_med": "Измерения",
       "c_med_d": "Сообщают, какие страницы посещают и откуда приходят, чтобы мы могли улучшать сайт. Без этого мы ничего не измеряем.",
       "c_pub": "Реклама",
-      "c_pub_d": "Позволяют Meta (Facebook и Instagram) знать, что вы пришли по рекламе, и показывать вам интересную рекламу Babyloon. Без этого рекламные пиксели не загружаются.",
+      "c_pub_d": "Позволяют Meta (Facebook и Instagram), TikTok и Pinterest знать, что вы пришли по рекламе, и показывать вам интересную рекламу Babyloon. Без этого рекламные пиксели не загружаются.",
       "siempre": "Всегда включены",
       "mas": "Подробнее",
       "cerrar": "Закрыть"
@@ -238,7 +238,7 @@
       "c_med": "القياس",
       "c_med_d": "تخبرنا بالصفحات التي تُزار ومن أين يأتي الزوار، لنحسّن الموقع. بدون ذلك لا نقيس شيئًا.",
       "c_pub": "الإعلانات",
-      "c_pub_d": "تتيح لـ Meta (فيسبوك وإنستغرام) معرفة أنك أتيت من إعلان وعرض إعلانات Babyloon التي تهمك. بدون ذلك لا يُحمَّل أي بكسل إعلاني.",
+      "c_pub_d": "تتيح لـ Meta (فيسبوك وإنستغرام) وTikTok وPinterest معرفة أنك أتيت من إعلان وعرض إعلانات Babyloon التي تهمك. بدون ذلك لا يُحمَّل أي بكسل إعلاني.",
       "siempre": "مفعّلة دائمًا",
       "mas": "مزيد من المعلومات",
       "cerrar": "إغلاق"
@@ -256,7 +256,7 @@
       "c_med": "统计",
       "c_med_d": "告诉我们哪些页面被访问、访客从何而来，以便改进网站。不同意则我们不做任何统计。",
       "c_pub": "广告",
-      "c_pub_d": "让 Meta（Facebook 和 Instagram）知道您来自某条广告，并向您展示您可能感兴趣的 Babyloon 广告。不同意则不加载任何广告像素。",
+      "c_pub_d": "让 Meta（Facebook 和 Instagram）、TikTok 和 Pinterest 知道您来自某条广告，并向您展示您可能感兴趣的 Babyloon 广告。不同意则不加载任何广告像素。",
       "siempre": "始终启用",
       "mas": "了解更多",
       "cerrar": "关闭"
@@ -274,7 +274,7 @@
       "c_med": "計測",
       "c_med_d": "どのページが見られ、どこから来られたかを把握し、改善に役立てます。同意がなければ何も計測しません。",
       "c_pub": "広告",
-      "c_pub_d": "広告から来られたことを Meta（Facebook・Instagram）が把握し、関心のありそうな Babyloon の広告を表示できるようにします。同意がなければ広告ピクセルは一切読み込みません。",
+      "c_pub_d": "広告から来られたことを Meta（Facebook・Instagram）、TikTok、Pinterest が把握し、関心のありそうな Babyloon の広告を表示できるようにします。同意がなければ広告ピクセルは一切読み込みません。",
       "siempre": "常に有効",
       "mas": "詳しく見る",
       "cerrar": "閉じる"
@@ -292,7 +292,7 @@
       "c_med": "측정",
       "c_med_d": "어떤 페이지를 보는지, 어디에서 오는지 알려 주어 개선에 씁니다. 동의하지 않으면 아무것도 측정하지 않습니다.",
       "c_pub": "광고",
-      "c_pub_d": "광고를 통해 오셨다는 것을 Meta(Facebook·Instagram)가 알고 관심 있을 만한 Babyloon 광고를 보여 줄 수 있게 합니다. 동의하지 않으면 광고 픽셀을 전혀 불러오지 않습니다.",
+      "c_pub_d": "광고를 통해 오셨다는 것을 Meta(Facebook·Instagram), TikTok, Pinterest가 알고 관심 있을 만한 Babyloon 광고를 보여 줄 수 있게 합니다. 동의하지 않으면 광고 픽셀을 전혀 불러오지 않습니다.",
       "siempre": "항상 켜짐",
       "mas": "자세히 보기",
       "cerrar": "닫기"
@@ -310,7 +310,7 @@
       "c_med": "Mätning",
       "c_med_d": "De berättar vilka sidor som besöks och varifrån besökarna kommer, så att vi kan förbättra. Utan detta mäter vi ingenting.",
       "c_pub": "Annonser",
-      "c_pub_d": "De låter Meta (Facebook och Instagram) veta att du kom via en annons och visa Babyloon-annonser som kan intressera dig. Utan detta laddas ingen annonspixel.",
+      "c_pub_d": "De låter Meta (Facebook och Instagram), TikTok och Pinterest veta att du kom via en annons och visa Babyloon-annonser som kan intressera dig. Utan detta laddas ingen annonspixel.",
       "siempre": "Alltid på",
       "mas": "Läs mer",
       "cerrar": "Stäng"
@@ -603,6 +603,8 @@
             if (ev && window.fbq && puede()) window.fbq('track', ev, datos(nombre, props), eid ? { eventID: eid } : undefined);
             var et = MAPA_TT[nombre];
             if (et && window.ttq && puede()) window.ttq.track(et, datosTT(nombre, props), eid ? { event_id: eid } : undefined);
+            var ep = MAPA_PIN[nombre];
+            if (ep && window.pintrk && puede()) window.pintrk('track', ep, datosPin(nombre, props, eid));
           } catch (_) {}
           return original.apply(this, arguments);
         };
@@ -676,10 +678,44 @@
     }(window, document, 'ttq');
     engancharEventos();
   }
+  /* 22-dic-2026 · Etiqueta de Pinterest, con la misma regla: solo con «Publicidad»
+     aceptada, el identificador sale del panel (Marketing → Integraciones → Pinterest Tag)
+     y recibe los mismos eventos de la Boutique con los nombres de Pinterest. */
+  var MAPA_PIN = {
+    ver_producto: 'pagevisit', anadir_al_carrito: 'addtocart', pedido_hecho: 'checkout',
+    descarga_app: 'lead', buscar: 'search'
+  };
+  function datosPin(nombre, p, eid) {
+    p = p || {};
+    var m = datos(nombre, p), d = {};
+    if (m.content_ids) d.line_items = m.content_ids.map(function (id) { return { product_id: id }; });
+    if (m.content_ids && m.content_ids.length === 1 && m.content_name) d.line_items[0].product_name = m.content_name;
+    if (m.value != null) { d.value = m.value; d.currency = m.currency; }
+    if (m.num_items) d.order_quantity = m.num_items;
+    if (nombre === 'pedido_hecho' && p.pedido) d.order_id = String(p.pedido);
+    if (m.search_string) d.search_query = m.search_string;
+    if (eid) d.event_id = eid;
+    return d;
+  }
+  function cargarPinterest(id) {
+    if (!/^\d{10,16}$/.test(String(id || ''))) return;
+    /* El fragmento oficial de Pinterest, sin noscript. */
+    !function (e) {
+      if (!window.pintrk) {
+        window.pintrk = function () { window.pintrk.queue.push(Array.prototype.slice.call(arguments)); };
+        var n = window.pintrk; n.queue = []; n.version = '3.0';
+        var t = document.createElement('script'); t.async = !0; t.src = e;
+        var r = document.getElementsByTagName('script')[0]; r.parentNode.insertBefore(t, r);
+      }
+    }('https://s.pinimg.com/ct/core.js');
+    window.pintrk('load', String(id));
+    window.pintrk('page');
+    engancharEventos();
+  }
   function arranca() {
     if (cargado || !puede()) return;
     cargado = true;
-    function con(d) { ids = d || {}; if (ids.meta_pixel) cargarMeta(ids.meta_pixel); if (ids.tiktok) cargarTikTok(ids.tiktok); }
+    function con(d) { ids = d || {}; if (ids.meta_pixel) cargarMeta(ids.meta_pixel); if (ids.tiktok) cargarTikTok(ids.tiktok); if (ids.pinterest) cargarPinterest(ids.pinterest); }
     try {
       var cli = (typeof sb !== 'undefined' && sb) || window.__sbClient || null;
       if (cli && cli.rpc) {
