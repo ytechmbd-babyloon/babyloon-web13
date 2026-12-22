@@ -259,6 +259,19 @@ function elegirPais(url, request) {
 }
 
 /* ── Página común (cabecera, estilos de la casa) ──────────────────────── */
+/* 22-dic-2026 · El pie, en el idioma de la página (antes siempre en español). Las páginas
+   enlazadas se traducen solas con ?lang=. */
+const PIE = {
+  es: ['Privacidad', 'Envíos y devoluciones', 'Contacto'], en: ['Privacy', 'Shipping &amp; returns', 'Contact'],
+  fr: ['Confidentialité', 'Livraison et retours', 'Contact'], de: ['Datenschutz', 'Versand &amp; Rückgabe', 'Kontakt'],
+  pt: ['Privacidade', 'Envios e devoluções', 'Contacto'], it: ['Privacy', 'Spedizioni e resi', 'Contatti'],
+  nl: ['Privacy', 'Verzending en retour', 'Contact'], pl: ['Prywatność', 'Wysyłka i zwroty', 'Kontakt'],
+  sv: ['Integritet', 'Frakt och returer', 'Kontakt'],
+};
+function pie(lang) {
+  const p = PIE[lang] || PIE.en, q = lang === 'es' ? '' : '?lang=' + lang;
+  return `<a href="/privacidad.html${q}">${p[0]}</a> · <a href="/envios-y-devoluciones.html${q}">${p[1]}</a> · <a href="/contacto.html${q}">${p[2]}</a>`;
+}
 function pagina({ lang, titulo, desc, canonica, alternas, img, cuerpo, ld, tipoOg = 'website', extraHead = '' }) {
   const dir = lang === 'ar' ? ' dir="rtl"' : '';
   return `<!DOCTYPE html>
@@ -306,6 +319,7 @@ h2{font-family:'Cormorant Garamond',Georgia,serif;font-weight:400;font-size:28px
 .tarjeta img{width:100%;aspect-ratio:1/1;object-fit:cover;display:block}.tarjeta div{padding:10px 12px 14px}
 .tarjeta h3{font-size:14px;font-weight:400;margin:2px 0 6px;line-height:1.35}.tarjeta span{font-size:14px;color:var(--gold2)}
 .intro{color:var(--smoke);max-width:65ch}
+.faq{max-width:70ch;margin-top:40px}.faq h2{font-size:22px;margin:28px 0 8px}.faq p{color:#E8E0D5;margin:0;line-height:1.6}
 footer{margin-top:56px;padding-top:18px;border-top:1px solid rgba(255,255,255,.06);font-size:12px;color:var(--smoke)}
 </style>
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
@@ -315,7 +329,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <header><a class="logo" href="/${lang === 'es' ? '' : '?lang=' + lang}">Babyl<b>∞</b>n</a>
 <nav class="nav"><a href="/boutique${lang === 'es' ? '' : '?lang=' + lang}">${esc(tx(lang).boutique)}</a></nav></header>
 ${cuerpo}
-<footer>© Babyloon · <a href="/privacidad.html">Privacidad</a> · <a href="/envios-y-devoluciones.html">Envíos y devoluciones</a> · <a href="/contacto.html">Contacto</a></footer>
+<footer>© Babyloon · ${pie(lang)}</footer>
 </div>
 </body>
 </html>`;
@@ -436,19 +450,32 @@ ${rel.length ? `<h2>${esc(t.relacionados)}</h2><div class="rejilla">${rel.map((x
     const catN = nombreCategoria(cats, cat, lang);
     const base = `/boutique/c/${mc[1]}`;
     const canon = BASE + base + idq;
+    /* 22-dic-2026 · Textos propios de la categoría en su idioma (boutique_category_cards.seo,
+       escritos por nosotros): título, descripción, introducción y preguntas frecuentes. */
+    const s = (c && c.seo && c.seo[lang]) || null;
+    const faq = (s && Array.isArray(s.faq)) ? s.faq.filter((x) => x && x.q && x.a) : [];
     const ld = { '@context': 'https://schema.org', '@graph': [
-      { '@type': 'CollectionPage', name: catN, url: canon,
+      { '@type': 'CollectionPage', name: catN, url: canon, ...(s && s.desc ? { description: s.desc } : {}),
         mainEntity: { '@type': 'ItemList', itemListElement: lista.slice(0, 50).map((x, i) => ({ '@type': 'ListItem', position: i + 1, url: BASE + rutaProducto(x) + idq, name: nombre(x, lang) })) } },
       { '@type': 'BreadcrumbList', itemListElement: [
         { '@type': 'ListItem', position: 1, name: t.inicio, item: BASE + '/' },
         { '@type': 'ListItem', position: 2, name: t.boutique, item: BASE + '/boutique' },
-        { '@type': 'ListItem', position: 3, name: catN, item: canon }] }] };
+        { '@type': 'ListItem', position: 3, name: catN, item: canon }] },
+      ...(faq.length ? [{ '@type': 'FAQPage', mainEntity: faq.map((x) => ({ '@type': 'Question', name: x.q,
+        acceptedAnswer: { '@type': 'Answer', text: x.a } })) }] : [])] };
+    const intro = (s && Array.isArray(s.intro) && s.intro.length)
+      ? s.intro.map((x) => `<p class="intro">${esc(x)}</p>`).join('') + `<p class="intro">${lista.length} ${esc(t.productos)}</p>`
+      : `<p class="intro">${esc(t.desc_c.replace('{c}', catN))} · ${lista.length} ${esc(t.productos)}</p>`;
+    const preguntas = faq.length
+      ? `<section class="faq">${faq.map((x) => `<h2>${esc(x.q)}</h2><p>${esc(x.a)}</p>`).join('')}</section>` : '';
     const cuerpo = `<div class="migas"><a href="/${idq}">${esc(t.inicio)}</a> › <a href="/boutique${idq}">${esc(t.boutique)}</a></div>
-<h1>${esc(catN)}</h1><p class="intro">${esc(t.desc_c.replace('{c}', catN))} · ${lista.length} ${esc(t.productos)}</p>
+<h1>${esc(catN)}</h1>${intro}
 <div class="rejilla">${lista.map((x) => tarjeta(x, lang, pais, fx, idq, ii)).join('')}</div>
+${preguntas}
 <p><a class="btn" href="/boutique?cat=${encodeURIComponent(cat)}${lang === 'es' ? '' : '&lang=' + lang}">${esc(t.volver)}</a></p>
 ${navCategorias(cats, lang, mc[1])}`;
-    return html(pagina({ lang, titulo: t.titulo_c.replace('{c}', catN), desc: corta(t.desc_c.replace('{c}', catN), 158), canonica: canon,
+    return html(pagina({ lang, titulo: (s && s.titulo) || t.titulo_c.replace('{c}', catN),
+      desc: corta((s && s.desc) || t.desc_c.replace('{c}', catN), 160), canonica: canon,
       alternas: alt(base), img: c?.foto || lista[0]?.image_url, cuerpo, ld }));
   }
   return null;

@@ -1,0 +1,742 @@
+{
+ "maquillaje": {
+  "es": {
+   "titulo": "Maquillaje online: bases, labiales y paletas | Babyloon",
+   "desc": "Maquillaje elegido por maquilladoras profesionales: bases, coloretes, labiales mate, paletas de sombras y brochas. Envío a toda Europa y EE. UU.",
+   "intro": [
+    "El maquillaje de la Boutique Babyloon lo eligen las maquilladoras que trabajan con nuestras clientas a domicilio, en bodas y en eventos. Buscamos productos que funcionen en la vida real: bases que se funden con la piel, coloretes en barra fáciles de difuminar, labiales mate que no resecan y paletas de sombras versátiles.",
+    "Aquí encontrarás lo esencial para un maquillaje de diario y también para una noche especial, además de brochas y accesorios para aplicarlo como una profesional. Cada ficha indica el plazo de entrega a tu país y el precio final con impuestos."
+   ],
+   "faq": [
+    {
+     "q": "¿Qué maquillaje recomiendan las profesionales para empezar?",
+     "a": "Una base ligera o tipo cushion, un colorete en barra, una máscara o pestañas y un labial de tono natural. Con un buen set de brochas, esas cuatro piezas cubren el día a día."
+    },
+    {
+     "q": "¿Las brochas son sintéticas?",
+     "a": "Sí, nuestros sets de brochas son de fibra sintética: se lavan fácilmente, no absorben tanto producto y sirven tanto para productos en polvo como en crema."
+    }
+   ]
+  },
+  "en": {
+   "titulo": "Makeup online: foundations, lipsticks & palettes | Babyloon",
+   "desc": "Makeup picked by professional makeup artists: foundations, blush, matte lipsticks, eyeshadow palettes and brushes. Delivery across Europe and the US.",
+   "intro": [
+    "The makeup in the Babyloon Boutique is chosen by the artists who work with our clients at home, at weddings and at events. We look for products that perform in real life: foundations that melt into the skin, easy-to-blend blush sticks, matte lipsticks that don't dry your lips and versatile eyeshadow palettes.",
+    "You'll find the essentials for everyday makeup and for a special night out, plus brushes and tools to apply it like a pro. Every product page shows the delivery time to your country and the final price including taxes."
+   ],
+   "faq": [
+    {
+     "q": "Which makeup do professionals recommend to start with?",
+     "a": "A light or cushion foundation, a blush stick, mascara or lashes and a natural lipstick. With a good brush set, those four pieces cover everyday looks."
+    },
+    {
+     "q": "Are the brushes synthetic?",
+     "a": "Yes, our brush sets use synthetic fibres: they are easy to wash, absorb less product and work with both powders and creams."
+    }
+   ]
+  },
+  "fr": {
+   "titulo": "Maquillage : fonds de teint, rouges à lèvres | Babyloon",
+   "desc": "Maquillage choisi par des maquilleuses pro : fonds de teint, blush, rouges à lèvres mats, palettes et pinceaux. Livraison en Europe et aux États-Unis.",
+   "intro": [
+    "Le maquillage de la Boutique Babyloon est sélectionné par les maquilleuses qui travaillent avec nos clientes à domicile, lors de mariages et d'événements. Nous cherchons des produits qui tiennent leurs promesses : des fonds de teint qui fusionnent avec la peau, des blush en stick faciles à estomper, des rouges à lèvres mats qui ne dessèchent pas et des palettes polyvalentes.",
+    "Vous trouverez l'essentiel pour le quotidien comme pour une soirée spéciale, ainsi que des pinceaux et accessoires pour l'appliquer comme une pro. Chaque fiche indique le délai de livraison vers votre pays et le prix final TTC."
+   ],
+   "faq": [
+    {
+     "q": "Quel maquillage les professionnelles conseillent-elles pour débuter ?",
+     "a": "Un fond de teint léger ou cushion, un blush en stick, un mascara ou des faux cils et un rouge à lèvres naturel. Avec un bon set de pinceaux, ces quatre produits suffisent au quotidien."
+    },
+    {
+     "q": "Les pinceaux sont-ils synthétiques ?",
+     "a": "Oui, nos sets de pinceaux sont en fibres synthétiques : ils se lavent facilement, absorbent moins de produit et s'utilisent avec les poudres comme avec les crèmes."
+    }
+   ]
+  },
+  "de": {
+   "titulo": "Make-up online kaufen: Foundation, Lippenstift | Babyloon",
+   "desc": "Make-up, ausgewählt von Visagistinnen: Foundation, Rouge, matte Lippenstifte, Lidschattenpaletten und Pinsel. Lieferung in ganz Europa und die USA.",
+   "intro": [
+    "Das Make-up der Babyloon Boutique wählen die Visagistinnen aus, die unsere Kundinnen zu Hause, bei Hochzeiten und Events schminken. Wir suchen Produkte, die im Alltag überzeugen: Foundations, die mit der Haut verschmelzen, Rouge-Sticks, die sich leicht verblenden lassen, matte Lippenstifte, die nicht austrocknen, und vielseitige Lidschattenpaletten.",
+    "Hier findest du alles für das tägliche Make-up und für besondere Abende, dazu Pinsel und Zubehör, um es wie ein Profi aufzutragen. Auf jeder Produktseite siehst du die Lieferzeit in dein Land und den Endpreis inklusive Steuern."
+   ],
+   "faq": [
+    {
+     "q": "Welches Make-up empfehlen Profis für den Anfang?",
+     "a": "Eine leichte Foundation oder Cushion, einen Rouge-Stick, Mascara oder Wimpern und einen natürlichen Lippenstift. Mit einem guten Pinselset decken diese vier Produkte den Alltag ab."
+    },
+    {
+     "q": "Sind die Pinsel synthetisch?",
+     "a": "Ja, unsere Pinselsets haben synthetische Fasern: Sie lassen sich leicht reinigen, nehmen weniger Produkt auf und eignen sich für Puder und Cremes."
+    }
+   ]
+  }
+ },
+ "facial": {
+  "es": {
+   "titulo": "Cuidado facial: sérums, cremas y aparatos | Babyloon",
+   "desc": "Cuidado facial seleccionado por esteticistas: sérums, cremas hidratantes, contornos de ojos, limpiadores sónicos y aparatos de luz LED. Envío a Europa y EE. UU.",
+   "intro": [
+    "La sección de cuidado facial reúne lo que nuestras esteticistas usan y recomiendan entre tratamiento y tratamiento: limpiadores, esencias, sérums, cremas hidratantes y contornos de ojos para cada tipo de piel, de la grasa a la más seca.",
+    "También encontrarás herramientas para llevar la cabina a casa, como limpiadores sónicos, aparatos faciales de luz de colores y gua sha eléctricos. Son productos cosméticos para el cuidado diario; si tienes una afección de la piel, consulta antes con tu dermatóloga."
+   ],
+   "faq": [
+    {
+     "q": "¿En qué orden se aplican los productos faciales?",
+     "a": "De la textura más ligera a la más densa: limpiador, esencia o tónico, sérum, contorno de ojos y crema hidratante. Por la mañana, termina con protección solar."
+    },
+    {
+     "q": "¿Cada cuánto se usa un aparato facial de luz?",
+     "a": "Sigue siempre las instrucciones de cada aparato. Lo habitual son sesiones cortas, varias veces por semana, sobre la piel limpia y seca."
+    }
+   ]
+  },
+  "en": {
+   "titulo": "Skincare: serums, moisturisers & devices | Babyloon",
+   "desc": "Skincare chosen by beauty therapists: serums, moisturisers, eye creams, sonic cleansers and LED light devices. Delivery across Europe and the US.",
+   "intro": [
+    "Our skincare section brings together what our beauty therapists use and recommend between treatments: cleansers, essences, serums, moisturisers and eye creams for every skin type, from oily to very dry.",
+    "You'll also find tools that bring the salon home, such as sonic cleansers, colour light facial devices and electric gua sha. These are cosmetic products for daily care; if you have a skin condition, check with your dermatologist first."
+   ],
+   "faq": [
+    {
+     "q": "In what order should I apply skincare?",
+     "a": "From the lightest to the richest texture: cleanser, essence or toner, serum, eye cream and moisturiser. In the morning, finish with sunscreen."
+    },
+    {
+     "q": "How often should I use an LED facial device?",
+     "a": "Always follow each device's instructions. Usually it means short sessions a few times a week on clean, dry skin."
+    }
+   ]
+  },
+  "fr": {
+   "titulo": "Soin du visage : sérums, crèmes et appareils | Babyloon",
+   "desc": "Soins du visage choisis par des esthéticiennes : sérums, crèmes, contours des yeux, nettoyants soniques et appareils LED. Livraison en Europe et aux USA.",
+   "intro": [
+    "Notre rayon soin du visage réunit ce que nos esthéticiennes utilisent et recommandent entre deux soins : nettoyants, essences, sérums, crèmes hydratantes et contours des yeux pour chaque type de peau, de la plus grasse à la plus sèche.",
+    "Vous y trouverez aussi des outils pour prolonger l'institut à la maison, comme les brosses nettoyantes soniques, les appareils à lumière colorée et les gua sha électriques. Ce sont des produits cosmétiques pour le soin quotidien ; en cas de problème de peau, demandez d'abord l'avis de votre dermatologue."
+   ],
+   "faq": [
+    {
+     "q": "Dans quel ordre appliquer ses soins du visage ?",
+     "a": "De la texture la plus légère à la plus riche : nettoyant, essence ou lotion, sérum, contour des yeux et crème hydratante. Le matin, terminez par une protection solaire."
+    },
+    {
+     "q": "À quelle fréquence utiliser un appareil à LED ?",
+     "a": "Suivez toujours la notice de l'appareil. En général, ce sont des séances courtes, plusieurs fois par semaine, sur peau propre et sèche."
+    }
+   ]
+  },
+  "de": {
+   "titulo": "Gesichtspflege: Seren, Cremes & Geräte | Babyloon",
+   "desc": "Gesichtspflege, ausgewählt von Kosmetikerinnen: Seren, Feuchtigkeitscremes, Augencremes, Schallreiniger und LED-Lichtgeräte. Lieferung in Europa und die USA.",
+   "intro": [
+    "In unserer Gesichtspflege findest du, was unsere Kosmetikerinnen zwischen zwei Behandlungen selbst verwenden und empfehlen: Reiniger, Essenzen, Seren, Feuchtigkeitscremes und Augenpflege für jeden Hauttyp, von fettig bis sehr trocken.",
+    "Dazu gibt es Geräte, die das Studio nach Hause holen, etwa Schallreinigungsbürsten, Gesichtsgeräte mit farbigem Licht und elektrische Gua Shas. Es handelt sich um Kosmetikprodukte für die tägliche Pflege; bei Hautproblemen frag bitte zuerst deine Dermatologin."
+   ],
+   "faq": [
+    {
+     "q": "In welcher Reihenfolge trägt man Gesichtspflege auf?",
+     "a": "Von der leichtesten zur reichhaltigsten Textur: Reiniger, Essenz oder Toner, Serum, Augencreme und Feuchtigkeitscreme. Morgens zum Schluss Sonnenschutz."
+    },
+    {
+     "q": "Wie oft verwendet man ein LED-Gesichtsgerät?",
+     "a": "Halte dich immer an die Anleitung des Geräts. Meist sind es kurze Anwendungen mehrmals pro Woche auf sauberer, trockener Haut."
+    }
+   ]
+  }
+ },
+ "cabello": {
+  "es": {
+   "titulo": "Cabello: mascarillas, aceites y secadores | Babyloon",
+   "desc": "Productos para el cabello elegidos por peluqueras: mascarillas, aceites capilares, champús, secadores multifunción y accesorios. Envío a Europa y EE. UU.",
+   "intro": [
+    "Nuestras peluqueras ven a diario cabellos teñidos, secos, finos o con frizz, y han elegido para la Boutique los productos que recomiendan para cuidarlos en casa: mascarillas reparadoras, aceites capilares, champús y acondicionadores específicos y tratamientos para el cuero cabelludo.",
+    "Completa tu rutina con herramientas de peinado como el secador multifunción 5 en 1 y accesorios que protegen el pelo mientras duermes o entrenas. Cada ficha detalla el uso recomendado y el plazo de entrega a tu país."
+   ],
+   "faq": [
+    {
+     "q": "¿Cada cuánto debo usar una mascarilla capilar?",
+     "a": "En cabellos secos o dañados, una o dos veces por semana después del champú, dejándola actuar el tiempo que indique el envase. En cabellos finos, aplícala solo de medios a puntas."
+    },
+    {
+     "q": "¿El aceite capilar engrasa el pelo?",
+     "a": "Usado en poca cantidad y de medios a puntas, no. Basta con unas gotas sobre el cabello húmedo o seco para controlar el frizz y aportar brillo."
+    }
+   ]
+  },
+  "en": {
+   "titulo": "Hair care: masks, hair oils & dryers | Babyloon",
+   "desc": "Hair care chosen by hairdressers: repairing masks, hair oils, shampoos, multi-styler dryers and accessories. Delivery across Europe and the US.",
+   "intro": [
+    "Our hairdressers see coloured, dry, fine and frizzy hair every day, and they have chosen for the Boutique the products they recommend to care for it at home: repairing masks, hair oils, targeted shampoos and conditioners, and scalp treatments.",
+    "Complete your routine with styling tools such as the 5-in-1 multi-styler and accessories that protect your hair while you sleep or train. Each product page explains how to use it and the delivery time to your country."
+   ],
+   "faq": [
+    {
+     "q": "How often should I use a hair mask?",
+     "a": "For dry or damaged hair, once or twice a week after shampooing, leaving it on for the time shown on the pack. For fine hair, apply it only from mid-lengths to ends."
+    },
+    {
+     "q": "Does hair oil make hair greasy?",
+     "a": "Not if you use a small amount from mid-lengths to ends. A few drops on damp or dry hair are enough to tame frizz and add shine."
+    }
+   ]
+  },
+  "fr": {
+   "titulo": "Cheveux : masques, huiles et sèche-cheveux | Babyloon",
+   "desc": "Soins capillaires choisis par des coiffeuses : masques, huiles, shampoings, sèche-cheveux multifonction et accessoires. Livraison en Europe et aux USA.",
+   "intro": [
+    "Nos coiffeuses voient chaque jour des cheveux colorés, secs, fins ou frisottants. Elles ont sélectionné pour la Boutique les produits qu'elles conseillent pour en prendre soin à la maison : masques réparateurs, huiles capillaires, shampoings et après-shampoings ciblés et soins du cuir chevelu.",
+    "Complétez votre routine avec des outils de coiffage comme le sèche-cheveux multifonction 5 en 1 et des accessoires qui protègent vos cheveux pendant la nuit ou le sport. Chaque fiche précise l'utilisation conseillée et le délai de livraison vers votre pays."
+   ],
+   "faq": [
+    {
+     "q": "À quelle fréquence utiliser un masque capillaire ?",
+     "a": "Sur cheveux secs ou abîmés, une à deux fois par semaine après le shampoing, en respectant le temps de pose indiqué. Sur cheveux fins, appliquez-le seulement sur les longueurs et les pointes."
+    },
+    {
+     "q": "L'huile capillaire graisse-t-elle les cheveux ?",
+     "a": "Non, si vous en mettez peu et seulement sur les longueurs et les pointes. Quelques gouttes sur cheveux humides ou secs suffisent à discipliner les frisottis et à donner de la brillance."
+    }
+   ]
+  },
+  "de": {
+   "titulo": "Haarpflege: Haarmasken, Haaröle & Föhn | Babyloon",
+   "desc": "Haarpflege, ausgewählt von Friseurinnen: reparierende Masken, Haaröle, Shampoos, Multistyler und Accessoires. Lieferung in ganz Europa und die USA.",
+   "intro": [
+    "Unsere Friseurinnen sehen jeden Tag gefärbtes, trockenes, feines oder krauses Haar. Für die Boutique haben sie die Produkte ausgewählt, die sie für die Pflege zu Hause empfehlen: reparierende Masken, Haaröle, gezielte Shampoos und Conditioner sowie Pflege für die Kopfhaut.",
+    "Ergänze deine Routine mit Styling-Geräten wie dem 5-in-1-Multistyler und Accessoires, die dein Haar beim Schlafen oder Sport schützen. Auf jeder Produktseite findest du die Anwendung und die Lieferzeit in dein Land."
+   ],
+   "faq": [
+    {
+     "q": "Wie oft sollte ich eine Haarmaske verwenden?",
+     "a": "Bei trockenem oder strapaziertem Haar ein- bis zweimal pro Woche nach dem Shampoo, mit der auf der Packung angegebenen Einwirkzeit. Bei feinem Haar nur in Längen und Spitzen."
+    },
+    {
+     "q": "Fettet Haaröl die Haare?",
+     "a": "Nicht, wenn du wenig davon nur in Längen und Spitzen gibst. Ein paar Tropfen in feuchtes oder trockenes Haar reichen gegen Frizz und für mehr Glanz."
+    }
+   ]
+  }
+ },
+ "unas": {
+  "es": {
+   "titulo": "Uñas: lámparas UV/LED, geles y uñas postizas | Babyloon",
+   "desc": "Todo para la manicura en casa elegido por manicuristas: lámparas UV/LED profesionales, geles, uñas postizas, cuidado de cutículas y decoración.",
+   "intro": [
+    "Las manicuristas de Babyloon han reunido aquí lo necesario para una manicura de salón en casa: lámparas UV/LED de distintas potencias para curar el gel, geles para reforzar la uña, uñas postizas y pegatinas de gel listas para aplicar.",
+    "No olvides el cuidado: aceite para cutículas, palitos de madera y quitaesmalte para retirar el producto sin dañar la uña natural. Si es tu primera vez con gel, empieza con una lámpara UV/LED y un gel transparente."
+   ],
+   "faq": [
+    {
+     "q": "¿Qué potencia de lámpara UV/LED necesito?",
+     "a": "Para uso en casa, una lámpara de 48 W o más cura bien la mayoría de geles. Las de mayor potencia, como las de 280 W, acortan los tiempos y están pensadas para un uso más intensivo."
+    },
+    {
+     "q": "¿Cómo se retiran las uñas postizas sin dañar la uña?",
+     "a": "Con paciencia: usa un quitaesmalte y disolvente de pegamento, deja actuar y despégalas suavemente con un palito de madera. Nunca las arranques."
+    }
+   ]
+  },
+  "en": {
+   "titulo": "Nails: UV/LED lamps, gels & press-on nails | Babyloon",
+   "desc": "Everything for an at-home manicure chosen by nail artists: professional UV/LED lamps, gels, press-on nails, cuticle care and nail art.",
+   "intro": [
+    "Babyloon's nail artists have gathered everything you need for a salon manicure at home: UV/LED lamps in different powers to cure gel, strengthening gels, press-on nails and ready-to-use gel stickers.",
+    "Don't forget aftercare: cuticle oil, wooden sticks and remover to take products off without harming your natural nail. If it's your first time with gel, start with a UV/LED lamp and a clear gel."
+   ],
+   "faq": [
+    {
+     "q": "What UV/LED lamp power do I need?",
+     "a": "For home use, a lamp of 48 W or more cures most gels well. Higher-power lamps, such as 280 W models, shorten curing times and are meant for more intensive use."
+    },
+    {
+     "q": "How do I remove press-on nails without damage?",
+     "a": "Take your time: use a nail polish and glue remover, let it work and lift them gently with a wooden stick. Never pull them off."
+    }
+   ]
+  },
+  "fr": {
+   "titulo": "Ongles : lampes UV/LED, gels et faux ongles | Babyloon",
+   "desc": "Tout pour la manucure à la maison, choisi par des prothésistes ongulaires : lampes UV/LED professionnelles, gels, faux ongles, soin des cuticules et nail art.",
+   "intro": [
+    "Les prothésistes ongulaires de Babyloon ont réuni ici tout le nécessaire pour une manucure digne d'un salon : lampes UV/LED de différentes puissances pour catalyser le gel, gels renforçateurs, faux ongles et stickers de gel prêts à poser.",
+    "Pensez aussi au soin : huile pour cuticules, bâtonnets en bois et dissolvant pour retirer les produits sans abîmer l'ongle naturel. Pour une première fois au gel, commencez par une lampe UV/LED et un gel transparent."
+   ],
+   "faq": [
+    {
+     "q": "Quelle puissance de lampe UV/LED choisir ?",
+     "a": "Pour un usage à la maison, une lampe de 48 W ou plus catalyse bien la plupart des gels. Les modèles plus puissants, comme ceux de 280 W, réduisent le temps de pose et conviennent à un usage plus intensif."
+    },
+    {
+     "q": "Comment retirer des faux ongles sans abîmer l'ongle ?",
+     "a": "Avec patience : appliquez un dissolvant pour vernis et colle, laissez agir puis décollez-les doucement avec un bâtonnet en bois. Ne les arrachez jamais."
+    }
+   ]
+  },
+  "de": {
+   "titulo": "Nägel: UV/LED-Lampen, Gele & Kunstnägel | Babyloon",
+   "desc": "Alles für die Maniküre zu Hause, ausgewählt von Nageldesignerinnen: professionelle UV/LED-Lampen, Gele, Kunstnägel, Nagelhautpflege und Nail Art.",
+   "intro": [
+    "Die Nageldesignerinnen von Babyloon haben hier alles für eine Maniküre wie im Studio zusammengestellt: UV/LED-Lampen in verschiedenen Stärken zum Aushärten von Gel, Aufbaugele, Kunstnägel und fertige Gel-Sticker.",
+    "Vergiss die Pflege nicht: Nagelhautöl, Holzstäbchen und Entferner, um Produkte ohne Schaden für den Naturnagel abzulösen. Wenn du zum ersten Mal mit Gel arbeitest, beginne mit einer UV/LED-Lampe und einem klaren Gel."
+   ],
+   "faq": [
+    {
+     "q": "Welche Leistung braucht meine UV/LED-Lampe?",
+     "a": "Für zu Hause härtet eine Lampe ab 48 W die meisten Gele gut aus. Stärkere Modelle, etwa mit 280 W, verkürzen die Aushärtezeit und sind für intensiveren Gebrauch gedacht."
+    },
+    {
+     "q": "Wie entferne ich Kunstnägel, ohne den Nagel zu schädigen?",
+     "a": "Mit Geduld: Nagellack- und Kleberentferner auftragen, einwirken lassen und die Nägel vorsichtig mit einem Holzstäbchen lösen. Niemals abreißen."
+    }
+   ]
+  }
+ },
+ "cejas": {
+  "es": {
+   "titulo": "Cejas y pestañas: lápices, geles y rizadores | Babyloon",
+   "desc": "Productos para cejas y pestañas elegidos por especialistas: lápices efecto microblading, geles fijadores, tintes, pestañas magnéticas y rizadores eléctricos.",
+   "intro": [
+    "Unas cejas bien definidas y unas pestañas con curva cambian la mirada. Nuestras especialistas han elegido lápices de cejas efecto microblading que dibujan trazos como pelos, geles de larga duración para fijarlas y tintes con fibras para dar volumen.",
+    "Para las pestañas tienes rizadores eléctricos y térmicos, pestañas magnéticas sin pegamento y brochas dobles para peinarlas y separar la máscara. Además, sets completos de brochas para cejas, ojos y rostro."
+   ],
+   "faq": [
+    {
+     "q": "¿Qué es un lápiz de cejas efecto microblading?",
+     "a": "Es un lápiz o rotulador con punta dividida que dibuja varios trazos finos a la vez, imitando el pelo natural. El resultado se parece al microblading, pero se retira con el desmaquillante."
+    },
+    {
+     "q": "¿Las pestañas magnéticas dañan las pestañas naturales?",
+     "a": "No llevan pegamento: se sujetan con imanes o con un delineador magnético. Retíralas con cuidado y guárdalas limpias en su estuche para reutilizarlas."
+    }
+   ]
+  },
+  "en": {
+   "titulo": "Brows & lashes: pencils, gels & curlers | Babyloon",
+   "desc": "Brow and lash products chosen by specialists: microblading-effect brow pens, setting gels, tints, magnetic lashes and heated lash curlers.",
+   "intro": [
+    "Well-defined brows and curled lashes change your whole look. Our specialists have chosen microblading-effect brow pens that draw hair-like strokes, long-lasting gels to set brows in place and fibre tints to add volume.",
+    "For lashes you'll find electric and heated curlers, glue-free magnetic lashes and dual brushes to comb them and separate mascara, plus complete brush sets for brows, eyes and face."
+   ],
+   "faq": [
+    {
+     "q": "What is a microblading-effect brow pen?",
+     "a": "It's a pen with a split tip that draws several fine strokes at once, mimicking natural hairs. The result looks like microblading but comes off with makeup remover."
+    },
+    {
+     "q": "Do magnetic lashes damage natural lashes?",
+     "a": "They use no glue: they hold with magnets or a magnetic liner. Remove them gently and keep them clean in their case to reuse them."
+    }
+   ]
+  },
+  "fr": {
+   "titulo": "Sourcils & cils : crayons, gels et recourbe-cils | Babyloon",
+   "desc": "Sourcils et cils, choisis par des spécialistes : crayons effet microblading, gels fixateurs, teintures, faux cils magnétiques et recourbe-cils chauffants.",
+   "intro": [
+    "Des sourcils bien dessinés et des cils recourbés changent tout le regard. Nos spécialistes ont choisi des crayons effet microblading qui tracent des traits fins comme des poils, des gels longue tenue pour fixer les sourcils et des teintures avec fibres pour donner du volume.",
+    "Pour les cils : recourbe-cils électriques et chauffants, faux cils magnétiques sans colle et brosses doubles pour les peigner et séparer le mascara, ainsi que des sets complets de pinceaux pour les sourcils, les yeux et le teint."
+   ],
+   "faq": [
+    {
+     "q": "Qu'est-ce qu'un crayon sourcils effet microblading ?",
+     "a": "C'est un feutre à pointe divisée qui trace plusieurs traits fins à la fois, comme de vrais poils. Le rendu rappelle le microblading, mais il s'enlève au démaquillant."
+    },
+    {
+     "q": "Les faux cils magnétiques abîment-ils les cils naturels ?",
+     "a": "Ils ne contiennent pas de colle : ils tiennent grâce à des aimants ou à un eye-liner magnétique. Retirez-les délicatement et rangez-les propres dans leur boîte pour les réutiliser."
+    }
+   ]
+  },
+  "de": {
+   "titulo": "Brauen & Wimpern: Stifte, Gele & Zangen | Babyloon",
+   "desc": "Für Brauen und Wimpern, ausgewählt von Expertinnen: Brauenstifte mit Microblading-Effekt, Fixiergele, Tönungen, Magnetwimpern und beheizte Wimpernzangen.",
+   "intro": [
+    "Definierte Brauen und geschwungene Wimpern verändern den ganzen Blick. Unsere Expertinnen haben Augenbrauenstifte mit Microblading-Effekt ausgewählt, die haarfeine Striche zeichnen, langanhaltende Gele zum Fixieren und Tönungen mit Fasern für mehr Volumen.",
+    "Für die Wimpern gibt es elektrische und beheizte Wimpernzangen, Magnetwimpern ohne Kleber und Doppelbürsten zum Kämmen und Trennen der Mascara – dazu komplette Pinselsets für Brauen, Augen und Teint."
+   ],
+   "faq": [
+    {
+     "q": "Was ist ein Augenbrauenstift mit Microblading-Effekt?",
+     "a": "Ein Stift mit geteilter Spitze, der mehrere feine Striche gleichzeitig zeichnet und so natürliche Härchen imitiert. Das Ergebnis erinnert an Microblading, lässt sich aber mit Make-up-Entferner abnehmen."
+    },
+    {
+     "q": "Schaden Magnetwimpern den echten Wimpern?",
+     "a": "Sie kommen ohne Kleber aus und halten mit Magneten oder einem magnetischen Eyeliner. Nimm sie vorsichtig ab und bewahre sie sauber in ihrer Box auf, dann kannst du sie wiederverwenden."
+    }
+   ]
+  }
+ },
+ "belleza": {
+  "es": {
+   "titulo": "Cuidado corporal: cremas, aceites y exfoliantes | Babyloon",
+   "desc": "Cuidado corporal y pequeños lujos de belleza: geles exfoliantes, cremas de manos y pies, aceites esenciales, bálsamos labiales y cuidado de la piel.",
+   "intro": [
+    "En cuidado corporal reunimos los gestos de belleza que hacen la diferencia cada día: geles de ducha exfoliantes, cremas para manos y pies, bálsamos labiales, aceites esenciales para el baño o el masaje y cuidados calmantes para después del sol o la depilación.",
+    "Son productos pensados para regalar y regalarse, con precios para todos los bolsillos. Combínalos con un pedido más grande y aprovecha el envío gratuito a partir del importe indicado en la cesta."
+   ],
+   "faq": [
+    {
+     "q": "¿Cada cuánto se usa un exfoliante corporal?",
+     "a": "Una o dos veces por semana es suficiente para la mayoría de pieles. Aplícalo sobre la piel húmeda con movimientos circulares y termina con una crema hidratante."
+    },
+    {
+     "q": "¿Los aceites esenciales se aplican directamente sobre la piel?",
+     "a": "No es lo recomendable: dilúyelos en un aceite vegetal o en el agua del baño y sigue las indicaciones del envase. Evita su uso durante el embarazo sin consejo profesional."
+    }
+   ]
+  },
+  "en": {
+   "titulo": "Body care: creams, oils & scrubs | Babyloon",
+   "desc": "Body care and small beauty treats: exfoliating shower gels, hand and foot creams, essential oils, lip balms and soothing skincare.",
+   "intro": [
+    "Our body care section gathers the small rituals that make a difference every day: exfoliating shower gels, hand and foot creams, lip balms, essential oils for the bath or massage, and soothing care for after sun or hair removal.",
+    "They make lovely gifts for others and for yourself, at prices for every budget. Add them to a bigger order and enjoy free shipping above the amount shown in your basket."
+   ],
+   "faq": [
+    {
+     "q": "How often should I use a body scrub?",
+     "a": "Once or twice a week is enough for most skin types. Apply it to damp skin with circular movements and finish with a moisturiser."
+    },
+    {
+     "q": "Can essential oils go directly on the skin?",
+     "a": "It isn't recommended: dilute them in a carrier oil or in bath water and follow the pack instructions. Avoid them during pregnancy without professional advice."
+    }
+   ]
+  },
+  "fr": {
+   "titulo": "Soin du corps : crèmes, huiles et gommages | Babyloon",
+   "desc": "Soins du corps et petits plaisirs beauté : gels douche exfoliants, crèmes mains et pieds, huiles essentielles, baumes à lèvres et soins apaisants.",
+   "intro": [
+    "Notre rayon soin du corps réunit les gestes beauté qui font la différence au quotidien : gels douche exfoliants, crèmes pour les mains et les pieds, baumes à lèvres, huiles essentielles pour le bain ou le massage et soins apaisants après le soleil ou l'épilation.",
+    "Des produits à offrir ou à s'offrir, à tous les prix. Ajoutez-les à une commande plus importante et profitez de la livraison offerte à partir du montant indiqué dans le panier."
+   ],
+   "faq": [
+    {
+     "q": "À quelle fréquence faire un gommage du corps ?",
+     "a": "Une à deux fois par semaine suffit pour la plupart des peaux. Appliquez-le sur peau humide en mouvements circulaires et terminez par une crème hydratante."
+    },
+    {
+     "q": "Peut-on appliquer les huiles essentielles directement sur la peau ?",
+     "a": "Ce n'est pas conseillé : diluez-les dans une huile végétale ou dans l'eau du bain et suivez les indications de l'emballage. Évitez-les pendant la grossesse sans avis professionnel."
+    }
+   ]
+  },
+  "de": {
+   "titulo": "Körperpflege: Cremes, Öle & Peelings | Babyloon",
+   "desc": "Körperpflege und kleine Beauty-Extras: Peeling-Duschgele, Hand- und Fußcremes, ätherische Öle, Lippenbalsame und beruhigende Pflege.",
+   "intro": [
+    "In der Körperpflege findest du die kleinen Rituale, die jeden Tag den Unterschied machen: Peeling-Duschgele, Hand- und Fußcremes, Lippenbalsame, ätherische Öle für Bad oder Massage und beruhigende Pflege nach der Sonne oder der Haarentfernung.",
+    "Schöne Geschenke für andere und für dich selbst, für jedes Budget. Kombiniere sie mit einer größeren Bestellung und profitiere vom kostenlosen Versand ab dem im Warenkorb angezeigten Betrag."
+   ],
+   "faq": [
+    {
+     "q": "Wie oft sollte man ein Körperpeeling machen?",
+     "a": "Ein- bis zweimal pro Woche reicht für die meisten Hauttypen. Auf feuchter Haut mit kreisenden Bewegungen auftragen und danach eincremen."
+    },
+    {
+     "q": "Kann man ätherische Öle direkt auf die Haut geben?",
+     "a": "Das wird nicht empfohlen: Verdünne sie in einem Trägeröl oder im Badewasser und halte dich an die Angaben auf der Packung. In der Schwangerschaft nur nach fachlicher Beratung."
+    }
+   ]
+  }
+ },
+ "premium": {
+  "es": {
+   "titulo": "Marcas premium de cosmética | Boutique Babyloon",
+   "desc": "Cosmética de gama alta en la Boutique Babyloon: sérums, cremas y contornos de ojos de marcas premium, seleccionados por profesionales de la belleza.",
+   "intro": [
+    "En Marcas Premium reunimos la cosmética de gama alta de la Boutique: sérums, cremas faciales, contornos de ojos y tratamientos de efecto lifting de firmas premium, junto a kits completos de limpieza y cuidado.",
+    "Son productos para quien busca texturas sensoriales y rutinas de cabina en casa. La disponibilidad de algunas referencias depende del país de entrega: en cada ficha verás si llega al tuyo y en cuánto tiempo."
+   ],
+   "faq": [
+    {
+     "q": "¿Los productos premium son originales?",
+     "a": "Sí. Trabajamos con proveedores y distribuidores seleccionados y cada ficha indica la marca y el formato del producto."
+    },
+    {
+     "q": "¿Por qué algunos productos no se venden en mi país?",
+     "a": "Algunas marcas solo distribuyen en determinados mercados. Si un producto no se envía a tu país, no aparecerá en la tienda cuando la veas desde allí."
+    }
+   ]
+  },
+  "en": {
+   "titulo": "Premium beauty brands | Babyloon Boutique",
+   "desc": "High-end cosmetics in the Babyloon Boutique: serums, creams and eye treatments from premium brands, selected by beauty professionals.",
+   "intro": [
+    "Premium Brands brings together the Boutique's high-end cosmetics: serums, face creams, eye treatments and lifting-effect care from premium houses, plus complete cleansing and care kits.",
+    "They are made for those who love sensorial textures and salon-style routines at home. Availability of some items depends on the delivery country: each product page shows whether it ships to yours and how long it takes."
+   ],
+   "faq": [
+    {
+     "q": "Are the premium products genuine?",
+     "a": "Yes. We work with selected suppliers and distributors, and every product page shows the brand and the product size."
+    },
+    {
+     "q": "Why are some products not sold in my country?",
+     "a": "Some brands only distribute in certain markets. If a product does not ship to your country, it won't appear when you browse the shop from there."
+    }
+   ]
+  },
+  "fr": {
+   "titulo": "Marques premium de cosmétiques | Boutique Babyloon",
+   "desc": "Cosmétiques haut de gamme dans la Boutique Babyloon : sérums, crèmes et soins des yeux de marques premium, choisis par des professionnels de la beauté.",
+   "intro": [
+    "Marques Premium réunit les cosmétiques haut de gamme de la Boutique : sérums, crèmes visage, soins contour des yeux et soins effet lifting de maisons premium, ainsi que des kits complets de nettoyage et de soin.",
+    "Ils s'adressent à celles qui aiment les textures sensorielles et les rituels d'institut à la maison. La disponibilité de certaines références dépend du pays de livraison : chaque fiche indique si le produit est livré chez vous et dans quel délai."
+   ],
+   "faq": [
+    {
+     "q": "Les produits premium sont-ils authentiques ?",
+     "a": "Oui. Nous travaillons avec des fournisseurs et distributeurs sélectionnés, et chaque fiche indique la marque et le format du produit."
+    },
+    {
+     "q": "Pourquoi certains produits ne sont-ils pas vendus dans mon pays ?",
+     "a": "Certaines marques ne distribuent que sur certains marchés. Si un produit n'est pas livré dans votre pays, il n'apparaît pas lorsque vous consultez la boutique depuis celui-ci."
+    }
+   ]
+  },
+  "de": {
+   "titulo": "Premium-Kosmetikmarken | Babyloon Boutique",
+   "desc": "Hochwertige Kosmetik in der Babyloon Boutique: Seren, Cremes und Augenpflege von Premium-Marken, ausgewählt von Beauty-Profis.",
+   "intro": [
+    "Unter Premium-Marken findest du die hochwertige Kosmetik der Boutique: Seren, Gesichtscremes, Augenpflege und Pflege mit Lifting-Effekt von Premium-Häusern sowie komplette Reinigungs- und Pflegesets.",
+    "Ideal für alle, die sinnliche Texturen und Studio-Rituale zu Hause lieben. Einige Produkte sind nur in bestimmten Lieferländern erhältlich: Auf jeder Produktseite siehst du, ob es in dein Land geliefert wird und wie lange es dauert."
+   ],
+   "faq": [
+    {
+     "q": "Sind die Premium-Produkte original?",
+     "a": "Ja. Wir arbeiten mit ausgewählten Lieferanten und Händlern zusammen, und auf jeder Produktseite stehen Marke und Größe."
+    },
+    {
+     "q": "Warum werden manche Produkte in meinem Land nicht verkauft?",
+     "a": "Manche Marken vertreiben nur in bestimmten Märkten. Wird ein Produkt nicht in dein Land geliefert, erscheint es nicht, wenn du den Shop von dort aus besuchst."
+    }
+   ]
+  }
+ },
+ "fragancia": {
+  "es": {
+   "titulo": "Perfumes y fragancias para mujer y hombre | Babyloon",
+   "desc": "Perfumes y fragancias en la Boutique Babyloon: eau de parfum y eau de toilette de grandes marcas para mujer y hombre, con envío a domicilio.",
+   "intro": [
+    "La sección de fragancias reúne perfumes de grandes casas y aromas frescos para mujer y hombre: eau de parfum intensos para la noche y eau de toilette ligeros para el día a día.",
+    "Si no sabes cuál elegir, piensa en la familia olfativa que ya te gusta —floral, frutal, amaderada o fresca— y en el momento en que lo vas a usar. Un perfume es también uno de los regalos más fáciles de acertar."
+   ],
+   "faq": [
+    {
+     "q": "¿Qué diferencia hay entre eau de parfum y eau de toilette?",
+     "a": "La concentración: el eau de parfum lleva más esencia y suele durar más en la piel; el eau de toilette es más ligero y fresco."
+    },
+    {
+     "q": "¿Dónde aplicar el perfume para que dure más?",
+     "a": "En los puntos de pulso —muñecas, cuello y detrás de las orejas— sobre la piel hidratada y sin frotar después."
+    }
+   ]
+  },
+  "en": {
+   "titulo": "Perfumes & fragrances for women and men | Babyloon",
+   "desc": "Perfumes and fragrances in the Babyloon Boutique: eau de parfum and eau de toilette from leading brands for women and men, delivered to your door.",
+   "intro": [
+    "Our fragrance section brings together perfumes from leading houses and fresh scents for women and men: intense eaux de parfum for the evening and light eaux de toilette for every day.",
+    "If you're not sure which to choose, think about the scent family you already love —floral, fruity, woody or fresh— and when you'll wear it. A perfume is also one of the easiest gifts to get right."
+   ],
+   "faq": [
+    {
+     "q": "What is the difference between eau de parfum and eau de toilette?",
+     "a": "Concentration: eau de parfum contains more fragrance oil and usually lasts longer on the skin; eau de toilette is lighter and fresher."
+    },
+    {
+     "q": "Where should I apply perfume so it lasts?",
+     "a": "On pulse points —wrists, neck and behind the ears— on moisturised skin, without rubbing afterwards."
+    }
+   ]
+  },
+  "fr": {
+   "titulo": "Parfums et fragrances pour femme et homme | Babyloon",
+   "desc": "Parfums dans la Boutique Babyloon : eaux de parfum et eaux de toilette de grandes marques pour femme et homme, livrés chez vous.",
+   "intro": [
+    "Notre rayon parfums réunit des fragrances de grandes maisons et des senteurs fraîches pour femme et homme : des eaux de parfum intenses pour le soir et des eaux de toilette légères pour tous les jours.",
+    "Si vous hésitez, partez de la famille olfactive que vous aimez déjà — florale, fruitée, boisée ou fraîche — et du moment où vous le porterez. Un parfum est aussi l'un des cadeaux les plus faciles à réussir."
+   ],
+   "faq": [
+    {
+     "q": "Quelle différence entre eau de parfum et eau de toilette ?",
+     "a": "La concentration : l'eau de parfum contient plus d'essence et tient généralement plus longtemps sur la peau ; l'eau de toilette est plus légère et plus fraîche."
+    },
+    {
+     "q": "Où appliquer son parfum pour qu'il tienne ?",
+     "a": "Sur les points de pulsation — poignets, cou et derrière les oreilles — sur une peau hydratée, sans frotter ensuite."
+    }
+   ]
+  },
+  "de": {
+   "titulo": "Parfums & Düfte für Damen und Herren | Babyloon",
+   "desc": "Parfums in der Babyloon Boutique: Eau de Parfum und Eau de Toilette bekannter Marken für Damen und Herren, nach Hause geliefert.",
+   "intro": [
+    "In unserer Duftwelt findest du Parfums großer Häuser und frische Düfte für Damen und Herren: intensive Eaux de Parfum für den Abend und leichte Eaux de Toilette für jeden Tag.",
+    "Wenn du unsicher bist, geh von der Duftfamilie aus, die du schon magst – blumig, fruchtig, holzig oder frisch – und überleg, wann du ihn tragen willst. Ein Parfum ist außerdem eines der Geschenke, mit denen man am leichtesten richtig liegt."
+   ],
+   "faq": [
+    {
+     "q": "Was ist der Unterschied zwischen Eau de Parfum und Eau de Toilette?",
+     "a": "Die Konzentration: Eau de Parfum enthält mehr Duftöl und hält meist länger auf der Haut; Eau de Toilette ist leichter und frischer."
+    },
+    {
+     "q": "Wo trägt man Parfum auf, damit es länger hält?",
+     "a": "Auf die Pulspunkte – Handgelenke, Hals und hinter die Ohren – auf gepflegte Haut, ohne danach zu reiben."
+    }
+   ]
+  }
+ },
+ "masajes": {
+  "es": {
+   "titulo": "Masaje en casa: aceites, piedras calientes y más | Babyloon",
+   "desc": "Productos de masaje elegidos por masajistas: aceites de masaje, cremas reafirmantes, kit de piedras calientes y peines de masaje eléctricos.",
+   "intro": [
+    "Nuestras masajistas han elegido lo que usan para un masaje relajante o reafirmante: aceites de masaje de rosa y reafirmantes, cremas con café para el cuerpo y un kit profesional de piedras calientes.",
+    "También encontrarás pequeños aparatos para el cuero cabelludo y el rostro. Son productos de bienestar y cuidado; si tienes alguna lesión o estás embarazada, consulta antes con un profesional."
+   ],
+   "faq": [
+    {
+     "q": "¿Cómo se calientan las piedras de masaje?",
+     "a": "Siempre según las instrucciones del kit, normalmente en agua caliente y controlando la temperatura antes de apoyarlas en la piel. Nunca en el microondas."
+    },
+    {
+     "q": "¿Qué aceite elegir para un masaje relajante?",
+     "a": "Un aceite con textura fluida y aroma suave, como el de rosa, se desliza bien y deja la piel nutrida. Los reafirmantes son mejores para masajes enérgicos en piernas y abdomen."
+    }
+   ]
+  },
+  "en": {
+   "titulo": "At-home massage: oils, hot stones & more | Babyloon",
+   "desc": "Massage products chosen by massage therapists: massage oils, firming creams, a hot stone kit and electric massage combs.",
+   "intro": [
+    "Our massage therapists have chosen what they use for a relaxing or firming massage: rose and firming massage oils, coffee body creams and a professional hot stone kit.",
+    "You'll also find small devices for the scalp and face. These are wellbeing and care products; if you have an injury or are pregnant, check with a professional first."
+   ],
+   "faq": [
+    {
+     "q": "How do you heat massage stones?",
+     "a": "Always as the kit instructions say, usually in hot water, checking the temperature before placing them on the skin. Never in the microwave."
+    },
+    {
+     "q": "Which oil is best for a relaxing massage?",
+     "a": "A fluid oil with a soft scent, like rose oil, glides well and leaves skin nourished. Firming oils are better for energetic massages on legs and tummy."
+    }
+   ]
+  },
+  "fr": {
+   "titulo": "Massage à la maison : huiles, pierres chaudes | Babyloon",
+   "desc": "Produits de massage choisis par des masseuses : huiles de massage, crèmes raffermissantes, kit de pierres chaudes et peignes de massage électriques.",
+   "intro": [
+    "Nos masseuses ont choisi ce qu'elles utilisent pour un massage relaxant ou raffermissant : huiles de massage à la rose et raffermissantes, crèmes au café pour le corps et un kit professionnel de pierres chaudes.",
+    "Vous trouverez aussi de petits appareils pour le cuir chevelu et le visage. Ce sont des produits de bien-être et de soin ; en cas de blessure ou de grossesse, demandez d'abord conseil à un professionnel."
+   ],
+   "faq": [
+    {
+     "q": "Comment chauffer les pierres de massage ?",
+     "a": "Toujours selon la notice du kit, généralement dans de l'eau chaude, en vérifiant la température avant de les poser sur la peau. Jamais au micro-ondes."
+    },
+    {
+     "q": "Quelle huile choisir pour un massage relaxant ?",
+     "a": "Une huile fluide au parfum doux, comme l'huile à la rose, glisse bien et nourrit la peau. Les huiles raffermissantes conviennent mieux aux massages toniques des jambes et du ventre."
+    }
+   ]
+  },
+  "de": {
+   "titulo": "Massage zu Hause: Öle, Hot Stones & mehr | Babyloon",
+   "desc": "Massageprodukte, ausgewählt von Masseurinnen: Massageöle, straffende Cremes, ein Hot-Stone-Set und elektrische Massagekämme.",
+   "intro": [
+    "Unsere Masseurinnen haben ausgewählt, was sie für eine entspannende oder straffende Massage verwenden: Rosen- und Straffungsöle, Körpercremes mit Kaffee und ein professionelles Hot-Stone-Set.",
+    "Außerdem findest du kleine Geräte für Kopfhaut und Gesicht. Es sind Wellness- und Pflegeprodukte; bei Verletzungen oder in der Schwangerschaft frag bitte vorher eine Fachperson."
+   ],
+   "faq": [
+    {
+     "q": "Wie erwärmt man Massagesteine?",
+     "a": "Immer nach der Anleitung des Sets, meist in heißem Wasser – und vor dem Auflegen die Temperatur prüfen. Niemals in der Mikrowelle."
+    },
+    {
+     "q": "Welches Öl eignet sich für eine entspannende Massage?",
+     "a": "Ein fließendes Öl mit sanftem Duft, etwa Rosenöl, gleitet gut und pflegt die Haut. Straffende Öle passen besser zu kräftigen Massagen an Beinen und Bauch."
+    }
+   ]
+  }
+ },
+ "barberia": {
+  "es": {
+   "titulo": "Barbería en casa: cortapelos, afeitadoras y barba | Babyloon",
+   "desc": "Productos de barbería elegidos por barberos: cortapelos profesionales recargables, afeitadoras rotativas y cuidado de la barba, con envío a domicilio.",
+   "intro": [
+    "Nuestros barberos han elegido herramientas para mantener el corte y la barba entre visita y visita: cortapelos profesionales recargables por USB, afeitadoras rotativas para uso en seco y en húmedo y cuidados para la barba.",
+    "Limpia y lubrica las cuchillas después de cada uso y cámbialas cuando pierdan filo: así el corte será más preciso y la piel se irritará menos."
+   ],
+   "faq": [
+    {
+     "q": "¿Afeitadora en seco o en húmedo?",
+     "a": "En húmedo, con espuma o gel, el afeitado es más apurado y suave para pieles sensibles; en seco es más rápido. Nuestras afeitadoras rotativas permiten las dos opciones."
+    },
+    {
+     "q": "¿Cada cuánto se cambian las cuchillas del cortapelos?",
+     "a": "Depende del uso; cuando notes que tiran del pelo o cortan peor, es momento de afilarlas o cambiarlas. Límpialas y lubrícalas siempre después de usarlas."
+    }
+   ]
+  },
+  "en": {
+   "titulo": "Barber at home: clippers, shavers & beard | Babyloon",
+   "desc": "Barber products chosen by barbers: rechargeable professional clippers, rotary shavers and beard care, delivered to your door.",
+   "intro": [
+    "Our barbers have chosen tools to keep your cut and beard sharp between visits: USB-rechargeable professional clippers, wet and dry rotary shavers and beard care.",
+    "Clean and oil the blades after each use and replace them when they get dull: the cut will be more precise and your skin less irritated."
+   ],
+   "faq": [
+    {
+     "q": "Wet or dry shaving?",
+     "a": "Wet shaving with foam or gel gives a closer, gentler shave for sensitive skin; dry shaving is quicker. Our rotary shavers do both."
+    },
+    {
+     "q": "How often should clipper blades be replaced?",
+     "a": "It depends on use; when they start pulling hair or cutting less cleanly, sharpen or replace them. Always clean and oil them after use."
+    }
+   ]
+  },
+  "fr": {
+   "titulo": "Barbier à la maison : tondeuses, rasoirs et barbe | Babyloon",
+   "desc": "Produits de barbier choisis par des barbiers : tondeuses professionnelles rechargeables, rasoirs rotatifs et soin de la barbe, livrés chez vous.",
+   "intro": [
+    "Nos barbiers ont choisi des outils pour entretenir la coupe et la barbe entre deux rendez-vous : tondeuses professionnelles rechargeables par USB, rasoirs rotatifs à sec et sous l'eau et soins pour la barbe.",
+    "Nettoyez et lubrifiez les lames après chaque utilisation et remplacez-les quand elles s'émoussent : la coupe sera plus précise et la peau moins irritée."
+   ],
+   "faq": [
+    {
+     "q": "Rasage à sec ou humide ?",
+     "a": "Le rasage humide, avec mousse ou gel, est plus précis et plus doux pour les peaux sensibles ; le rasage à sec est plus rapide. Nos rasoirs rotatifs permettent les deux."
+    },
+    {
+     "q": "Quand changer les lames de la tondeuse ?",
+     "a": "Cela dépend de l'usage : quand elles tirent les poils ou coupent moins bien, il faut les affûter ou les remplacer. Nettoyez-les et lubrifiez-les toujours après usage."
+    }
+   ]
+  },
+  "de": {
+   "titulo": "Barber zu Hause: Haarschneider & Rasierer | Babyloon",
+   "desc": "Barber-Produkte, ausgewählt von Barbieren: aufladbare Profi-Haarschneider, Rotationsrasierer und Bartpflege, nach Hause geliefert.",
+   "intro": [
+    "Unsere Barbiere haben Werkzeuge ausgewählt, mit denen Schnitt und Bart zwischen zwei Terminen in Form bleiben: per USB aufladbare Profi-Haarschneider, Rotationsrasierer für Nass- und Trockenrasur und Bartpflege.",
+    "Reinige und öle die Klingen nach jedem Gebrauch und tausche sie aus, wenn sie stumpf werden: So wird der Schnitt präziser und die Haut weniger gereizt."
+   ],
+   "faq": [
+    {
+     "q": "Nass- oder Trockenrasur?",
+     "a": "Die Nassrasur mit Schaum oder Gel ist gründlicher und sanfter zu empfindlicher Haut, die Trockenrasur geht schneller. Unsere Rotationsrasierer können beides."
+    },
+    {
+     "q": "Wie oft wechselt man die Klingen des Haarschneiders?",
+     "a": "Je nach Gebrauch: Wenn sie an den Haaren ziehen oder schlechter schneiden, solltest du sie schärfen oder ersetzen. Nach jedem Gebrauch reinigen und ölen."
+    }
+   ]
+  }
+ }
+}
