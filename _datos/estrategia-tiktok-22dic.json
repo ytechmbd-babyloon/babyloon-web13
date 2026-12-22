@@ -1,0 +1,216 @@
+{
+ "resumen": "Cuenta @babyloon.app (tiktok.com/@babyloon.app), creada y todavía sin conectar al laboratorio. TikTok es el canal de descubrimiento: vídeos cortos que llegan a gente que aún no sigue a Babyloon. Cada vídeo lleva a la Boutique, a reservar o a Trabaja con Babyloon desde el enlace de la biografía (babyloon.app/enlaces.html con utm_source=tiktok).\n\nIdioma: inglés en los textos en pantalla mínimos y en la descripción, como el resto de redes globales; subtítulos automáticos de TikTok activados.\n\nFormatos y ritmo: 5 vídeos a la semana a las 20:00 (Madrid). Cuatro son los mismos vídeos que los Shorts de YouTube y los reels de Instagram, con un sonido en tendencia de la biblioteca comercial de TikTok; el quinto, los viernes, es propio de TikTok (POV, preguntas de seguidores, unboxing, un día con una profesional).\n\nGancho: los 2 primeros segundos enseñan el resultado final; después, el paso a paso. Duración 15–35 s.\n\nPerfil: cuenta de empresa, foto con el ∞, biografía «Luxury beauty at your door ✦ Shop & book ⬇» y enlace a babyloon.app/enlaces.html.\n\nComunidad: responder comentarios con vídeo cuando la pregunta sirva a muchos (función «responder con vídeo»).\n\nFlujo: la pieza se prepara en el laboratorio (recorte 9:16, descripción, hashtags) → Andrés o Diana aprueban → se publica → a los 7 días se revisan visualizaciones, perfil visitado y clics.\n\nEl píxel de TikTok ya está en la web (solo con «Publicidad» aceptada). TikTok Ads y TikTok Shop quedan para más adelante, cuando haya vídeos que funcionen y se decida el presupuesto.",
+ "propuesta_valor": "Resultados de belleza de verdad en 30 segundos, hechos por profesionales, con el producto o la profesional a un toque.",
+ "publicos": [
+  {
+   "nombre": "Jóvenes de 18 a 34 años en Europa y EE. UU.",
+   "descripcion": "Buscan trucos rápidos de maquillaje, uñas y pelo y descubren productos en TikTok.",
+   "mensaje": "Pro beauty tricks in 30 seconds."
+  },
+  {
+   "nombre": "Profesionales de la belleza",
+   "descripcion": "Maquilladoras, manicuristas y barberos que publican su trabajo en TikTok.",
+   "mensaje": "Work with Babyloon: clients at home, payment held until the service."
+  },
+  {
+   "nombre": "Creadoras de contenido",
+   "descripcion": "Cuentas de belleza que pueden recomendar productos.",
+   "mensaje": "Earn a commission recommending Babyloon Boutique products."
+  }
+ ],
+ "mensajes": [
+  "Pro beauty tricks in 30 seconds.",
+  "Shop what the pros use in the Babyloon Boutique.",
+  "Are you a beauty professional? Work with Babyloon."
+ ],
+ "canales": [
+  {
+   "canal": "tiktok",
+   "papel": "Vídeos compartidos con YouTube Shorts e Instagram: descubrimiento",
+   "frecuencia": "4 por semana, 20:00"
+  },
+  {
+   "canal": "tiktok",
+   "papel": "Vídeo propio de TikTok (POV, preguntas, unboxing, un día con una profesional)",
+   "frecuencia": "1 por semana, viernes 20:00"
+  }
+ ],
+ "calendario": [
+  {
+   "fecha": "2026-12-28",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · New Year's Eve gold eyes in 30 seconds · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Paleta de sombras chocolate"
+  },
+  {
+   "fecha": "2026-12-29",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · Glossy party lips that last all night · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Set de 8 minilabiales mate"
+  },
+  {
+   "fecha": "2026-12-31",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · 5-minute party hair with a 5-in-1 styler · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Secador multifunción 5 en 1"
+  },
+  {
+   "fecha": "2027-01-01",
+   "accion": "Propio de TikTok · POV: your makeup artist comes to your hotel · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Enlace a reservar"
+  },
+  {
+   "fecha": "2027-01-02",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · Gel nails at home: the right UV/LED lamp · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Lámpara de uñas UV/LED"
+  },
+  {
+   "fecha": "2027-01-04",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · Microblading-effect brows without a needle · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Lápiz de cejas efecto microblading"
+  },
+  {
+   "fecha": "2027-01-05",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · Heated lash curler: before and after · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Rizador de pestañas eléctrico"
+  },
+  {
+   "fecha": "2027-01-07",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · Glue-free magnetic lashes in 20 seconds · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Pestañas magnéticas"
+  },
+  {
+   "fecha": "2027-01-08",
+   "accion": "Propio de TikTok · Unboxing a Babyloon Boutique order · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Pedido real de la Boutique (tras la compra de prueba)"
+  },
+  {
+   "fecha": "2027-01-09",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · Hydrating hair mask for dry winter hair · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Mascarilla reparadora"
+  },
+  {
+   "fecha": "2027-01-11",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · Gua sha with EMS: how to use it · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Gua sha facial y de cuello EMS"
+  },
+  {
+   "fecha": "2027-01-12",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · French manicure with stickers · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Pegatinas de manicura francesa"
+  },
+  {
+   "fecha": "2027-01-14",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · Fade at home with a cordless clipper · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Cortapelo profesional USB"
+  },
+  {
+   "fecha": "2027-01-15",
+   "accion": "Propio de TikTok · Answering your questions: how Babyloon works · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Enlace a cómo funciona"
+  },
+  {
+   "fecha": "2027-01-16",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · 6 travel perfumes: which one are you? · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Set de 6 perfumes de viaje"
+  },
+  {
+   "fecha": "2027-01-18",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · Bridal glow: prep the skin the night before · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Mascarillas calmantes"
+  },
+  {
+   "fecha": "2027-01-19",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · One brush set, five looks · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Set de 25 brochas"
+  },
+  {
+   "fecha": "2027-01-21",
+   "accion": "Vídeo (el mismo que el Short de YouTube, con sonido en tendencia de la biblioteca comercial) · Hot stone massage at home, safely · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Kit profesional de piedras calientes"
+  },
+  {
+   "fecha": "2027-01-22",
+   "accion": "Propio de TikTok · A day in the life of a Babyloon nail artist · 20:00 (Madrid)",
+   "canal": "tiktok",
+   "pieza": "Enlace a Trabaja con Babyloon"
+  }
+ ],
+ "presupuesto": {
+  "total_eur": 0,
+  "reparto": [],
+  "nota": "Orgánico. TikTok Ads y TikTok Shop, más adelante y con presupuesto decidido con Andrés."
+ },
+ "kpis": [
+  {
+   "nombre": "Seguidores",
+   "metrica": "seguidores",
+   "valor_actual": "0",
+   "objetivo": "+1.000 en 4 semanas",
+   "como_se_mide": "Laboratorio → Redes (TikTok), cuando se conecte"
+  },
+  {
+   "nombre": "Visualizaciones medias por vídeo",
+   "metrica": "visualizaciones",
+   "valor_actual": "0",
+   "objetivo": "A fijar tras la semana 1",
+   "como_se_mide": "TikTok Studio"
+  },
+  {
+   "nombre": "Clics a la web",
+   "metrica": "clics_web",
+   "valor_actual": "0",
+   "objetivo": "A fijar tras la semana 2",
+   "como_se_mide": "utm_source=tiktok en el laboratorio"
+  },
+  {
+   "nombre": "Candidaturas de profesionales desde TikTok",
+   "metrica": "registros",
+   "valor_actual": "0",
+   "objetivo": "A fijar tras 2 semanas",
+   "como_se_mide": "utm_source=tiktok en las candidaturas"
+  }
+ ],
+ "experimentos_propuestos": [
+  {
+   "pregunta": "¿Retiene más el vídeo que empieza por el resultado o el que empieza por el «antes»?",
+   "enfoques": [
+    "Resultado en el segundo 1",
+    "Antes y transformación"
+   ],
+   "metrica": "visitas"
+  }
+ ],
+ "riesgos": [
+  "Solo sonidos de la biblioteca comercial de TikTok (cuenta de empresa): los sonidos de tendencia con derechos no se pueden usar en cuentas de marca.",
+  "Sin promesas de salud ni retoques que exageren el resultado.",
+  "Autorización escrita de cada persona que sale en un vídeo.",
+  "Si una creadora muestra productos con comisión de afiliada, debe activar «Contenido de marca».",
+  "No decir precios en el vídeo: cambian por país."
+ ],
+ "supuestos": [
+  {
+   "texto": "La cuenta hay que conectarla en Laboratorio → Ajustes → Redes para ver sus cifras en el panel.",
+   "origen": "dato_babyloon"
+  },
+  {
+   "texto": "El vídeo de unboxing necesita un pedido real de la Boutique; se graba tras la compra de prueba.",
+   "origen": "dato_babyloon"
+  }
+ ]
+}
