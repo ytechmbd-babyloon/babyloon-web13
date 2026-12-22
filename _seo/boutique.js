@@ -185,7 +185,7 @@ export const rutaProducto = (p) => `/boutique/p/${slug(p.name)}-${String(p.id).s
 function descripcionRica(p, l, catN, t, dMin = p.shipping_days_min, dMax = p.shipping_days_max) {
   const d = descripcion(p, l);
   if (d.length >= 120) return d;
-  const partes = [nombre(p, l), [p.brand || t.sel, catN].filter(Boolean).join(' · ')];
+  const partes = [nombre(p, l), [marcaReal(p) || t.sel, catN].filter(Boolean).join(' · ')];
   if (dMin && dMax) partes.push(t.envio.replace('{a}', dMin).replace('{b}', dMax));
   partes.push(t.iva);
   const extra = partes.filter(Boolean).join('. ').replace(/\.\./g, '.');
@@ -238,6 +238,9 @@ function limpiarTitulo(f, l) {
 }
 function nombre(p, l) {
   if (p['name_' + l]) return p['name_' + l];
+  // 22-dic · En español el nombre es «name» (el mismo que enseña la tienda). Antes se sacaba de
+  // la primera frase de la descripción y en el feed salían títulos distintos y sin sentido.
+  if (l === 'es' && p.name) return p.name;
   const d = quitarHtml(p['description_' + l] || '');
   if (d && l !== 'en') {
     let f = d.split(/[.,;:!?。、，；]/)[0].trim();
@@ -247,6 +250,9 @@ function nombre(p, l) {
   }
   return p.name;
 }
+/* 22-dic · Solo la marca real del producto. Si no la tenemos (o es nuestra etiqueta de
+   selección), el feed y los datos estructurados no dicen marca: no fabricamos esos productos. */
+const marcaReal = (p) => { const b = String(p.brand || '').trim(); return b && !/^babyloon\s+selec/i.test(b) ? b : null; };
 const corta = (s, n) => (s.length > n ? s.slice(0, s.lastIndexOf(' ', n - 1) > n * 0.6 ? s.lastIndexOf(' ', n - 1) : n - 1).trim() + '…' : s);
 const imagenes = (p) => [p.image_url, ...(Array.isArray(p.images) ? p.images : [])].filter((x, i, a) => x && /^https:\/\//.test(x) && a.indexOf(x) === i).slice(0, 10);
 const vendeEn = (p, pais) => Array.isArray(p.paises_de_venta) && p.paises_de_venta.includes(pais);
@@ -406,7 +412,7 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
     const textoIva = imp ? (await avisoImp(ctx, clavePublica, lang)) || t.iva : t.iva;
     const catN = nombreCategoria(cats, p.category, lang);
     const catR = `/boutique/c/${slugCategoria(cats, p.category)}`;
-    const marca = p.brand || t.sel;
+    const marca = marcaReal(p) || t.sel;
     const comprar = `/boutique?p=${p.id}${lang === 'es' ? '' : '&lang=' + lang}`;
     const canon = BASE + buena + idq;
     const rel = ps.filter((x) => x.category === p.category && x.id !== p.id && seEnsenaEn(x, pais, oc)).slice(0, 8);
@@ -431,7 +437,7 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
       { '@type': 'Product', name: n, description: corta(dRica, 4900), image: imgs, sku: p.sku || String(p.id).slice(0, 8),
         // 22-dic · sin «category»: Google lo da por no válido con un nombre libre («Facial»);
         // la categoría ya va en las migas (BreadcrumbList).
-        brand: { '@type': 'Brand', name: marca }, url: canon,
+        ...(marcaReal(p) ? { brand: { '@type': 'Brand', name: marcaReal(p) } } : {}), url: canon,
         // 15-dic · sin IVA (importación a cargo de la clienta): sin oferta en los datos estructurados,
         // que en la UE piden el precio con IVA.
         offers: v == null || imp ? undefined : { '@type': 'Offer', url: canon, priceCurrency: moneda, price: v.toFixed(2),
@@ -635,7 +641,7 @@ async function feed(ctx, k, pais, canal) {
       + `<g:description>${xmlEsc(corta(descripcionRica(p, lang, nombreCategoria(cats, p.category, lang), tx(lang), envioDe.get(p.id)?.dias_min ?? p.shipping_days_min, envioDe.get(p.id)?.dias_max ?? p.shipping_days_max), 4900))}</g:description><g:link>${xmlEsc(link)}</g:link>`
       + `<g:image_link>${xmlEsc(imgs[0])}</g:image_link>${imgs.slice(1).map((i) => `<g:additional_image_link>${xmlEsc(i)}</g:additional_image_link>`).join('')}`
       + `<g:availability>${p.in_stock === false ? 'out_of_stock' : 'in_stock'}</g:availability>${precio}`
-      + `<g:brand>${xmlEsc(p.brand || 'Babyloon Selection')}</g:brand><g:condition>new</g:condition><g:identifier_exists>no</g:identifier_exists>`
+      + (marcaReal(p) ? `<g:brand>${xmlEsc(marcaReal(p))}</g:brand>` : '') + `<g:condition>new</g:condition><g:identifier_exists>no</g:identifier_exists>`
       + `<g:google_product_category>469</g:google_product_category><g:product_type>${xmlEsc(nombreCategoria(cats, p.category, lang))}</g:product_type>`
       + etiquetas + envioXml(envioDe.get(p.id), pais, moneda) + '</item>');
   }
