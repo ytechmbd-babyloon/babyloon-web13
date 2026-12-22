@@ -259,6 +259,19 @@ function elegirPais(url, request) {
 }
 
 /* ── Página común (cabecera, estilos de la casa) ──────────────────────── */
+/* 22-dic-2026 · El pie, en el idioma de la página (antes siempre en español). Las páginas
+   enlazadas se traducen solas con ?lang=. */
+const PIE = {
+  es: ['Privacidad', 'Envíos y devoluciones', 'Contacto'], en: ['Privacy', 'Shipping &amp; returns', 'Contact'],
+  fr: ['Confidentialité', 'Livraison et retours', 'Contact'], de: ['Datenschutz', 'Versand &amp; Rückgabe', 'Kontakt'],
+  pt: ['Privacidade', 'Envios e devoluções', 'Contacto'], it: ['Privacy', 'Spedizioni e resi', 'Contatti'],
+  nl: ['Privacy', 'Verzending en retour', 'Contact'], pl: ['Prywatność', 'Wysyłka i zwroty', 'Kontakt'],
+  sv: ['Integritet', 'Frakt och returer', 'Kontakt'],
+};
+function pie(lang) {
+  const p = PIE[lang] || PIE.en, q = lang === 'es' ? '' : '?lang=' + lang;
+  return `<a href="/privacidad.html${q}">${p[0]}</a> · <a href="/envios-y-devoluciones.html${q}">${p[1]}</a> · <a href="/contacto.html${q}">${p[2]}</a>`;
+}
 function pagina({ lang, titulo, desc, canonica, alternas, img, cuerpo, ld, tipoOg = 'website', extraHead = '' }) {
   const dir = lang === 'ar' ? ' dir="rtl"' : '';
   return `<!DOCTYPE html>
@@ -316,7 +329,7 @@ ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\
 <header><a class="logo" href="/${lang === 'es' ? '' : '?lang=' + lang}">Babyl<b>∞</b>n</a>
 <nav class="nav"><a href="/boutique${lang === 'es' ? '' : '?lang=' + lang}">${esc(tx(lang).boutique)}</a></nav></header>
 ${cuerpo}
-<footer>© Babyloon · <a href="/privacidad.html">Privacidad</a> · <a href="/envios-y-devoluciones.html">Envíos y devoluciones</a> · <a href="/contacto.html">Contacto</a></footer>
+<footer>© Babyloon · ${pie(lang)}</footer>
 </div>
 </body>
 </html>`;
