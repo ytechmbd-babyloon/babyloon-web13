@@ -30,6 +30,15 @@ let SUPABASE = 'https://qphatjblvojnfyghwmjy.supabase.co';
 export const fijarFuente = (u) => { if (u) SUPABASE = u; };
 const BASE = 'https://babyloon.app';
 const CACHE_SEG = 1800;
+/* 22-dic-2026 · Menos tráfico de Supabase (plan gratuito: 5 GB al mes). La caché de
+   Cloudflare es por centro de datos: Google, Meta y Pinterest entran desde decenas de
+   ciudades y cada una volvía a descargar el catálogo entero (~1,5 MB) cada 30 minutos.
+   Ahora, detrás de esa caché, una copia GLOBAL en Cloudflare KV (enlace DATOS en
+   wrangler.toml): Supabase se consulta una vez cada KV_SEG para todo el mundo. Si
+   Supabase no contesta, se sirve la última copia. Sin el enlace DATOS, todo como antes. */
+const KV_SEG = 7200;
+let KV = null;
+export const fijarKV = (b) => { KV = b && typeof b.getWithMetadata === 'function' ? b : null; };
 
 /* Países donde se vende y su moneda (paises_de_venta en la base). */
 export const PAISES = {
@@ -73,15 +82,28 @@ async function leer(ctx, clave, ruta, publica) {
   const cache = caches.default;
   const k = `${BASE}/__boutique/${clave}`;
   try { const g = await cache.match(k); if (g) return await g.json(); } catch (_) { /* sin caché */ }
+  const aLaCache = (j) => ctx.waitUntil(cache.put(k, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${CACHE_SEG}` } })));
+  // 22-dic · La copia global (KV): si es reciente, no se pregunta a Supabase.
+  let viejo = null;
+  if (KV) {
+    try {
+      const { value, metadata } = await KV.getWithMetadata(clave, 'json');
+      if (value != null) {
+        if (metadata && Date.now() - Number(metadata.t || 0) < KV_SEG * 1000) { aLaCache(value); return value; }
+        viejo = value;
+      }
+    } catch (_) { /* sin KV: como antes */ }
+  }
   const ctrl = new AbortController();
   const t = setTimeout(() => ctrl.abort(), 4000);
   try {
     const r = await fetch(`${SUPABASE}${ruta}`, { signal: ctrl.signal, headers: { apikey: publica, Authorization: `Bearer ${publica}`, Accept: 'application/json' } });
-    if (!r.ok) return null;
+    if (!r.ok) return viejo;
     const j = await r.json();
-    ctx.waitUntil(cache.put(k, new Response(JSON.stringify(j), { headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${CACHE_SEG}` } })));
+    aLaCache(j);
+    if (KV) ctx.waitUntil(KV.put(clave, JSON.stringify(j), { metadata: { t: Date.now() } }).catch(() => {}));
     return j;
-  } catch (_) { return null; } finally { clearTimeout(t); }
+  } catch (_) { return viejo; } finally { clearTimeout(t); }
 }
 const productos = (ctx, k) => leer(ctx, 'productos.json',
   `/rest/v1/boutique_products?select=${COLS}&is_active=eq.true&image_url=not.is.null&order=is_luxury.desc.nullslast,is_featured.desc.nullslast,rank.asc.nullslast`, k);
