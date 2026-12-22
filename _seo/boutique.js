@@ -407,12 +407,16 @@ export async function boutique(request, url, ctx, clavePublica, idiomasWeb) {
     const dRica = descripcionRica(p, lang, catN, t, dMin, dMax);
     const ld = { '@context': 'https://schema.org', '@graph': [
       { '@type': 'Product', name: n, description: corta(dRica, 4900), image: imgs, sku: p.sku || String(p.id).slice(0, 8),
-        brand: { '@type': 'Brand', name: marca }, category: catN, url: canon,
+        // 22-dic · sin «category»: Google lo da por no válido con un nombre libre («Facial»);
+        // la categoría ya va en las migas (BreadcrumbList).
+        brand: { '@type': 'Brand', name: marca }, url: canon,
         // 15-dic · sin IVA (importación a cargo de la clienta): sin oferta en los datos estructurados,
         // que en la UE piden el precio con IVA.
         offers: v == null || imp ? undefined : { '@type': 'Offer', url: canon, priceCurrency: moneda, price: v.toFixed(2),
           availability: enStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
           itemCondition: 'https://schema.org/NewCondition', seller: { '@type': 'Organization', '@id': BASE + '/#organization', name: 'Babyloon', url: BASE },
+          // 22-dic · validFrom: Google lo pide en la oferta (Fichas de comerciantes).
+          validFrom: new Date().toISOString().slice(0, 10),
           priceValidUntil: new Date(Date.now() + 30 * 864e5).toISOString().slice(0, 10),
           ...(envioLd ? { shippingDetails: envioLd } : {}), hasMerchantReturnPolicy: devolucionLd } },
       { '@type': 'BreadcrumbList', itemListElement: [
