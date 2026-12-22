@@ -1,0 +1,188 @@
+{
+ "resumen": "Página «Babyloon · Luxury Beauty» (facebook.com/profile.php?id=61596934667153), conectada al laboratorio y a la cuenta publicitaria de Meta.\n\nPapel de Facebook: no duplicar trabajo. Los reels y carruseles de Instagram se publican también aquí automáticamente desde Meta Business Suite. Lo propio de Facebook es: (1) la tienda de Facebook con el mismo catálogo de Meta; (2) el botón «Reservar»; (3) la captación de profesionales en grupos de maquilladoras, peluqueras, barberos y manicuristas, que en Facebook son muy activos; (4) un público algo mayor (30–55) que compra regalos y tarjetas regalo.\n\nIdioma: inglés en la página, como el resto de redes globales; en los grupos, el idioma del grupo (español en España, inglés en Reino Unido).\n\nRitmo: lo compartido de Instagram (7 por semana) + 2 publicaciones propias a la semana + mensajes en grupos de profesionales una vez por semana.\n\nGrupos: entrar como la página Babyloon cuando el grupo lo permita; leer las normas y no publicar donde se prohíban anuncios; un mensaje útil y honesto (qué es Babyloon, cómo se cobra, que el pago queda retenido hasta el servicio) y el enlace a Trabaja con Babyloon con utm_campaign=captacion_pro.\n\nPublicidad: los 5 €/día de Meta del plan de Instagram se sirven en Instagram y Facebook a la vez; no es presupuesto aparte.\n\nComunidad: mensajes de Messenger respondidos en menos de 24 h; las preguntas de servicios se derivan a reservar o a JESS.",
+ "propuesta_valor": "La belleza de lujo a domicilio y la Boutique de Babyloon, con reserva y compra directas desde la página; y para las profesionales, una forma segura de conseguir clientas.",
+ "publicos": [
+  {
+   "nombre": "Clientas de 30 a 55 años",
+   "descripcion": "Usan más Facebook que Instagram; compran regalos y reservan para eventos.",
+   "mensaje": "Luxury beauty at your door, and the perfect gift card."
+  },
+  {
+   "nombre": "Profesionales de la belleza en grupos de Facebook",
+   "descripcion": "Maquilladoras, peluqueras, barberos y manicuristas que buscan clientas.",
+   "mensaje": "Trabaja con Babyloon: clientas a domicilio y el pago retenido hasta el servicio."
+  },
+  {
+   "nombre": "Novias",
+   "descripcion": "Preparan la boda y buscan profesionales de confianza.",
+   "mensaje": "Bridal beauty at home or at your destination."
+  }
+ ],
+ "mensajes": [
+  "Luxury beauty at your door.",
+  "A Babyloon gift card for every occasion.",
+  "Trabaja con Babyloon: clientas a domicilio, pago protegido."
+ ],
+ "canales": [
+  {
+   "canal": "facebook",
+   "papel": "Reels y carruseles compartidos desde Instagram",
+   "frecuencia": "7 por semana, automático"
+  },
+  {
+   "canal": "facebook",
+   "papel": "Publicaciones propias: regalos, novias, confianza, afiliadas",
+   "frecuencia": "2 por semana"
+  },
+  {
+   "canal": "facebook",
+   "papel": "Grupos de profesionales: captación",
+   "frecuencia": "1 vez por semana"
+  },
+  {
+   "canal": "facebook",
+   "papel": "Tienda de Facebook y botón «Reservar»",
+   "frecuencia": "permanente"
+  }
+ ],
+ "calendario": [
+  {
+   "fecha": "2026-12-28",
+   "accion": "Montaje · activar la tienda de Facebook con el mismo catálogo de Meta que Instagram y poner el botón «Reservar» enlazado a babyloon.app",
+   "canal": "facebook",
+   "pieza": "Página de Facebook"
+  },
+  {
+   "fecha": "2026-12-28",
+   "accion": "Montaje · activar en Meta Business Suite la publicación automática de reels y carruseles de Instagram en Facebook",
+   "canal": "facebook",
+   "pieza": "Meta Business Suite"
+  },
+  {
+   "fecha": "2026-12-30",
+   "accion": "Publicación propia · New Year's Eve: book your makeup at home tonight · enlace a reservar",
+   "canal": "facebook",
+   "pieza": "Enlace a reservar"
+  },
+  {
+   "fecha": "2027-01-02",
+   "accion": "Grupos de profesionales · mensaje de captación en 3 grupos de maquilladoras y peluqueras de España (en español, respetando las normas de cada grupo)",
+   "canal": "facebook",
+   "pieza": "Enlace a Trabaja con Babyloon (utm_campaign=captacion_pro)"
+  },
+  {
+   "fecha": "2027-01-05",
+   "accion": "Publicación propia · Reyes: last-minute Babyloon gift card · enlace a tarjetas regalo",
+   "canal": "facebook",
+   "pieza": "Tarjeta regalo"
+  },
+  {
+   "fecha": "2027-01-07",
+   "accion": "Publicación propia · Pregunta a la comunidad: what beauty service would you book at home?",
+   "canal": "facebook",
+   "pieza": "Encuesta"
+  },
+  {
+   "fecha": "2027-01-09",
+   "accion": "Grupos de profesionales · 3 grupos más (barberos y manicuristas)",
+   "canal": "facebook",
+   "pieza": "Enlace a Trabaja con Babyloon"
+  },
+  {
+   "fecha": "2027-01-12",
+   "accion": "Publicación propia · How your payment is protected with Babyloon",
+   "canal": "facebook",
+   "pieza": "Enlace a cómo funciona"
+  },
+  {
+   "fecha": "2027-01-14",
+   "accion": "Publicación propia · Bridal beauty: book your trial · enlace a novias",
+   "canal": "facebook",
+   "pieza": "Enlace a novias"
+  },
+  {
+   "fecha": "2027-01-16",
+   "accion": "Grupos de profesionales · grupos de Reino Unido (en inglés)",
+   "canal": "facebook",
+   "pieza": "Enlace a Trabaja con Babyloon"
+  },
+  {
+   "fecha": "2027-01-19",
+   "accion": "Publicación propia · Meet a Babyloon pro (con su permiso escrito)",
+   "canal": "facebook",
+   "pieza": "Perfil de una profesional"
+  },
+  {
+   "fecha": "2027-01-21",
+   "accion": "Publicación propia · Earn recommending the Babyloon Boutique · enlace a afiliados",
+   "canal": "facebook",
+   "pieza": "Enlace a Gana con nosotros"
+  },
+  {
+   "fecha": "2027-01-23",
+   "accion": "Grupos de profesionales · seguimiento de respuestas y nuevas candidaturas",
+   "canal": "facebook",
+   "pieza": "Candidaturas"
+  },
+  {
+   "fecha": "2027-01-24",
+   "accion": "Revisión · alcance, clics y candidaturas de Facebook; decidir si seguir con grupos o pasar a anuncios de captación",
+   "canal": "facebook",
+   "pieza": "Laboratorio → Redes"
+  }
+ ],
+ "presupuesto": {
+  "total_eur": 0,
+  "reparto": [],
+  "nota": "Sin presupuesto propio: los anuncios de Meta (5 €/día) están en el plan de Instagram y se sirven también en Facebook."
+ },
+ "kpis": [
+  {
+   "nombre": "Candidaturas de profesionales desde Facebook",
+   "metrica": "registros",
+   "valor_actual": "0",
+   "objetivo": "A fijar tras 2 semanas",
+   "como_se_mide": "utm_source=facebook y utm_campaign=captacion_pro en las candidaturas"
+  },
+  {
+   "nombre": "Clics a la web",
+   "metrica": "clics_web",
+   "valor_actual": "ver Laboratorio → Redes",
+   "objetivo": "A fijar tras la semana 1",
+   "como_se_mide": "utm_source=facebook en el laboratorio"
+  },
+  {
+   "nombre": "Ventas de tarjetas regalo y Boutique desde Facebook",
+   "metrica": "ventas",
+   "valor_actual": "0",
+   "objetivo": "Primeras ventas en 4 semanas",
+   "como_se_mide": "Ventas con utm_source=facebook o desde la tienda de Facebook"
+  }
+ ],
+ "experimentos_propuestos": [
+  {
+   "pregunta": "¿Qué trae más candidaturas de profesionales: los grupos de Facebook o un anuncio de captación?",
+   "enfoques": [
+    "Mensajes en grupos",
+    "Anuncio de captación de Meta"
+   ],
+   "metrica": "registros"
+  }
+ ],
+ "riesgos": [
+  "No publicar en grupos que prohíban anuncios ni repetir el mismo mensaje en muchos grupos el mismo día: Facebook lo marca como spam y puede bloquear la página.",
+  "Sin promesas de ingresos concretos a las profesionales.",
+  "Autorización escrita de cada profesional o clienta que sale en una publicación.",
+  "Sin promesas de salud ni antes y después exagerados."
+ ],
+ "supuestos": [
+  {
+   "texto": "La tienda de Facebook usa el mismo catálogo de Meta Commerce Manager que Instagram; hay que comprobar que está aprobado.",
+   "origen": "fuente_externa"
+  },
+  {
+   "texto": "Algunos grupos solo dejan entrar a perfiles personales, no a páginas; en ese caso publica Andrés o Diana con su perfil.",
+   "origen": "fuente_externa"
+  }
+ ]
+}
