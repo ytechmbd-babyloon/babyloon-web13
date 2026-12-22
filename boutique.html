@@ -316,6 +316,12 @@
      dejan cada columna en su mitad y la tira se desplaza dentro. Y el fondo se oscurece. */
   .pm{background:rgba(6,5,7,.72)}
   .pm-img img#pmImg{flex:1;min-height:0}
+  /* 22-dic-2026 · «Ver más» alarga la descripción y la ficha quedaba cortada sin
+     poder bajar: la fila de la rejilla crecía con el texto y la tarjeta lo recortaba.
+     Ahora la columna de la ficha tiene la altura de la tarjeta y se desplaza dentro. */
+  .pm-body{max-height:calc(88vh - 2px);scrollbar-width:thin;scrollbar-color:rgba(201,169,110,.45) transparent}
+  .pm-body::-webkit-scrollbar{width:6px}
+  .pm-body::-webkit-scrollbar-thumb{background:rgba(201,169,110,.45);border-radius:3px}
   .pm-nav{position:absolute;top:calc(50% - 46px);transform:translateY(-50%);width:38px;height:38px;
     border-radius:50%;border:1px solid rgba(249,245,238,.22);background:rgba(13,11,15,.55);
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);color:var(--cream);cursor:pointer;
@@ -387,7 +393,8 @@
   footer a{color:var(--smoke)}footer a:hover{color:var(--gold)}
 
   @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr);gap:16px}
-    .pm-card{grid-template-columns:minmax(0,1fr);max-height:92vh;overflow-y:auto}}
+    .pm-card{grid-template-columns:minmax(0,1fr);max-height:92vh;overflow-y:auto}
+    .pm-body{max-height:none}}
 
   /* ── El acceso, dentro del menú de móvil ──────────────────────────
      Por debajo del punto de plegado la cabecera esconde el botón de
