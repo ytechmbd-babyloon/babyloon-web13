@@ -1,0 +1,249 @@
+{
+ "resumen": "Cuenta de empresa Babyloon en Pinterest, con babyloon.app verificada y el catálogo «Boutique ES» (feed merchant-es.xml?canal=pinterest, cada 24 h). Pinterest es un buscador visual: la gente busca ideas («bridal makeup», «nail art», «skincare routine») semanas antes de comprar, y los pines siguen trayendo visitas durante meses. Es el canal de tráfico a largo plazo para la Boutique y para reservas de novias.\n\nIdioma: inglés en tableros y pines, como el resto de redes globales; las palabras clave van en el título y la descripción de cada pin y tablero.\n\nTableros (10): Makeup looks, Nail art ideas, Hair & hairstyles, Skincare routine, Bridal beauty, Barber & beard care, Fragrance, Beauty gifts, Beauty tools & brushes, Work with Babyloon.\n\nTipos de pin y ritmo: pines de producto automáticos desde el catálogo (todos los productos que se envían a España); 4 pines de vídeo a la semana, que son los mismos vídeos que los Shorts de YouTube, los reels y los TikTok; 2 pines infográficos a la semana (rutinas, listas, ideas), en formato vertical 1000×1500 sin precio en la imagen. Cada pin enlaza a la página del producto, a la categoría o a reservar, con utm_source=pinterest.\n\nCatálogos de otros países: cuando Pinterest apruebe la tienda (hasta 48 h), se añaden GB (GBP), US (USD), DE y FR (EUR) con sus feeds.\n\nEl Pinterest Tag ya está en la web (solo con «Publicidad» aceptada) y mide visitas a productos, carrito y compras.\n\nFlujo: el pin se prepara en el laboratorio (imagen, título, descripción con palabras clave, tablero y enlace) → Andrés o Diana aprueban → se publica → cada semana se revisan guardados y clics de salida.",
+ "propuesta_valor": "Ideas de belleza que se pueden comprar o reservar: cada pin lleva al producto de la Boutique o a una profesional de Babyloon.",
+ "publicos": [
+  {
+   "nombre": "Personas que planifican",
+   "descripcion": "Mujeres de 25 a 45 años que guardan ideas de maquillaje, uñas, pelo y regalos antes de comprar.",
+   "mensaje": "Save the idea, shop the products the pros use."
+  },
+  {
+   "nombre": "Novias e invitadas",
+   "descripcion": "Preparan la boda con meses de antelación y buscan looks en Pinterest.",
+   "mensaje": "Bridal beauty at home or at your destination."
+  },
+  {
+   "nombre": "Profesionales de la belleza",
+   "descripcion": "Buscan inspiración y herramientas de trabajo.",
+   "mensaje": "Work with Babyloon: clients at home, payment held until the service."
+  }
+ ],
+ "mensajes": [
+  "Beauty ideas you can shop.",
+  "Shop what the pros use in the Babyloon Boutique.",
+  "Bridal beauty at your door."
+ ],
+ "canales": [
+  {
+   "canal": "pinterest",
+   "papel": "Pines de producto desde el catálogo: ventas de la Boutique",
+   "frecuencia": "automático, cada 24 h"
+  },
+  {
+   "canal": "pinterest",
+   "papel": "Pines de vídeo (mismos vídeos que Shorts, reels y TikTok)",
+   "frecuencia": "4 por semana"
+  },
+  {
+   "canal": "pinterest",
+   "papel": "Pines infográficos: búsquedas de ideas y tráfico a largo plazo",
+   "frecuencia": "2 por semana"
+  }
+ ],
+ "calendario": [
+  {
+   "fecha": "2026-12-28",
+   "accion": "Montaje · crear los 10 tableros con título y descripción con palabras clave: Makeup looks, Nail art ideas, Hair & hairstyles, Skincare routine, Bridal beauty, Barber & beard care, Fragrance, Beauty gifts, Beauty tools & brushes, Work with Babyloon",
+   "canal": "pinterest",
+   "pieza": "Tableros de la cuenta"
+  },
+  {
+   "fecha": "2026-12-28",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · New Year's Eve gold eyes in 30 seconds · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Paleta de sombras chocolate"
+  },
+  {
+   "fecha": "2026-12-29",
+   "accion": "Montaje · comprobar que el catálogo «Boutique ES» generó los pines de producto y agruparlos por categoría en la tienda del perfil",
+   "canal": "pinterest",
+   "pieza": "Catálogo Boutique ES"
+  },
+  {
+   "fecha": "2026-12-29",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · Glossy party lips that last all night · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Set de 8 minilabiales mate"
+  },
+  {
+   "fecha": "2026-12-31",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · 5-minute party hair with a 5-in-1 styler · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Secador multifunción 5 en 1"
+  },
+  {
+   "fecha": "2026-12-31",
+   "accion": "Pin infográfico · 5 New Year's Eve looks · enlace a la Boutique",
+   "canal": "pinterest",
+   "pieza": "Pin vertical 1000×1500"
+  },
+  {
+   "fecha": "2027-01-02",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · Gel nails at home: the right UV/LED lamp · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Lámpara de uñas UV/LED"
+  },
+  {
+   "fecha": "2027-01-04",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · Microblading-effect brows without a needle · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Lápiz de cejas efecto microblading"
+  },
+  {
+   "fecha": "2027-01-04",
+   "accion": "Pin infográfico · Skincare routine in 4 steps",
+   "canal": "pinterest",
+   "pieza": "Pin vertical 1000×1500"
+  },
+  {
+   "fecha": "2027-01-05",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · Heated lash curler: before and after · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Rizador de pestañas eléctrico"
+  },
+  {
+   "fecha": "2027-01-07",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · Glue-free magnetic lashes in 20 seconds · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Pestañas magnéticas"
+  },
+  {
+   "fecha": "2027-01-07",
+   "accion": "Pin infográfico · Gel nails at home: kit checklist",
+   "canal": "pinterest",
+   "pieza": "Pin vertical 1000×1500"
+  },
+  {
+   "fecha": "2027-01-09",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · Hydrating hair mask for dry winter hair · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Mascarilla reparadora"
+  },
+  {
+   "fecha": "2027-01-11",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · Gua sha with EMS: how to use it · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Gua sha facial y de cuello EMS"
+  },
+  {
+   "fecha": "2027-01-11",
+   "accion": "Pin infográfico · Brows by face shape",
+   "canal": "pinterest",
+   "pieza": "Pin vertical 1000×1500"
+  },
+  {
+   "fecha": "2027-01-12",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · French manicure with stickers · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Pegatinas de manicura francesa"
+  },
+  {
+   "fecha": "2027-01-14",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · Fade at home with a cordless clipper · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Cortapelo profesional USB"
+  },
+  {
+   "fecha": "2027-01-14",
+   "accion": "Pin infográfico · Bridal beauty timeline: 3 months to go · enlace a novias",
+   "canal": "pinterest",
+   "pieza": "Pin vertical 1000×1500"
+  },
+  {
+   "fecha": "2027-01-16",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · 6 travel perfumes: which one are you? · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Set de 6 perfumes de viaje"
+  },
+  {
+   "fecha": "2027-01-18",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · Bridal glow: prep the skin the night before · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Mascarillas calmantes"
+  },
+  {
+   "fecha": "2027-01-18",
+   "accion": "Pin infográfico · Beauty gifts under 15 €",
+   "canal": "pinterest",
+   "pieza": "Pin vertical 1000×1500"
+  },
+  {
+   "fecha": "2027-01-19",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · One brush set, five looks · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Set de 25 brochas"
+  },
+  {
+   "fecha": "2027-01-21",
+   "accion": "Pin de vídeo (el mismo vídeo que el Short) · Hot stone massage at home, safely · enlace al producto o a reservar",
+   "canal": "pinterest",
+   "pieza": "Kit profesional de piedras calientes"
+  },
+  {
+   "fecha": "2027-01-21",
+   "accion": "Pin infográfico · Become a Babyloon pro · enlace a Trabaja con Babyloon",
+   "canal": "pinterest",
+   "pieza": "Pin vertical 1000×1500"
+  },
+  {
+   "fecha": "2027-01-24",
+   "accion": "Revisión · pines con más guardados y clics; repetir los 3 mejores con otra imagen",
+   "canal": "pinterest",
+   "pieza": "Pin vertical 1000×1500"
+  }
+ ],
+ "presupuesto": {
+  "total_eur": 0,
+  "reparto": [],
+  "nota": "Orgánico. La cuenta publicitaria «Babyloon Boutique» está creada sin método de pago; los anuncios de catálogo se deciden con Andrés cuando haya datos de guardados y clics."
+ },
+ "kpis": [
+  {
+   "nombre": "Clics de salida a la web",
+   "metrica": "clics_web",
+   "valor_actual": "0",
+   "objetivo": "A fijar tras la semana 2",
+   "como_se_mide": "Pinterest Analytics y utm_source=pinterest"
+  },
+  {
+   "nombre": "Guardados",
+   "metrica": "guardados",
+   "valor_actual": "0",
+   "objetivo": "A fijar tras la semana 2",
+   "como_se_mide": "Pinterest Analytics"
+  },
+  {
+   "nombre": "Ventas de la Boutique desde Pinterest",
+   "metrica": "ventas",
+   "valor_actual": "0",
+   "objetivo": "Primeras ventas en 4 semanas",
+   "como_se_mide": "Pinterest Tag (checkout) y utm_source=pinterest"
+  }
+ ],
+ "experimentos_propuestos": [
+  {
+   "pregunta": "¿Qué trae más clics a la Boutique: el pin de vídeo o el pin infográfico?",
+   "enfoques": [
+    "Pin de vídeo",
+    "Pin infográfico"
+   ],
+   "metrica": "clics"
+  }
+ ],
+ "riesgos": [
+  "Sin precio en la imagen: cambia por país; el precio lo pone el pin de producto.",
+  "Sin promesas de salud ni antes y después exagerados.",
+  "Solo imágenes propias o de los proveedores con permiso; nunca repinear fotos ajenas como propias.",
+  "Mientras Diana no tenga IOSS, los catálogos de la UE solo llevan productos que se envían desde la UE (los feeds ya los filtran)."
+ ],
+ "supuestos": [
+  {
+   "texto": "Pinterest revisa la tienda hasta 48 h antes de permitir más catálogos.",
+   "origen": "fuente_externa"
+  },
+  {
+   "texto": "Los pines de producto los crea Pinterest desde el feed; no hay que subirlos a mano.",
+   "origen": "fuente_externa"
+  }
+ ]
+}
