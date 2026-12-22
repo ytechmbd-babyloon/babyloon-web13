@@ -1,0 +1,250 @@
+{
+ "resumen": "Canal @babyloon_official (youtube.com/@babyloon_official). Tres trabajos, por este orden: vender en la Boutique, captar profesionales para Babyloon Pro y dar a conocer la marca en Europa. Cada vídeo sirve al menos a uno y lleva su enlace medido.\n\nIdioma: inglés, como el resto de redes globales, con título, descripción y subtítulos traducidos por nosotros al español, francés y alemán en YouTube Studio. Imágenes sin texto incrustado; estética de la marca (fondo oscuro, luz cálida, detalles dorados); cierre de 2 s con el ∞ y «babyloon.app».\n\nFormatos: 4 Shorts a la semana (20–45 s, 9:16) para descubrimiento y suscriptores; 1 tutorial a la semana (8–15 min, 16:9) para tiempo de visualización y ventas; 1 «Detrás de Babyloon» al mes (3–6 min) para marca y captación de profesionales. Publicación a las 18:00 (Madrid): Shorts lunes, martes, jueves y sábado; tutorial el miércoles.\n\nListas de reproducción: Makeup tutorials · Hair & bridal · Nails at home · Skincare routines · Brows & lashes · Barber at home · Babyloon Boutique favourites · Work with Babyloon.\n\nPlantilla de cada vídeo: título ≤ 60 caracteres con la palabra buscada al principio y «| Babyloon»; descripción con el producto principal y su enlace medido en las 2 primeras líneas, lista de productos usados, enlace para reservar y «Are you a beauty professional? Work with Babyloon» con su enlace; comentario fijado con el producto principal; 8–12 etiquetas; miniatura 1280×720 con el resultado en primer plano, 2–4 palabras en dorado y el ∞; pantalla final con «Suscribirse» y el siguiente vídeo de la lista.\n\nFlujo: se graba según el calendario → se sube al laboratorio → el laboratorio propone título, descripción, etiquetas, traducciones y miniatura → Andrés o Diana aprueban → se publica en YouTube y, recortado, en Instagram, TikTok y Pinterest → a los 7 días se revisan visualizaciones, clics y ventas.\n\nQuién graba: Diana (peinados y maquillaje de novia), profesionales de Babyloon con autorización escrita (uñas, cejas, barbería, masaje) y Shorts de producto solo con manos. Equipo mínimo: móvil 4K, trípode, luz continua cálida (aro o caja de luz), micrófono de solapa inalámbrico y fondo oscuro liso.",
+ "propuesta_valor": "Belleza de lujo a domicilio contada por las profesionales que la hacen: tutoriales que se pueden repetir en casa con los mismos productos de la Boutique Babyloon, y una puerta para que las profesionales trabajen con Babyloon.",
+ "publicos": [
+  {
+   "nombre": "Clientas de belleza en Europa y EE. UU.",
+   "descripcion": "Mujeres de 22 a 45 años que buscan tutoriales de maquillaje, uñas, cejas y piel en inglés, español, francés o alemán.",
+   "mensaje": "Salon results at home, with the products the pros use."
+  },
+  {
+   "nombre": "Novias e invitadas",
+   "descripcion": "Personas que preparan una boda o un evento y buscan looks que duren.",
+   "mensaje": "Bridal beauty that lasts, at home or at your destination."
+  },
+  {
+   "nombre": "Profesionales de la belleza",
+   "descripcion": "Maquilladoras, peluqueras, barberos y manicuristas que quieren más clientas.",
+   "mensaje": "Work with Babyloon: clients at home, payment held until the service."
+  },
+  {
+   "nombre": "Creadoras de contenido",
+   "descripcion": "Personas que recomiendan productos de belleza en sus redes.",
+   "mensaje": "Earn a commission recommending Babyloon Boutique products."
+  }
+ ],
+ "mensajes": [
+  "Luxury beauty at your door.",
+  "Shop what the pros use in the Babyloon Boutique.",
+  "Are you a beauty professional? Work with Babyloon."
+ ],
+ "canales": [
+  {
+   "canal": "youtube",
+   "papel": "Shorts: descubrimiento y suscriptores",
+   "frecuencia": "4 por semana (lunes, martes, jueves y sábado, 18:00)"
+  },
+  {
+   "canal": "youtube",
+   "papel": "Tutoriales: tiempo de visualización y ventas de la Boutique",
+   "frecuencia": "1 por semana (miércoles, 18:00)"
+  },
+  {
+   "canal": "youtube",
+   "papel": "Detrás de Babyloon: marca y captación de profesionales",
+   "frecuencia": "1 al mes"
+  },
+  {
+   "canal": "instagram",
+   "papel": "Reels recortados de los Shorts",
+   "frecuencia": "los mismos días"
+  },
+  {
+   "canal": "tiktok",
+   "papel": "Mismos Shorts",
+   "frecuencia": "los mismos días"
+  },
+  {
+   "canal": "pinterest",
+   "papel": "Pines de vídeo enlazados al producto",
+   "frecuencia": "los mismos días"
+  }
+ ],
+ "calendario": [
+  {
+   "fecha": "2026-12-28",
+   "accion": "Short · New Year's Eve gold eyes in 30 seconds · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Paleta de sombras chocolate"
+  },
+  {
+   "fecha": "2026-12-29",
+   "accion": "Short · Glossy party lips that last all night · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Set de 8 minilabiales mate"
+  },
+  {
+   "fecha": "2026-12-30",
+   "accion": "Tutorial · Full New Year's Eve makeup look, step by step · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Set de 25 brochas, base, colorete en barra"
+  },
+  {
+   "fecha": "2026-12-31",
+   "accion": "Short · 5-minute party hair with a 5-in-1 styler · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Secador multifunción 5 en 1"
+  },
+  {
+   "fecha": "2027-01-02",
+   "accion": "Short · Gel nails at home: the right UV/LED lamp · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Lámpara de uñas UV/LED"
+  },
+  {
+   "fecha": "2027-01-04",
+   "accion": "Short · Microblading-effect brows without a needle · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Lápiz de cejas efecto microblading"
+  },
+  {
+   "fecha": "2027-01-05",
+   "accion": "Short · Heated lash curler: before and after · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Rizador de pestañas eléctrico"
+  },
+  {
+   "fecha": "2027-01-06",
+   "accion": "Tutorial · January skin reset: a 4-step routine · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Aparato facial de luz de 4 colores, sérum de ácido hialurónico"
+  },
+  {
+   "fecha": "2027-01-07",
+   "accion": "Short · Glue-free magnetic lashes in 20 seconds · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Pestañas magnéticas"
+  },
+  {
+   "fecha": "2027-01-09",
+   "accion": "Short · Hydrating hair mask for dry winter hair · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Mascarilla reparadora"
+  },
+  {
+   "fecha": "2027-01-11",
+   "accion": "Short · Gua sha with EMS: how to use it · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Gua sha facial y de cuello EMS"
+  },
+  {
+   "fecha": "2027-01-12",
+   "accion": "Short · French manicure with stickers · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Pegatinas de manicura francesa"
+  },
+  {
+   "fecha": "2027-01-13",
+   "accion": "Tutorial · Salon gel manicure at home, start to finish · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Lámpara UV/LED 280 W, gel, aceite de cutículas"
+  },
+  {
+   "fecha": "2027-01-14",
+   "accion": "Short · Fade at home with a cordless clipper · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Cortapelo profesional USB"
+  },
+  {
+   "fecha": "2027-01-16",
+   "accion": "Short · 6 travel perfumes: which one are you? · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Set de 6 perfumes de viaje"
+  },
+  {
+   "fecha": "2027-01-18",
+   "accion": "Short · Bridal glow: prep the skin the night before · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Mascarillas calmantes"
+  },
+  {
+   "fecha": "2027-01-19",
+   "accion": "Short · One brush set, five looks · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Set de 25 brochas"
+  },
+  {
+   "fecha": "2027-01-20",
+   "accion": "Tutorial · Bridal makeup that lasts 12 hours · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Base cushion, máscara resistente al agua"
+  },
+  {
+   "fecha": "2027-01-21",
+   "accion": "Short · Hot stone massage at home, safely · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Kit profesional de piedras calientes"
+  },
+  {
+   "fecha": "2027-01-23",
+   "accion": "Detrás de Babyloon · A day with a Babyloon makeup artist · 18:00 (Madrid)",
+   "canal": "youtube",
+   "pieza": "Sin producto: enlace a Trabaja con Babyloon"
+  }
+ ],
+ "presupuesto": {
+  "total_eur": 0,
+  "reparto": [],
+  "nota": "Contenido orgánico. Sin anuncios hasta tener 8–10 vídeos y decidir con Andrés presupuesto y objetivo (Google Ads y Merchant Center vinculados entonces). Equipo de grabación pendiente de decidir."
+ },
+ "kpis": [
+  {
+   "nombre": "Vídeos publicados",
+   "metrica": "publicaciones",
+   "valor_actual": "0",
+   "objetivo": "24 en 8 semanas",
+   "como_se_mide": "YouTube Studio → Contenido"
+  },
+  {
+   "nombre": "Suscriptores",
+   "metrica": "seguidores",
+   "valor_actual": "0",
+   "objetivo": "1.000 en 8 semanas",
+   "como_se_mide": "Laboratorio → Redes (YouTube) y YouTube Studio"
+  },
+  {
+   "nombre": "Ventas de la Boutique desde YouTube",
+   "metrica": "ventas",
+   "valor_actual": "0",
+   "objetivo": "Primeras ventas atribuidas en 8 semanas",
+   "como_se_mide": "utm_source=youtube en las ventas del laboratorio"
+  },
+  {
+   "nombre": "Candidaturas de profesionales desde YouTube",
+   "metrica": "registros",
+   "valor_actual": "0",
+   "objetivo": "A fijar tras 4 semanas",
+   "como_se_mide": "utm_campaign=captacion_pro en las candidaturas"
+  }
+ ],
+ "experimentos_propuestos": [
+  {
+   "pregunta": "¿Venden más los Shorts de producto con manos o los de antes y después con modelo?",
+   "enfoques": [
+    "Solo manos y producto",
+    "Antes y después con modelo"
+   ],
+   "metrica": "visitas"
+  }
+ ],
+ "riesgos": [
+  "Sin promesas de salud: nada de «elimina el acné», «quita manchas» o «rejuvenece»; sí «hidrata», «unifica el aspecto del tono», «deja la piel suave».",
+  "Aparatos con calor, luz o corriente (lámparas UV/LED, piedras calientes, gua sha EMS, rizador eléctrico): decir en pantalla que hay que seguir las instrucciones del fabricante.",
+  "Música solo de la Biblioteca de audio de YouTube.",
+  "Autorización escrita de cada persona que sale en un vídeo, guardada antes de publicar.",
+  "No usar logos ni anuncios de otras marcas.",
+  "Si una profesional muestra productos con comisión de afiliada, marcar «Contiene promoción pagada» en YouTube Studio.",
+  "No decir precios en el vídeo: cambian por país.",
+  "Antes de grabar, comprobar en el panel que el producto sigue activo y se vende en los países del vídeo."
+ ],
+ "supuestos": [
+  {
+   "texto": "Programa de Socios de YouTube y YouTube Shopping: 1.000 suscriptores y 10 millones de visualizaciones de Shorts en 90 días (o 4.000 horas de visualización en 12 meses).",
+   "origen": "fuente_externa"
+  },
+  {
+   "texto": "Pendiente de decidir si las profesionales que graban cobran por vídeo, en puntos Babyloon o con comisión de afiliada.",
+   "origen": "juicio"
+  }
+ ]
+}
