@@ -303,14 +303,18 @@
   .pm.open{display:flex}
   .pm-card{width:100%;max-width:860px;max-height:88vh;overflow:hidden;
     background:linear-gradient(160deg,var(--plum),var(--ink));border:1px solid var(--line);
-    border-radius:8px;display:grid;grid-template-columns:1fr 1fr;
+    border-radius:8px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
     box-shadow:0 40px 90px -30px rgba(0,0,0,.85)}
   .pm-img{background:var(--ink);position:relative}
   .pm-img img{width:100%;height:100%;object-fit:cover;min-height:340px}
   /* Galería: 434 de los 469 productos traen entre 2 y 18 fotos en
      `images`, y la ficha enseñaba una. Un producto con una sola foto
      no se vende. */
-  .pm-img{display:flex;flex-direction:column}
+  .pm-img{display:flex;flex-direction:column;min-width:0}
+  /* 22-dic-2026 · Con muchas fotos, la tira de miniaturas (que no encoge) ensanchaba
+     la columna de la foto hasta tapar la ficha entera. minmax(0,1fr) y min-width:0
+     dejan cada columna en su mitad y la tira se desplaza dentro. Y el fondo se oscurece. */
+  .pm{background:rgba(6,5,7,.72)}
   .pm-img img#pmImg{flex:1;min-height:0}
   .pm-nav{position:absolute;top:calc(50% - 46px);transform:translateY(-50%);width:38px;height:38px;
     border-radius:50%;border:1px solid rgba(249,245,238,.22);background:rgba(13,11,15,.55);
@@ -383,7 +387,7 @@
   footer a{color:var(--smoke)}footer a:hover{color:var(--gold)}
 
   @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr);gap:16px}
-    .pm-card{grid-template-columns:1fr;max-height:92vh;overflow-y:auto}}
+    .pm-card{grid-template-columns:minmax(0,1fr);max-height:92vh;overflow-y:auto}}
 
   /* ── El acceso, dentro del menú de móvil ──────────────────────────
      Por debajo del punto de plegado la cabecera esconde el botón de
