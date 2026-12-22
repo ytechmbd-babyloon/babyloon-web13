@@ -21,7 +21,7 @@
    imágenes, los estilos y los scripts van directos, sin pasar por aquí.
    ═══════════════════════════════════════════════════════════════════════ */
 
-import { boutique, fijarFuente, enlacesCategorias } from './boutique.js';
+import { boutique, fijarFuente, enlacesCategorias, fijarKV } from './boutique.js';
 
 const SUPABASE = 'https://qphatjblvojnfyghwmjy.supabase.co';
 // Clave pública (rol anon), la misma que llevan las páginas de la web.
@@ -32,6 +32,7 @@ const CLAVE_CACHE = 'https://babyloon.app/__seo/publicado.json';
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    fijarKV(env && env.DATOS);   // 22-dic · copia global del catálogo (ver boutique.js)
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
 
     const ruta = url.pathname;

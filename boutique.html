@@ -1039,8 +1039,13 @@
     state.loading=true;
     if(reset){state.page=0;state.done=false;grid.innerHTML=
       Array(8).fill('<div class="skeleton"></div>').join('');}
+    // 22-dic · Solo el nombre y la descripción del idioma de quien mira (y los de respaldo:
+    // inglés y español), no los 12 idiomas: menos datos por página para la clienta y para
+    // Supabase. Al cambiar de idioma se vuelve a cargar (bbl:lang → load(true)).
+    const Lq=(BBL.lang||'es').slice(0,2);
+    const extraL=['de','fr','pt','it','sv','ar','ja','ru','zh','ko'].includes(Lq)?`,name_${Lq},description_${Lq}`:'';
     let qb=sb.from('boutique_products')
-      .select('id,sku,name,name_en,name_de,name_fr,name_pt,name_it,name_sv,name_ar,name_ja,name_ru,name_zh,name_ko,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,description_es,description_en,description_de,description_fr,description_pt,description_it,description_sv,description_ja,description_ar,description_zh,description_ko,description_ru')
+      .select('id,sku,name,name_en,brand,category,price,original_price,currency,image_url,images,in_stock,is_featured,is_luxury,description_es,description_en'+extraL)
       .eq('is_active',true).not('image_url','is',null);
     // 61.7 · Donde se VENDE, no sólo donde envía el proveedor: en la UE,
     // sin ficha de seguridad firmada no se vende (lo calcula la base).
