@@ -1,0 +1,185 @@
+{
+ "resumen": "LinkedIn es el canal profesional de Babyloon: no vende productos de la Boutique, sino que abre puertas. Sirve para (1) empresas que pueden contratar belleza para sus clientes —hoteles, wedding planners, agencias de eventos—; (2) captar profesionales y dueñas de salones; (3) marcas y proveedores para la Boutique; (4) inversores.\n\nMontaje: hace falta un perfil personal real para crear la página de empresa. Andrés crea su perfil (nombre real, foto, cargo «Founder & CEO at Babyloon») y desde él la página de Babyloon, de la que es administrador.\n\nDos voces: la página de empresa (2 publicaciones a la semana) y el perfil de Andrés (2 a la semana, en primera persona). En LinkedIn las publicaciones del fundador llegan a mucha más gente que las de la página; la página comparte lo que publica Andrés.\n\nIdioma: inglés en la página; el perfil de Andrés en español o inglés según el público de cada publicación.\n\nContactos B2B: Andrés envía mensajes personalizados, uno a uno, a hoteles, wedding planners y agencias (10 por semana), empezando por Marbella y la Costa del Sol.\n\nMedición: enlaces con utm_source=linkedin; conversaciones B2B abiertas anotadas en el laboratorio.",
+ "propuesta_valor": "Belleza de lujo a domicilio para los clientes de hoteles, bodas y eventos, con profesionales verificadas y pago protegido; y una plataforma donde las profesionales consiguen clientas.",
+ "publicos": [
+  {
+   "nombre": "Hoteles, wedding planners y agencias de eventos",
+   "descripcion": "Empresas que pueden ofrecer servicios de belleza a sus clientes o invitados.",
+   "mensaje": "Beauty pros for your guests, at your venue, with one booking."
+  },
+  {
+   "nombre": "Profesionales y dueñas de salones",
+   "descripcion": "Profesionales de la belleza con perfil en LinkedIn.",
+   "mensaje": "Work with Babyloon: clients at home, payment held until the service."
+  },
+  {
+   "nombre": "Marcas y proveedores",
+   "descripcion": "Marcas de belleza que quieren vender en la Boutique.",
+   "mensaje": "Sell in the Babyloon Boutique."
+  },
+  {
+   "nombre": "Inversores",
+   "descripcion": "Inversores de marketplaces y consumo.",
+   "mensaje": "The global luxury at-home beauty marketplace."
+  }
+ ],
+ "mensajes": [
+  "Luxury beauty at your guests' door.",
+  "Work with Babyloon.",
+  "Sell in the Babyloon Boutique.",
+  "Building the global luxury at-home beauty marketplace."
+ ],
+ "canales": [
+  {
+   "canal": "linkedin",
+   "papel": "Página de empresa: confianza, captación y empresas",
+   "frecuencia": "2 por semana"
+  },
+  {
+   "canal": "linkedin",
+   "papel": "Perfil de Andrés: historia del fundador, aprendizajes, hitos",
+   "frecuencia": "2 por semana"
+  },
+  {
+   "canal": "linkedin",
+   "papel": "Mensajes directos B2B a hoteles, wedding planners y agencias",
+   "frecuencia": "10 por semana"
+  }
+ ],
+ "calendario": [
+  {
+   "fecha": "2026-12-28",
+   "accion": "Montaje · Andrés crea su perfil personal (nombre real, foto, cargo «Founder & CEO at Babyloon», ubicación) ",
+   "canal": "linkedin",
+   "pieza": "Perfil personal de Andrés"
+  },
+  {
+   "fecha": "2026-12-29",
+   "accion": "Montaje · crear la página de empresa Babyloon desde el perfil de Andrés: logo ∞, portada, eslogan, web babyloon.app, sector y descripción",
+   "canal": "linkedin",
+   "pieza": "Página de empresa"
+  },
+  {
+   "fecha": "2026-12-30",
+   "accion": "Página · Publicación de presentación: what Babyloon is and why we built it",
+   "canal": "linkedin",
+   "pieza": "Enlace a babyloon.app"
+  },
+  {
+   "fecha": "2027-01-02",
+   "accion": "Andrés · Por qué fundé Babyloon (historia del fundador, en primera persona)",
+   "canal": "linkedin",
+   "pieza": "Perfil de Andrés"
+  },
+  {
+   "fecha": "2027-01-05",
+   "accion": "Página · How Babyloon protects pros and clients: payment held until the service",
+   "canal": "linkedin",
+   "pieza": "Enlace a cómo funciona"
+  },
+  {
+   "fecha": "2027-01-07",
+   "accion": "Andrés · Lo que hemos aprendido construyendo un marketplace de belleza a domicilio",
+   "canal": "linkedin",
+   "pieza": "Perfil de Andrés"
+  },
+  {
+   "fecha": "2027-01-09",
+   "accion": "Página · Partners: hotels, wedding planners and event agencies — beauty for your guests",
+   "canal": "linkedin",
+   "pieza": "Enlace de contacto para empresas"
+  },
+  {
+   "fecha": "2027-01-12",
+   "accion": "Andrés · Mensajes directos a 10 wedding planners y hoteles de Marbella (uno a uno, personalizados)",
+   "canal": "linkedin",
+   "pieza": "Contactos B2B"
+  },
+  {
+   "fecha": "2027-01-14",
+   "accion": "Página · We're recruiting beauty pros in Europe · enlace a Trabaja con Babyloon",
+   "canal": "linkedin",
+   "pieza": "utm_source=linkedin, utm_campaign=captacion_pro"
+  },
+  {
+   "fecha": "2027-01-16",
+   "accion": "Andrés · El mercado de la belleza a domicilio: datos y por qué ahora",
+   "canal": "linkedin",
+   "pieza": "Perfil de Andrés"
+  },
+  {
+   "fecha": "2027-01-19",
+   "accion": "Página · Brands and suppliers: sell in the Babyloon Boutique",
+   "canal": "linkedin",
+   "pieza": "Enlace de contacto para proveedores"
+  },
+  {
+   "fecha": "2027-01-21",
+   "accion": "Andrés · Hito del mes (cifras reales que se puedan publicar)",
+   "canal": "linkedin",
+   "pieza": "Perfil de Andrés"
+  },
+  {
+   "fecha": "2027-01-23",
+   "accion": "Andrés · Mensajes directos a 10 contactos más (hoteles, agencias, posibles inversores)",
+   "canal": "linkedin",
+   "pieza": "Contactos B2B"
+  },
+  {
+   "fecha": "2027-01-24",
+   "accion": "Revisión · visitas a la página, seguidores, conversaciones B2B abiertas y candidaturas",
+   "canal": "linkedin",
+   "pieza": "Laboratorio → Redes"
+  }
+ ],
+ "presupuesto": {
+  "total_eur": 0,
+  "reparto": [],
+  "nota": "Orgánico. Los anuncios de LinkedIn son caros; solo si se decide una campaña concreta de empresas o inversores."
+ },
+ "kpis": [
+  {
+   "nombre": "Conversaciones B2B abiertas",
+   "metrica": "conversaciones",
+   "valor_actual": "0",
+   "objetivo": "5 en 4 semanas",
+   "como_se_mide": "Registro manual en el laboratorio"
+  },
+  {
+   "nombre": "Seguidores de la página",
+   "metrica": "seguidores",
+   "valor_actual": "0",
+   "objetivo": "+150 en 4 semanas",
+   "como_se_mide": "Estadísticas de la página de LinkedIn"
+  },
+  {
+   "nombre": "Candidaturas de profesionales desde LinkedIn",
+   "metrica": "registros",
+   "valor_actual": "0",
+   "objetivo": "A fijar tras 2 semanas",
+   "como_se_mide": "utm_source=linkedin en las candidaturas"
+  }
+ ],
+ "experimentos_propuestos": [
+  {
+   "pregunta": "¿Qué publicación trae más visitas: la del perfil de Andrés o la de la página?",
+   "enfoques": [
+    "Perfil de Andrés",
+    "Página de empresa"
+   ],
+   "metrica": "clics"
+  }
+ ],
+ "riesgos": [
+  "El perfil personal debe ser de una persona real con su nombre: LinkedIn cierra perfiles falsos o de marca.",
+  "No publicar cifras de negocio, usuarios o inversión que no sean reales y verificables.",
+  "Mensajes B2B uno a uno y personalizados; los envíos masivos pueden bloquear el perfil.",
+  "Sin promesas de ingresos concretos a las profesionales."
+ ],
+ "supuestos": [
+  {
+   "texto": "Para crear una página de empresa, LinkedIn exige un perfil personal con algo de antigüedad y conexiones; si lo rechaza, hay que añadir unas conexiones y esperar unos días.",
+   "origen": "fuente_externa"
+  }
+ ]
+}
