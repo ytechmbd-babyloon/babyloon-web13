@@ -1,0 +1,287 @@
+{
+ "resumen": "Cuenta @babyloon.app (instagram.com/babyloon.app), conectada al laboratorio. Es el escaparate diario de Babyloon y el canal con la tienda: cada publicación lleva a la Boutique, a reservar o a Trabaja con Babyloon con su enlace medido (utm_source=instagram).\n\nIdioma: inglés en el texto de las publicaciones, como el resto de redes globales; imágenes y vídeos sin texto incrustado, para que sirvan en todos los países. Los anuncios por país (Meta) van en el idioma de cada país.\n\nFormatos y ritmo semanal: 4 reels (los mismos vídeos que los Shorts de YouTube, lunes, martes, jueves y sábado a las 19:00), 3 carruseles (miércoles, viernes y domingo a las 13:00) y stories a diario (encuestas, preguntas, el producto del día con la etiqueta de compra y la repetición del último reel).\n\nTienda de Instagram: los productos se etiquetan desde el catálogo de Meta Commerce Manager, que se alimenta de los feeds de la Boutique (babyloon.app/feeds/merchant-<país>.xml?canal=meta). Cada reel y carrusel de producto lleva la etiqueta del producto.\n\nBiografía: «Luxury beauty at your door ✦ Makeup, hair, barber & nails wherever you are ✦ Beauty boutique with delivery ⬇ Get the app». Enlace de la biografía: babyloon.app/enlaces.html con utm_source=instagram.\n\nHistorias destacadas: Boutique · Book · Bridal · Nails · Work with us · Gift cards.\n\nFlujo: la pieza se prepara en el laboratorio (texto en inglés, hashtags, recorte 9:16 y 4:5) → Andrés o Diana aprueban → se publica → a los 7 días se revisan alcance, clics y ventas en Laboratorio → Redes.\n\nComunidad: responder comentarios y mensajes en menos de 24 h; las preguntas de producto se responden con el enlace del producto; las de servicios, con el enlace para reservar o JESS.",
+ "propuesta_valor": "La belleza de lujo a domicilio de Babyloon y su Boutique, en un perfil que se puede comprar: lo que hacen las profesionales y los productos que usan, a un toque.",
+ "publicos": [
+  {
+   "nombre": "Clientas de belleza en Europa y EE. UU.",
+   "descripcion": "Mujeres de 22 a 45 años que siguen cuentas de maquillaje, uñas y piel y compran desde Instagram.",
+   "mensaje": "Salon results at home, with the products the pros use."
+  },
+  {
+   "nombre": "Novias e invitadas",
+   "descripcion": "Personas que preparan una boda o un evento.",
+   "mensaje": "Bridal beauty that lasts, at home or at your destination."
+  },
+  {
+   "nombre": "Profesionales de la belleza",
+   "descripcion": "Maquilladoras, peluqueras, barberos y manicuristas que quieren más clientas.",
+   "mensaje": "Work with Babyloon: clients at home, payment held until the service."
+  },
+  {
+   "nombre": "Creadoras de contenido",
+   "descripcion": "Cuentas de belleza que pueden recomendar productos.",
+   "mensaje": "Earn a commission recommending Babyloon Boutique products."
+  }
+ ],
+ "mensajes": [
+  "Luxury beauty at your door.",
+  "Shop what the pros use in the Babyloon Boutique.",
+  "Are you a beauty professional? Work with Babyloon.",
+  "A Babyloon gift card for every occasion."
+ ],
+ "canales": [
+  {
+   "canal": "instagram",
+   "papel": "Reels: alcance y seguidores (mismos vídeos que los Shorts de YouTube)",
+   "frecuencia": "4 por semana, 19:00"
+  },
+  {
+   "canal": "instagram",
+   "papel": "Carruseles: guardados, confianza y ventas de la Boutique",
+   "frecuencia": "3 por semana, 13:00"
+  },
+  {
+   "canal": "instagram",
+   "papel": "Stories: producto del día con etiqueta de compra, encuestas y preguntas",
+   "frecuencia": "a diario"
+  },
+  {
+   "canal": "facebook",
+   "papel": "Las mismas publicaciones, compartidas desde Meta Business Suite",
+   "frecuencia": "las mismas"
+  }
+ ],
+ "calendario": [
+  {
+   "fecha": "2026-12-28",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · New Year's Eve gold eyes in 30 seconds · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Paleta de sombras chocolate"
+  },
+  {
+   "fecha": "2026-12-29",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · Glossy party lips that last all night · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Set de 8 minilabiales mate"
+  },
+  {
+   "fecha": "2026-12-30",
+   "accion": "Carrusel · 5 New Year's Eve looks with Boutique picks · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Paleta de sombras chocolate, minilabiales mate, set de 25 brochas"
+  },
+  {
+   "fecha": "2026-12-31",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · 5-minute party hair with a 5-in-1 styler · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Secador multifunción 5 en 1"
+  },
+  {
+   "fecha": "2027-01-01",
+   "accion": "Carrusel · How Babyloon works: a beauty pro at your door in 3 steps · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Enlace a reservar"
+  },
+  {
+   "fecha": "2027-01-02",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · Gel nails at home: the right UV/LED lamp · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Lámpara de uñas UV/LED"
+  },
+  {
+   "fecha": "2027-01-03",
+   "accion": "Carrusel · Last-minute gift: a Babyloon gift card for every occasion · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Tarjeta regalo (regalo.html)"
+  },
+  {
+   "fecha": "2027-01-04",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · Microblading-effect brows without a needle · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Lápiz de cejas efecto microblading"
+  },
+  {
+   "fecha": "2027-01-05",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · Heated lash curler: before and after · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Rizador de pestañas eléctrico"
+  },
+  {
+   "fecha": "2027-01-06",
+   "accion": "Carrusel · January skin reset in 4 steps · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Aparato facial de luz de 4 colores, sérum de ácido hialurónico"
+  },
+  {
+   "fecha": "2027-01-07",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · Glue-free magnetic lashes in 20 seconds · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Pestañas magnéticas"
+  },
+  {
+   "fecha": "2027-01-08",
+   "accion": "Carrusel · Become a Babyloon pro: clients at home, payment held until the service · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Enlace a Trabaja con Babyloon"
+  },
+  {
+   "fecha": "2027-01-09",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · Hydrating hair mask for dry winter hair · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Mascarilla reparadora"
+  },
+  {
+   "fecha": "2027-01-10",
+   "accion": "Carrusel · Beauty favourites under 15 € · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Selección de la Boutique por debajo de 15 €"
+  },
+  {
+   "fecha": "2027-01-11",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · Gua sha with EMS: how to use it · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Gua sha facial y de cuello EMS"
+  },
+  {
+   "fecha": "2027-01-12",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · French manicure with stickers · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Pegatinas de manicura francesa"
+  },
+  {
+   "fecha": "2027-01-13",
+   "accion": "Carrusel · Gel nails at home: the kit checklist · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Lámpara UV/LED, gel, aceite de cutículas"
+  },
+  {
+   "fecha": "2027-01-14",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · Fade at home with a cordless clipper · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Cortapelo profesional USB"
+  },
+  {
+   "fecha": "2027-01-15",
+   "accion": "Carrusel · Why your payment is safe with Babyloon · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Enlace a cómo funciona"
+  },
+  {
+   "fecha": "2027-01-16",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · 6 travel perfumes: which one are you? · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Set de 6 perfumes de viaje"
+  },
+  {
+   "fecha": "2027-01-17",
+   "accion": "Carrusel · Brows by face shape · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Lápiz de cejas efecto microblading, gel de cejas"
+  },
+  {
+   "fecha": "2027-01-18",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · Bridal glow: prep the skin the night before · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Mascarillas calmantes"
+  },
+  {
+   "fecha": "2027-01-19",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · One brush set, five looks · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Set de 25 brochas"
+  },
+  {
+   "fecha": "2027-01-20",
+   "accion": "Carrusel · Bridal beauty checklist: 3 months to go · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Enlace a novias"
+  },
+  {
+   "fecha": "2027-01-21",
+   "accion": "Reel (el mismo vídeo que el Short de YouTube) · Hot stone massage at home, safely · 19:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Kit profesional de piedras calientes"
+  },
+  {
+   "fecha": "2027-01-22",
+   "accion": "Carrusel · Earn recommending the Babyloon Boutique · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Enlace a Gana con nosotros"
+  },
+  {
+   "fecha": "2027-01-24",
+   "accion": "Carrusel · Winter hair care in 3 steps · 13:00 (Madrid)",
+   "canal": "instagram",
+   "pieza": "Mascarilla reparadora, aceite capilar"
+  }
+ ],
+ "presupuesto": {
+  "total_eur": 140,
+  "reparto": [
+   {
+    "concepto": "Anuncios de Meta (Instagram y Facebook): productos de la Boutique y captación de profesionales",
+    "porcentaje": 100,
+    "eur": 140
+   }
+  ],
+  "nota": "5 €/día en anuncios de Meta, decidido el 11-dic-2026; 28 días = 140 €. El reparto entre Boutique y captación se ajusta a los 7 días según el coste por venta y por candidatura."
+ },
+ "kpis": [
+  {
+   "nombre": "Seguidores",
+   "metrica": "seguidores",
+   "valor_actual": "ver Laboratorio → Redes",
+   "objetivo": "+1.000 en 4 semanas",
+   "como_se_mide": "Laboratorio → Redes (Instagram)"
+  },
+  {
+   "nombre": "Clics a la web",
+   "metrica": "clics_web",
+   "valor_actual": "ver Laboratorio → Redes",
+   "objetivo": "A fijar tras la semana 1",
+   "como_se_mide": "utm_source=instagram en el laboratorio"
+  },
+  {
+   "nombre": "Ventas de la Boutique desde Instagram",
+   "metrica": "ventas",
+   "valor_actual": "0",
+   "objetivo": "Primeras ventas en 4 semanas",
+   "como_se_mide": "Ventas con utm_source=instagram o desde la tienda de Instagram"
+  },
+  {
+   "nombre": "Candidaturas de profesionales desde Instagram",
+   "metrica": "registros",
+   "valor_actual": "0",
+   "objetivo": "A fijar tras 2 semanas",
+   "como_se_mide": "utm_campaign=captacion_pro en las candidaturas"
+  }
+ ],
+ "experimentos_propuestos": [
+  {
+   "pregunta": "¿Venden más los carruseles con varios productos o los reels de un solo producto?",
+   "enfoques": [
+    "Carrusel de 5 productos",
+    "Reel de un producto en uso"
+   ],
+   "metrica": "visitas"
+  }
+ ],
+ "riesgos": [
+  "Sin promesas de salud ni antes y después que exageren resultados; Meta rechaza anuncios así.",
+  "Música solo de la biblioteca de Instagram con licencia comercial (cuenta de empresa).",
+  "Autorización escrita de cada persona que sale en una publicación.",
+  "No etiquetar productos que no se vendan en el país del anuncio.",
+  "Si una creadora muestra productos con comisión de afiliada, debe usar la etiqueta «Colaboración pagada».",
+  "No decir precios en la imagen: cambian por país; el precio lo pone la etiqueta de compra."
+ ],
+ "supuestos": [
+  {
+   "texto": "La tienda de Instagram necesita el catálogo de Meta Commerce Manager aprobado; hay que comprobar su estado antes de etiquetar productos.",
+   "origen": "fuente_externa"
+  },
+  {
+   "texto": "Mientras Diana no tenga IOSS, en la UE solo se pueden anunciar con precio final los productos que se envían desde la UE.",
+   "origen": "dato_babyloon"
+  }
+ ]
+}
