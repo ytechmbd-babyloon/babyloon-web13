@@ -62,6 +62,13 @@
   @media(max-width:720px){.grid{grid-template-columns:1fr;gap:28px}}
   footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mauve);font-size:12px}
   footer a{margin:0 8px}
+  .titular-c{margin-top:56px;padding-top:36px;border-top:1px solid var(--line)}
+  .titular-c h2{font-family:var(--serif);font-weight:300;font-size:clamp(22px,4vw,30px);margin:0 0 10px;color:var(--cream)}
+  .titular-c p{color:var(--smoke);max-width:66ch;font-size:14px;line-height:1.6}
+  .datos-c{margin:18px 0;display:grid;gap:1px;background:var(--line);border:1px solid var(--line);border-radius:6px;overflow:hidden}
+  .datos-c div{background:var(--ink,#0d0b0f);padding:12px 16px;display:flex;gap:16px;justify-content:space-between;flex-wrap:wrap}
+  .datos-c .k{color:var(--mauve);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+  .datos-c .v{color:var(--cream);font-size:14px;text-align:right;overflow-wrap:anywhere}
 </style>
 <link rel="stylesheet" href="movil.css?v=1" />
 
@@ -96,8 +103,17 @@
       <div class="info-row"><div class="k" data-i18n="cn_app">La app</div><div class="v"><a href="index.html#app" data-i18n="cn_descarga">Descarga Babyloon</a></div></div>
     </aside>
   </div>
+  <!-- 22-dic-2026 · Quién vende en la Boutique, también aquí (Google Merchant Center pide un
+       contacto completo y fácil de encontrar). Nace escondida: titular.js la enseña con los
+       datos del servidor (titular_de_la_boutique), los mismos de Información legal. -->
+  <section class="titular-c" data-titular-seccion hidden>
+    <h2 data-i18n="tt_h2">Quién vende en la Boutique</h2>
+    <p data-i18n="tt_p">Hasta la constitución de la sociedad, los productos de la Boutique los vende la siguiente titular. Es quien emite la factura y a quien se dirige cualquier reclamación sobre una compra.</p>
+    <div class="datos-c" data-titular="ficha"></div>
+    <p class="enlaces-c"><a href="envios-y-devoluciones.html" data-i18n="cp_envios">Envíos y devoluciones</a> · <a href="terminos.html" data-i18n="foot_terms">Términos</a> · <a href="informacion-legal.html" data-i18n="cp_legal">Información legal</a></p>
+  </section>
 </main>
-<footer><div>© 2026 Babyloon · <a href="privacidad.html" data-i18n="foot_priv">Privacidad</a> · <a href="terminos.html" data-i18n="foot_terms">Términos</a> · <a href="informacion-legal.html" data-i18n="cp_legal">Información legal</a> · <a href="index.html" data-i18n="cn_inicio">Inicio</a></div></footer>
+<footer><div>© 2026 Babyloon · <a href="privacidad.html" data-i18n="foot_priv">Privacidad</a> · <a href="terminos.html" data-i18n="foot_terms">Términos</a> · <a href="envios-y-devoluciones.html" data-i18n="cp_envios">Envíos y devoluciones</a> · <a href="informacion-legal.html" data-i18n="cp_legal">Información legal</a> · <a href="index.html" data-i18n="cn_inicio">Inicio</a></div></footer>
 <script>
   document.getElementById('cSend').addEventListener('click',function(){
     var n=document.getElementById('cName').value.trim(),
@@ -115,6 +131,7 @@
 <script src="presencia.js?v=4"></script>
 <script src="lujo.js?v=1"></script>
 <script src="i18n.js?v=12"></script>
+<script src="i18n-titular.js?v=1"></script>
 <script src="i18n-auditoria.js?v=3"></script>
 <script src="i18n-paginas.js?v=5"></script>
 <script src="i18n-compania.js?v=4"></script>
@@ -122,5 +139,7 @@
 <script src="i18n-auth.js?v=1"></script>
 <script src="i18n-auth-extra.js?v=2"></script>
 <script src="auth.js?v=6"></script>
+<script src="supabase-js-2.117.1.min.js"></script>
+<script src="titular.js?v=1"></script>
 </body>
 </html>
