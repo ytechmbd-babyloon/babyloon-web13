@@ -218,6 +218,7 @@
       ck_sin_registrar:'El pago se ha cobrado pero el pedido no se ha podido registrar. Escríbenos y lo resolvemos hoy mismo.',
       ck_acepto:'He leído y acepto las condiciones de compra de la Boutique: plazos de entrega, gastos de envío, cancelaciones y devoluciones.',
       ck_falta_acepto:'Marca la casilla de las condiciones para poder pagar.',
+      ck_completa_envio:'Completa los datos de envío:',
       ck_dir_guardadas:'Direcciones guardadas',
       ck_dir_sin_pais:'Esta dirección se guardó sin país. Comprueba el país de envío antes de pagar.'
     },
@@ -393,6 +394,7 @@
       ck_sin_registrar:'The payment went through but the order could not be registered. Write to us and we will sort it out today.',
       ck_acepto:'I have read and accept the Boutique purchase conditions: delivery times, shipping costs, cancellations and returns.',
       ck_falta_acepto:'Tick the conditions box to be able to pay.',
+      ck_completa_envio:'Complete your shipping details:',
       ck_dir_guardadas:'Saved addresses',
       ck_dir_sin_pais:'This address was saved without a country. Check the shipping country before you pay.'
     },
@@ -568,6 +570,7 @@
       ck_sin_registrar:'O pagamento foi cobrado mas a encomenda não pôde ser registada. Escreve-nos e resolvemos hoje mesmo.',
       ck_acepto:'Li e aceito as condições de compra da Boutique: prazos de entrega, portes, cancelamentos e devoluções.',
       ck_falta_acepto:'Marca a caixa das condições para poderes pagar.',
+      ck_completa_envio:'Completa os dados de envio:',
       ck_dir_guardadas:'Moradas guardadas',
       ck_dir_sin_pais:'Esta morada foi guardada sem país. Confirma o país de envio antes de pagar.'
     },
@@ -743,6 +746,7 @@
       ck_sin_registrar:'Le paiement a été prélevé mais la commande n\'a pas pu être enregistrée. Écrivez-nous et nous réglons cela aujourd\'hui.',
       ck_acepto:'J\'ai lu et j\'accepte les conditions d\'achat de la Boutique : délais de livraison, frais de port, annulations et retours.',
       ck_falta_acepto:'Cochez la case des conditions pour pouvoir payer.',
+      ck_completa_envio:'Complétez vos informations de livraison :',
       ck_dir_guardadas:'Adresses enregistrées',
       ck_dir_sin_pais:'Cette adresse a été enregistrée sans pays. Vérifiez le pays de livraison avant de payer.'
     },
@@ -918,6 +922,7 @@
       ck_sin_registrar:'Die Zahlung wurde abgebucht, die Bestellung konnte aber nicht registriert werden. Schreiben Sie uns, wir klären das noch heute.',
       ck_acepto:'Ich habe die Kaufbedingungen der Boutique gelesen und akzeptiere sie: Lieferzeiten, Versandkosten, Stornierungen und Rücksendungen.',
       ck_falta_acepto:'Bitte das Kästchen der Bedingungen ankreuzen, um zahlen zu können.',
+      ck_completa_envio:'Bitte vervollständige die Versanddaten:',
       ck_dir_guardadas:'Gespeicherte Adressen',
       ck_dir_sin_pais:'Diese Adresse wurde ohne Land gespeichert. Prüfen Sie das Versandland vor der Zahlung.'
     },
@@ -1093,6 +1098,7 @@
       ck_sin_registrar:'Il pagamento è stato addebitato ma l\'ordine non è stato registrato. Scrivici e lo risolviamo oggi stesso.',
       ck_acepto:'Ho letto e accetto le condizioni di acquisto della Boutique: tempi di consegna, spese di spedizione, annullamenti e resi.',
       ck_falta_acepto:'Spunta la casella delle condizioni per poter pagare.',
+      ck_completa_envio:'Completa i dati di spedizione:',
       ck_dir_guardadas:'Indirizzi salvati',
       ck_dir_sin_pais:'Questo indirizzo è stato salvato senza paese. Controlla il paese di spedizione prima di pagare.'
     },
@@ -1268,6 +1274,7 @@
       ck_sin_registrar:'De betaling is afgeschreven maar de bestelling kon niet worden geregistreerd. Schrijf ons, we lossen het vandaag op.',
       ck_acepto:'Ik heb de aankoopvoorwaarden van de Boutique gelezen en aanvaard ze: levertijden, verzendkosten, annuleringen en retouren.',
       ck_falta_acepto:'Vink het vakje met de voorwaarden aan om te kunnen betalen.',
+      ck_completa_envio:'Vul je verzendgegevens aan:',
       ck_dir_guardadas:'Opgeslagen adressen',
       ck_dir_sin_pais:'Dit adres is zonder land opgeslagen. Controleer het verzendland voordat je betaalt.'
     },
@@ -1443,6 +1450,7 @@
       ck_sin_registrar:'Płatność została pobrana, ale zamówienia nie udało się zarejestrować. Napisz do nas, rozwiążemy to jeszcze dziś.',
       ck_acepto:'Przeczytałam i akceptuję warunki zakupu w Boutique: terminy dostawy, koszty wysyłki, anulowanie i zwroty.',
       ck_falta_acepto:'Zaznacz pole z warunkami, aby móc zapłacić.',
+      ck_completa_envio:'Uzupełnij dane do wysyłki:',
       ck_dir_guardadas:'Zapisane adresy',
       ck_dir_sin_pais:'Ten adres zapisano bez kraju. Sprawdź kraj dostawy przed zapłatą.'
     },
@@ -1618,6 +1626,7 @@
       ck_sin_registrar:'Η πληρωμή χρεώθηκε αλλά η παραγγελία δεν καταχωρήθηκε. Γράψε μας και το λύνουμε σήμερα κιόλας.',
       ck_acepto:'Διάβασα και αποδέχομαι τους όρους αγοράς της Boutique: χρόνους παράδοσης, μεταφορικά, ακυρώσεις και επιστροφές.',
       ck_falta_acepto:'Τσέκαρε το κουτί των όρων για να μπορέσεις να πληρώσεις.',
+      ck_completa_envio:'Συμπλήρωσε τα στοιχεία αποστολής:',
       ck_dir_guardadas:'Αποθηκευμένες διευθύνσεις',
       ck_dir_sin_pais:'Αυτή η διεύθυνση αποθηκεύτηκε χωρίς χώρα. Ελέγξτε τη χώρα αποστολής πριν πληρώσετε.'
     },
@@ -1793,6 +1802,7 @@
       ck_sin_registrar:'A fizetés megtörtént, de a rendelést nem sikerült rögzíteni. Írj nekünk, még ma megoldjuk.',
       ck_acepto:'Elolvastam és elfogadom a Boutique vásárlási feltételeit: szállítási határidők, szállítási költség, lemondás és visszaküldés.',
       ck_falta_acepto:'Jelöld be a feltételek négyzetét a fizetéshez.',
+      ck_completa_envio:'Töltsd ki a szállítási adatokat:',
       ck_dir_guardadas:'Mentett címek',
       ck_dir_sin_pais:'Ezt a címet ország nélkül mentették. Fizetés előtt ellenőrizze a szállítási országot.'
     },
@@ -1968,6 +1978,7 @@
       ck_sin_registrar:'Оплата прошла, но заказ не удалось зарегистрировать. Напишите нам — решим сегодня же.',
       ck_acepto:'Я прочитала и принимаю условия покупки в Boutique: сроки доставки, стоимость доставки, отмену и возврат.',
       ck_falta_acepto:'Отметьте поле с условиями, чтобы оплатить.',
+      ck_completa_envio:'Заполните данные доставки:',
       ck_dir_guardadas:'Сохранённые адреса',
       ck_dir_sin_pais:'Этот адрес сохранён без страны. Проверьте страну доставки перед оплатой.'
     },
@@ -2143,6 +2154,7 @@
       ck_sin_registrar:'تم خصم الدفعة لكن تعذّر تسجيل الطلب. راسلنا وسنحلّها اليوم نفسه.',
       ck_acepto:'قرأت شروط الشراء في البوتيك وأوافق عليها: مدد التسليم، تكاليف الشحن، الإلغاء والإرجاع.',
       ck_falta_acepto:'ضع علامة في خانة الشروط لتتمكّن من الدفع.',
+      ck_completa_envio:'أكمل بيانات الشحن:',
       ck_dir_guardadas:'العناوين المحفوظة',
       ck_dir_sin_pais:'حُفظ هذا العنوان بلا بلد. تحقّقي من بلد الشحن قبل الدفع.'
     },
@@ -2318,6 +2330,7 @@
       ck_sin_registrar:'款项已扣除，但订单未能登记。请联系我们，今天就为您处理。',
       ck_acepto:'我已阅读并接受 Boutique 的购买条款：配送时效、运费、取消与退货。',
       ck_falta_acepto:'请勾选条款方框后再付款。',
+      ck_completa_envio:'请填写完整的收货信息：',
       ck_dir_guardadas:'已保存的地址',
       ck_dir_sin_pais:'该地址保存时没有国家/地区。付款前请确认收货国家/地区。'
     },
@@ -2493,6 +2506,7 @@
       ck_sin_registrar:'お支払いは完了しましたが、ご注文を登録できませんでした。ご連絡いただければ本日中に対応いたします。',
       ck_acepto:'Boutique の購入条件（お届け日数、送料、キャンセル、返品）を読み、同意します。',
       ck_falta_acepto:'お支払いには条件のチェックが必要です。',
+      ck_completa_envio:'配送先情報を入力してください：',
       ck_dir_guardadas:'保存した住所',
       ck_dir_sin_pais:'この住所は国が未設定のまま保存されています。支払い前に配送先の国を確認してください。'
     },
@@ -2668,6 +2682,7 @@
       ck_sin_registrar:'결제는 완료되었으나 주문이 등록되지 않았습니다. 연락 주시면 오늘 안에 해결해 드립니다.',
       ck_acepto:'Boutique의 구매 조건(배송 기간, 배송비, 취소 및 반품)을 읽고 동의합니다.',
       ck_falta_acepto:'결제하려면 조건 동의란에 체크해 주세요.',
+      ck_completa_envio:'배송 정보를 입력해 주세요:',
       ck_dir_guardadas:'저장된 주소',
       ck_dir_sin_pais:'이 주소는 국가 없이 저장되었습니다. 결제 전에 배송 국가를 확인하세요.'
     },
@@ -2843,6 +2858,7 @@
       ck_sin_registrar:'Betalningen har dragits men ordern kunde inte registreras. Skriv till oss så löser vi det idag.',
       ck_acepto:'Jag har läst och godkänner Boutiques köpvillkor: leveranstider, fraktkostnader, avbokningar och returer.',
       ck_falta_acepto:'Kryssa i rutan för villkoren för att kunna betala.',
+      ck_completa_envio:'Fyll i leveransuppgifterna:',
       ck_dir_guardadas:'Sparade adresser',
       ck_dir_sin_pais:'Den här adressen sparades utan land. Kontrollera fraktlandet innan du betalar.'
     }

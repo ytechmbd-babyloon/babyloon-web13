@@ -100,6 +100,8 @@
   .ck-acepto span{min-width:0}
   .ck-acepto.falta{color:var(--gold)}
   .ck-acepto.falta input{outline:2px solid var(--gold);outline-offset:2px}
+  /* 27-dic · campos de envío que faltan */
+  .field input.falta,.field select.falta{border-color:#e07a7a !important;box-shadow:0 0 0 1px #e07a7a}
   /* 35.3 · los envíos. A 320 px el plazo y el precio se ponen debajo
      del título en vez de pelearse por la misma línea. */
   .envios{margin-top:16px;padding-top:14px;border-top:1px solid rgba(200,169,106,.16)}
@@ -889,6 +891,24 @@
   // pago y escriba el pedido. Si lo que el servidor valora no es lo que se
   // está enseñando (se cambió la dirección), se enseña y no se cobra.
   let COBRO=null;   // {id, total, moneda, menor, firma, secreto}
+  // 27-dic · Qué falta para poder enviar (y se marca en rojo)
+  function camposQueFaltan(){
+    const reglas={ fName:v=>v.length>0, fPhone:v=>v.replace(/[^0-9]/g,'').length>=6, fLine1:v=>v.length>=4,
+                   fCity:v=>v.length>0, fZip:v=>v.length>=3, fCountry:v=>v.length>0 };
+    const faltan=[];
+    for(const id in reglas){
+      const el=document.getElementById(id); if(!el) continue;
+      const ok=reglas[id](String(el.value||'').trim());
+      el.classList.toggle('falta', !ok);
+      if(!ok) faltan.push(id);
+    }
+    return faltan;
+  }
+  ['fName','fPhone','fLine1','fCity','fZip','fCountry'].forEach(id=>{
+    const el=document.getElementById(id);
+    el?.addEventListener('input',()=>el.classList.remove('falta'));
+    el?.addEventListener('change',()=>el.classList.remove('falta'));
+  });
   function direccion(){
     return { name:val('fName'), phone:val('fPhone'), line1:val('fLine1'),
       city:val('fCity'), province:val('fProvince'), zip:val('fZip'),
@@ -907,6 +927,17 @@
     msg.className='msg'; msg.textContent=''; btn.disabled=true;
     btn.textContent=T('ck_procesando','Procesando…');
     try{
+      // 27-dic · Los datos de envío, completos ANTES de tocar la tarjeta: nombre,
+      // teléfono, dirección, ciudad, código postal y país (lo mismo que exige el
+      // servidor con falta_para_enviar). Se marcan y se dice cuáles faltan.
+      const faltanEnvio=camposQueFaltan();
+      if(faltanEnvio.length){
+        const primero=document.getElementById(faltanEnvio[0]);
+        primero?.scrollIntoView({behavior:'smooth', block:'center'}); primero?.focus();
+        throw new Error(T('ck_completa_envio','Completa los datos de envío:')+' '+
+          faltanEnvio.map(id=>document.querySelector('label[for="'+id+'"]')?.textContent
+            || document.getElementById(id)?.closest('.field')?.querySelector('label')?.textContent || id).join(', '));
+      }
       const c=document.getElementById('ckAcepto');
       if(!c || !c.checked){
         document.querySelector('.ck-acepto')?.classList.add('falta');
@@ -1109,7 +1140,7 @@
 <script src="i18n-auditoria.js?v=3"></script>
 <script src="direccion.js?v=3"></script>
 <script src="i18n-direccion.js?v=1"></script>
-<script src="i18n-paginas.js?v=5"></script>
+<script src="i18n-paginas.js?v=6"></script>
 <script src="i18n-crecimiento.js?v=2"></script>
 <script src="i18n-invitada.js?v=2"></script>
 <script src="i18n-titular.js?v=1"></script>
