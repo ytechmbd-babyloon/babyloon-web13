@@ -115,6 +115,14 @@ export default {
 };
 
 /* ── Lo publicado, con caché de 5 minutos ─────────────────────────────── */
+/* 27-dic-2026 · Menos tráfico de Supabase (plan gratuito, 5 GB al mes). seo_publicado()
+   pesa ~205 kB y cada centro de datos de Cloudflare la volvía a bajar cada 5 minutos:
+   ~700 veces al día, unos 4 GB al mes, casi toda la cuota. Ahora cada 5 minutos solo se
+   pregunta el NÚMERO de la versión publicada (seo_numero_publicado, unos bytes). Si la
+   copia global en KV (enlace DATOS) es de ese número, se usa; si no, se baja entera una
+   vez y se guarda en KV para todo el mundo. Lo que se publica desde el panel sigue
+   llegando a la web en unos 5 minutos. Si Supabase no contesta, se usa la última copia.
+   Sin el enlace DATOS, todo como antes. */
 async function publicado(env, ctx) {
   const cache = caches.default;
   try {
@@ -122,22 +130,36 @@ async function publicado(env, ctx) {
     if (guardado) { const j = await guardado.json(); return valido(j) ? j : null; }
   } catch (_) { /* sin caché: se pregunta */ }
 
+  const aLaCache = (j) => ctx.waitUntil(cache.put(CLAVE_CACHE, new Response(JSON.stringify(j), {
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${CACHE_SEG}` },
+  })));
+  const kv = env && env.DATOS && typeof env.DATOS.get === 'function' && !(env && env.SEO_FUENTE) ? env.DATOS : null;
+  let copia = null;
+  if (kv) {
+    try { const c = await kv.get('seo.json', 'json'); if (valido(c)) copia = c; } catch (_) { /* sin KV */ }
+    const n = await pedir(`${SUPABASE}/rest/v1/rpc/seo_numero_publicado`, 1500);
+    if (copia && n && n.numero != null && Number(n.numero) === Number(copia.numero)) { aLaCache(copia); return copia; }
+    if (copia && !n) { aLaCache(copia); return copia; }   // Supabase no contesta: la última copia
+  }
+
   const fuente = (env && env.SEO_FUENTE) || `${SUPABASE}/rest/v1/rpc/seo_publicado`;
+  const j = await pedir(fuente, 2500);
+  if (!valido(j)) return copia;
+  aLaCache(j);
+  if (kv) ctx.waitUntil(kv.put('seo.json', JSON.stringify(j)).catch(() => {}));
+  return j;
+}
+async function pedir(u, ms) {
   const ctrl = new AbortController();
-  const t = setTimeout(() => ctrl.abort(), 2500);
+  const t = setTimeout(() => ctrl.abort(), ms);
   try {
-    const r = await fetch(fuente, {
+    const r = await fetch(u, {
       method: 'POST', signal: ctrl.signal,
       headers: { apikey: CLAVE_PUBLICA, Authorization: `Bearer ${CLAVE_PUBLICA}`, 'Content-Type': 'application/json' },
       body: '{}',
     });
     if (!r.ok) return null;
-    const j = await r.json();
-    if (!valido(j)) return null;
-    ctx.waitUntil(cache.put(CLAVE_CACHE, new Response(JSON.stringify(j), {
-      headers: { 'Content-Type': 'application/json', 'Cache-Control': `public, max-age=${CACHE_SEG}` },
-    })));
-    return j;
+    return await r.json();
   } catch (_) {
     return null;
   } finally {

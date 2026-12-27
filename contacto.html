@@ -59,6 +59,24 @@
   .info-row .k{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:3px}
   .info-row .v{color:var(--smoke);font-size:14px}
   .okmsg{color:#8FC9A8;font-size:13px;margin-top:12px;min-height:16px}
+  /* 27-dic · formulario real (antes abría el programa de correo) */
+  .field select{width:100%;background:rgba(0,0,0,.28);border:1px solid var(--line);border-radius:3px;
+    padding:13px 14px;color:var(--cream);font-family:var(--sans);font-size:14px}
+  .field select:focus{outline:none;border-color:var(--gold)}
+  .field option{background:#1B1219;color:var(--cream)}
+  .field .falta{border-color:#E0857C !important;box-shadow:0 0 0 1px #E0857C}
+  .field .ayuda{display:block;font-size:12px;color:var(--mauve);margin-top:6px}
+  .field .cuenta{float:right;font-size:11px;color:var(--mauve)}
+  .trampa{position:absolute!important;left:-9999px!important;width:1px;height:1px;overflow:hidden}
+  .btn-gold[disabled]{opacity:.6;cursor:wait}
+  .errmsg{color:#E0857C;font-size:13px;margin-top:12px;min-height:16px}
+  .hecho{border:1px solid rgba(143,201,168,.35);background:rgba(143,201,168,.06);border-radius:6px;padding:26px 24px}
+  .hecho h2{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--cream);margin:0 0 8px}
+  .hecho p{color:var(--smoke);font-size:14px;line-height:1.6;margin:0 0 10px}
+  .hecho .num{font-family:var(--serif);color:var(--gold);font-size:22px;letter-spacing:.06em}
+  .atajos{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 22px}
+  .atajos a{border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12px;color:var(--smoke)}
+  .atajos a:hover{border-color:var(--gold);color:var(--gold)}
   @media(max-width:720px){.grid{grid-template-columns:1fr;gap:28px}}
   footer{border-top:1px solid var(--line);padding:36px 0;text-align:center;color:var(--mauve);font-size:12px}
   footer a{margin:0 8px}
@@ -87,19 +105,46 @@
   <p class="updated" style="margin-bottom:34px" data-i18n="cn_sub">¿Dudas, prensa o quieres unirte como profesional? Escríbenos.</p>
   <div class="grid">
     <div>
-      <div class="field"><label data-i18n="ct_nombre">Nombre</label><input id="cName" data-i18n-ph="cn_ph_nombre" placeholder="Tu nombre"/></div>
-      <div class="field"><label data-i18n="ct_correo">Correo</label><input id="cEmail" type="email" data-i18n-ph="ph_email" placeholder="tu@correo.com"/></div>
-      <div class="field"><label data-i18n="cn_asunto">Asunto</label><input id="cSubject" data-i18n-ph="cn_ph_asunto" placeholder="¿En qué te ayudamos?"/></div>
-      <div class="field"><label data-i18n="cn_mensaje">Mensaje</label><textarea id="cMsg" rows="5" data-i18n-ph="cn_ph_mensaje" placeholder="Cuéntanos…"></textarea></div>
-      <button class="btn-gold" id="cSend" data-i18n="cn_enviar">Enviar mensaje</button>
-      <div class="okmsg" id="cOk"></div>
+      <!-- 27-dic-2026 · Formulario real: se guarda en Babyloon (panel → Soporte → Web) y avisa al
+           equipo por correo. Antes abría el programa de correo y, sin uno configurado, se perdía. -->
+      <div class="atajos">
+        <a href="seguimiento.html" data-i18n="cf_atajo_pedido">Seguir mi pedido</a>
+        <a href="envios-y-devoluciones.html" data-i18n="cp_envios">Envíos y devoluciones</a>
+        <a href="index.html#faq" data-i18n="cf_atajo_faq">Preguntas frecuentes</a>
+      </div>
+      <form id="cForm" novalidate>
+        <div class="field"><label for="cName" data-i18n="ct_nombre">Nombre</label><input id="cName" maxlength="80" autocomplete="name" data-i18n-ph="cn_ph_nombre" placeholder="Tu nombre"/></div>
+        <div class="field"><label for="cEmail" data-i18n="ct_correo">Correo</label><input id="cEmail" type="email" maxlength="160" autocomplete="email" data-i18n-ph="ph_email" placeholder="tu@correo.com"/><span class="ayuda" data-i18n="cf_email_ayuda">Te contestamos a este correo.</span></div>
+        <div class="field"><label for="cTema" data-i18n="cf_tema">¿Sobre qué es?</label>
+          <select id="cTema">
+            <option value="" data-i18n="cf_elige">Elige una opción</option>
+            <option value="pedido" data-i18n="cf_t_pedido">Un pedido de la Boutique</option>
+            <option value="cliente" data-i18n="cf_t_cliente">Soy clienta: servicios y reservas</option>
+            <option value="profesional" data-i18n="cf_t_profesional">Soy profesional de la belleza</option>
+            <option value="empresa" data-i18n="cf_t_empresa">Empresas, bodas y eventos</option>
+            <option value="prensa" data-i18n="cf_t_prensa">Prensa y colaboraciones</option>
+            <option value="otro" data-i18n="cf_t_otro">Otra cosa</option>
+          </select></div>
+        <div class="field" id="cPedidoF" hidden><label for="cPedido" data-i18n="cf_pedido">Número de pedido</label><input id="cPedido" maxlength="40" placeholder="BBL-XXXXXXXXXX"/><span class="ayuda" data-i18n="cf_pedido_ayuda">Está en el correo de confirmación. Si no lo tienes, déjalo vacío.</span></div>
+        <div class="field"><label for="cMsg"><span data-i18n="cn_mensaje">Mensaje</span> <span class="cuenta" id="cCuenta">0/3000</span></label><textarea id="cMsg" rows="6" maxlength="3000" data-i18n-ph="cn_ph_mensaje" placeholder="Cuéntanos…"></textarea></div>
+        <div class="trampa" aria-hidden="true"><label>Web<input id="cWeb" tabindex="-1" autocomplete="off"/></label></div>
+        <p class="ayuda" style="font-size:12px;color:var(--mauve);margin:0 0 16px"><span data-i18n="cf_privacidad">Usamos tus datos solo para contestarte.</span> <a href="privacidad.html" style="color:var(--gold)" data-i18n="foot_priv">Privacidad</a></p>
+        <button type="submit" class="btn-gold" id="cSend" data-i18n="cn_enviar">Enviar mensaje</button>
+        <div class="errmsg" id="cErr" role="alert"></div>
+      </form>
+      <div class="hecho" id="cHecho" hidden>
+        <h2 data-i18n="cf_ok_h">Mensaje recibido</h2>
+        <p><span data-i18n="cf_ok_num">Tu número de consulta:</span> <span class="num" id="cNum"></span></p>
+        <p data-i18n="cf_ok_p">Te contestamos por correo, normalmente en menos de 24 horas laborables. Guarda el número por si necesitas escribirnos otra vez.</p>
+        <a href="#" class="btn-gold" id="cOtro" style="display:inline-block;margin-top:8px" data-i18n="cf_otro">Escribir otro mensaje</a>
+      </div>
     </div>
     <aside class="info-card">
       <h3 class="brand" style="font-family:var(--serif)">Babyloon</h3>
       <div class="info-row"><div class="k" data-i18n="ct_correo">Correo</div><div class="v"><a href="mailto:hello@babyloon.app">hello@babyloon.app</a></div></div>
       <div class="info-row"><div class="k" data-i18n="cn_pros">Profesionales</div><div class="v"><a href="mailto:pro@babyloon.app">pro@babyloon.app</a></div></div>
       <div class="info-row"><div class="k" data-i18n="cn_legal">Legal</div><div class="v"><a href="mailto:legal@babyloon.app">legal@babyloon.app</a></div></div>
-      <div class="info-row"><div class="k" data-i18n="cn_zona">Zona</div><div class="v"><span data-i18n="cn_zona_v">Europa · América · Oriente Medio · Asia</span><br><span class="sub" data-i18n="cn_zona_b" style="font-size:.86em;opacity:.75">La Boutique envía a 16 países</span></div></div>
+      <div class="info-row"><div class="k" data-i18n="cn_zona">Zona</div><div class="v"><span data-i18n="cn_zona_v">Europa · América · Oriente Medio · Asia</span><br><span class="sub" data-i18n="cn_zona_b" style="font-size:.86em;opacity:.75">La Boutique envía a 21 países</span></div></div>
       <div class="info-row"><div class="k" data-i18n="cn_app">La app</div><div class="v"><a href="index.html#app" data-i18n="cn_descarga">Descarga Babyloon</a></div></div>
     </aside>
   </div>
@@ -115,17 +160,56 @@
 </main>
 <footer><div>© 2026 Babyloon · <a href="privacidad.html" data-i18n="foot_priv">Privacidad</a> · <a href="terminos.html" data-i18n="foot_terms">Términos</a> · <a href="envios-y-devoluciones.html" data-i18n="cp_envios">Envíos y devoluciones</a> · <a href="informacion-legal.html" data-i18n="cp_legal">Información legal</a> · <a href="index.html" data-i18n="cn_inicio">Inicio</a></div></footer>
 <script>
-  document.getElementById('cSend').addEventListener('click',function(){
-    var n=document.getElementById('cName').value.trim(),
-        e=document.getElementById('cEmail').value.trim(),
-        s=document.getElementById('cSubject').value.trim()||'Contacto desde la web',
-        m=document.getElementById('cMsg').value.trim(),
-        ok=document.getElementById('cOk');
-    if(!n||!e||!m){ok.style.color='#E0857C';ok.textContent='Completa nombre, correo y mensaje.';return;}
-    var body=encodeURIComponent('Nombre: '+n+'\nCorreo: '+e+'\n\n'+m);
-    window.location.href='mailto:hello@babyloon.app?subject='+encodeURIComponent(s)+'&body='+body;
-    ok.style.color='#8FC9A8';ok.textContent='Abriendo tu correo para enviar el mensaje…';
+/* 27-dic-2026 · Envío a la función `contacto` (valida, limita y guarda; avisa al equipo). */
+(function(){
+  var URL_F='https://qphatjblvojnfyghwmjy.supabase.co/functions/v1/contacto';
+  var K='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwaGF0amJsdm9qbmZ5Z2h3bWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3NTUyNTksImV4cCI6MjA5NDMzMTI1OX0.fd_maoPBLGKAGHqOcsmcAKWbTl_a0962TpV57f7u0ik';
+  var t0=Date.now();
+  function $(id){return document.getElementById(id);}
+  function T(k,d){try{return (window.BBL&&BBL.t&&BBL.t(k)!==k)?BBL.t(k):d;}catch(_){return d;}}
+  function idioma(){try{return (window.BBL&&BBL.lang)||document.documentElement.lang||'es';}catch(_){return 'es';}}
+  var EMAIL=/^[^\s@<>()",;:]+@[^\s@<>()",;:]+\.[a-z]{2,}$/i;
+  var f=$('cForm'), err=$('cErr'), btn=$('cSend');
+  // Si viene de un enlace con ?tema= o ?pedido=, se rellena solo.
+  try{ var q=new URLSearchParams(location.search);
+    if(q.get('tema')) $('cTema').value=q.get('tema');
+    if(q.get('pedido')){ $('cTema').value='pedido'; $('cPedido').value=q.get('pedido'); } }catch(_){}
+  function verPedido(){ $('cPedidoF').hidden = $('cTema').value!=='pedido'; }
+  $('cTema').addEventListener('change',verPedido); verPedido();
+  $('cMsg').addEventListener('input',function(){ $('cCuenta').textContent=this.value.length+'/3000'; });
+  ['cName','cEmail','cTema','cMsg'].forEach(function(id){ $(id).addEventListener('input',function(){ this.classList.remove('falta'); }); $(id).addEventListener('change',function(){ this.classList.remove('falta'); }); });
+  function marca(lista){
+    var nombres={nombre:['cName',T('ct_nombre','Nombre')],email:['cEmail',T('ct_correo','Correo')],tema:['cTema',T('cf_tema','Tema')],mensaje:['cMsg',T('cn_mensaje','Mensaje')]};
+    var et=[]; lista.forEach(function(k){ var n=nombres[k]; if(n){ $(n[0]).classList.add('falta'); et.push(n[1]); } });
+    var primero=nombres[lista[0]]; if(primero){ $(primero[0]).focus(); }
+    err.textContent=T('cf_e_faltan','Revisa estos campos:')+' '+et.join(', ');
+  }
+  f.addEventListener('submit',function(e){
+    e.preventDefault(); err.textContent='';
+    var d={ nombre:$('cName').value.trim(), email:$('cEmail').value.trim(), tema:$('cTema').value,
+      pedido:$('cPedido').value.trim(), mensaje:$('cMsg').value.trim(), web:$('cWeb').value,
+      t:Date.now()-t0, idioma:idioma(), pagina:location.pathname };
+    var faltan=[];
+    if(d.nombre.length<2) faltan.push('nombre');
+    if(!EMAIL.test(d.email)) faltan.push('email');
+    if(!d.tema) faltan.push('tema');
+    if(d.mensaje.length<10) faltan.push('mensaje');
+    if(faltan.length){ marca(faltan); if(faltan.indexOf('mensaje')>=0 && d.mensaje.length>0) err.textContent+=' · '+T('cf_e_corto','El mensaje es muy corto.'); return; }
+    if(d.tema!=='pedido') d.pedido='';
+    btn.disabled=true; btn.textContent=T('cf_enviando','Enviando…');
+    fetch(URL_F,{method:'POST',headers:{'Content-Type':'application/json',apikey:K,Authorization:'Bearer '+K},body:JSON.stringify(d)})
+      .then(function(r){ return r.json().catch(function(){return {ok:false};}).then(function(j){ j._s=r.status; return j; }); })
+      .then(function(j){
+        if(j.ok){ f.hidden=true; $('cNum').textContent=j.numero||'—'; $('cHecho').hidden=false; $('cHecho').scrollIntoView({behavior:'smooth',block:'center'}); return; }
+        if(j.error==='faltan'&&j.faltan){ marca(j.faltan); }
+        else if(j._s===429){ err.textContent=T('cf_e_muchos','Has enviado varios mensajes seguidos. Espera un poco o escríbenos a hello@babyloon.app.'); }
+        else { err.textContent=T('cf_e_red','No se ha podido enviar. Inténtalo otra vez o escríbenos a hello@babyloon.app.'); }
+      })
+      .catch(function(){ err.textContent=T('cf_e_red','No se ha podido enviar. Inténtalo otra vez o escríbenos a hello@babyloon.app.'); })
+      .then(function(){ btn.disabled=false; btn.textContent=T('cn_enviar','Enviar mensaje'); });
   });
+  $('cOtro').addEventListener('click',function(e){ e.preventDefault(); $('cMsg').value=''; $('cCuenta').textContent='0/3000'; $('cHecho').hidden=true; f.hidden=false; t0=Date.now(); $('cMsg').focus(); });
+})();
 </script>
 <script src="cookies.js?v=8"></script>
 <script src="presencia.js?v=4"></script>
@@ -133,7 +217,8 @@
 <script src="i18n.js?v=12"></script>
 <script src="i18n-titular.js?v=1"></script>
 <script src="i18n-auditoria.js?v=3"></script>
-<script src="i18n-paginas.js?v=5"></script>
+<script src="i18n-paginas.js?v=6"></script>
+<script src="i18n-contacto.js?v=1"></script>
 <script src="i18n-compania.js?v=4"></script>
 <script src="i18n-ciudad-nombres.js?v=3"></script>
 <script src="i18n-auth.js?v=1"></script>
