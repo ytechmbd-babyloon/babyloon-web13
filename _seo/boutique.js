@@ -477,7 +477,13 @@ ${rel.length ? `<h2>${esc(t.relacionados)}</h2><div class="rejilla">${rel.map((x
     const c = (cats || []).find((x) => x.slug === mc[1]) || null;
     const cat = c ? c.categoria : ps.find((x) => slug(x.category) === mc[1])?.category;
     if (!cat) return null;
-    const lista = ps.filter((x) => x.category === cat && seEnsenaEn(x, pais, oc));
+    /* 27-dic-2026 · Si en el país de quien mira no se vende nada de esta categoría (Google
+       entra desde EE. UU. y «Premium» solo se vende en España), antes salía un 404 y Search
+       Console rechazaba la página. Ahora se enseña lo que se vende en algún país: cada ficha
+       ya dice si está disponible donde estás. */
+    const enPais = ps.filter((x) => x.category === cat && seEnsenaEn(x, pais, oc));
+    const lista = enPais.length ? enPais
+      : ps.filter((x) => x.category === cat && Array.isArray(x.paises_de_venta) && x.paises_de_venta.length);
     if (!lista.length) return null;
     const catN = nombreCategoria(cats, cat, lang);
     const base = `/boutique/c/${mc[1]}`;
