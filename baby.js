@@ -41,8 +41,28 @@
   }
   // JESS escribe en prosa, no en HTML. Se respetan los saltos de línea
   // y poco más: todo lo demás va escapado.
+  // 27-dic · JESS escribe con un poco de formato (**negrita** y [texto](enlace)).
+  // Se pinta, con cuidado: solo enlaces a páginas de Babyloon (las relativas, como
+  // «lista-espera.html», pasan a https://babyloon.app/…) y siempre sobre texto ya escapado.
+  function enlaceSeguro(u) {
+    u = String(u || '').trim();
+    if (/^[a-z0-9][a-z0-9\-\/]*\.html([?#][^\s]*)?$/i.test(u)) u = 'https://babyloon.app/' + u.replace(/^\/+/, '');
+    if (/^\/[a-z0-9]/i.test(u)) u = 'https://babyloon.app' + u;
+    return /^https:\/\/([a-z0-9-]+\.)*babyloon\.app(\/[^\s"'<>]*)?$/i.test(u) ? u : null;
+  }
   function texto(s) {
-    return esc(s).replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
+    var h = esc(s);
+    h = h.replace(/\*\*([^*]+)\*\*/g, '$1');                       // **…** fuera (la negrita alrededor de enlaces rompía el enlace)
+    h = h.replace(/\[([^\]]{1,80})\]\(([^)\s]{1,300})\)/g, function (m, t, u) {
+      var url = enlaceSeguro(u.replace(/&amp;/g, '&'));
+      if (!url) return t;
+      var bonito = /\.html$/i.test(t) || /^https?:/i.test(t) ? t.replace(/\.html$/i, '').replace(/^https?:\/\//i, '').replace(/[-_]/g, ' ') : t;
+      return '<a href="' + url + '" target="_top" style="color:#C8A96A;text-decoration:underline">' + bonito + '</a>';
+    });
+    h = h.replace(/(^|[\s(])(https:\/\/(?:[a-z0-9-]+\.)*babyloon\.app\/[^\s<)]*)/gi, function (m, pre, u) {
+      return pre + '<a href="' + u + '" target="_top" style="color:#C8A96A;text-decoration:underline">' + u.replace(/^https:\/\//, '') + '</a>';
+    });
+    return h.replace(/\n{2,}/g, '<br><br>').replace(/\n/g, '<br>');
   }
 
   function cliente() {
