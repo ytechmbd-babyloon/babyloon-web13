@@ -26,6 +26,22 @@ import { boutique, fijarFuente, enlacesCategorias, fijarKV } from './boutique.js
 const SUPABASE = 'https://qphatjblvojnfyghwmjy.supabase.co';
 // Clave pública (rol anon), la misma que llevan las páginas de la web.
 const CLAVE_PUBLICA = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwaGF0amJsdm9qbmZ5Z2h3bWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3NTUyNTksImV4cCI6MjA5NDMzMTI1OX0.fd_maoPBLGKAGHqOcsmcAKWbTl_a0962TpV57f7u0ik';
+/* 27-dic-2026 · Las páginas que genera este programa (producto y categoría de la
+   Boutique, sitemap, feeds) no pasaban por _headers: salían sin cabeceras de
+   seguridad. Son LAS MISMAS de _headers: si se cambia una, se cambian las dos. */
+const SEGURIDAD = {
+  "Strict-Transport-Security": "max-age=31536000; includeSubDomains; preload",
+  "X-Frame-Options": "SAMEORIGIN",
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "geolocation=(self), camera=(self), microphone=(self), payment=(self), interest-cohort=()",
+  "Content-Security-Policy": "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'self'; form-action 'self'; script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://js.stripe.com https://*.js.stripe.com https://challenges.cloudflare.com https://static.cloudflareinsights.com https://connect.facebook.net https://analytics.tiktok.com https://www.googletagmanager.com https://s.pinimg.com https://ct.pinterest.com; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://descargas.babyloon.app https://qphatjblvojnfyghwmjy.supabase.co wss://qphatjblvojnfyghwmjy.supabase.co https://cdn.jsdelivr.net https://api.stripe.com https://link.com https://*.link.com https://*.livekit.cloud wss://*.livekit.cloud https://cloudflareinsights.com https://connect.facebook.net https://www.facebook.com https://analytics.tiktok.com https://*.tiktok.com https://*.tiktokw.us https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://ct.pinterest.com https://*.pinterest.com; frame-src https://challenges.cloudflare.com https://js.stripe.com https://*.js.stripe.com https://hooks.stripe.com https://link.com https://*.link.com https://ct.pinterest.com; worker-src 'self' blob:; upgrade-insecure-requests"
+};
+function conSeguridad(r) {
+  const h = new Headers(r.headers);
+  for (const [k, v] of Object.entries(SEGURIDAD)) if (!h.has(k)) h.set(k, v);
+  return new Response(r.body, { status: r.status, statusText: r.statusText, headers: h });
+}
 const CACHE_SEG = 300;
 const CLAVE_CACHE = 'https://babyloon.app/__seo/publicado.json';
 
@@ -45,7 +61,7 @@ export default {
         const seo = await publicado(env, ctx);
         if (!seo || !seo.datos.boutique || seo.datos.boutique.activa !== false) {
           const r = await boutique(request, url, ctx, CLAVE_PUBLICA, seo ? seo.datos.idiomas : null);
-          if (r) return r;
+          if (r) return conSeguridad(r);
         }
       } catch (e) { console.error('seo · boutique', ruta, e); }
       return env.ASSETS.fetch(request);
@@ -57,10 +73,10 @@ export default {
       try {
         const [cuerpo, tipo] = ruta === '/robots.txt' ? [robots(seo.datos), 'text/plain']
           : ruta === '/sitemap.xml' ? [sitemap(seo), 'application/xml'] : [llms(seo.datos), 'text/plain'];
-        return new Response(request.method === 'HEAD' ? null : cuerpo, {
+        return conSeguridad(new Response(request.method === 'HEAD' ? null : cuerpo, {
           headers: { 'Content-Type': `${tipo}; charset=utf-8`, 'Cache-Control': 'public, max-age=300',
                      'X-Babyloon-SEO': String(seo.numero) },
-        });
+        }));
       } catch (e) {
         console.error('seo · archivo', ruta, e);
         return env.ASSETS.fetch(request);
