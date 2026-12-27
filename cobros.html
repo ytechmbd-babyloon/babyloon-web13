@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Cobros · Babyloon Pro</title>
+<meta name="robots" content="noindex,nofollow" />
+<link href="fuentes.css?v=1" rel="stylesheet" />
+<!-- 23-dic-2026 · Aquí vuelve Stripe al terminar el alta de cobros (Stripe Connect) que se abre
+     desde la app Babyloon Pro. Antes la app mandaba a /cobros, que no existía: página muerta.
+     ?r=reintentar → el enlace de Stripe caducó (hay que volver a pedirlo desde la app). -->
+<style>
+  :root{
+    --ink:#0D0B0F;--plum:#241820;--plum-2:#1B1219;--gold:#C8A96A;
+    --cream:#F9F5EE;--smoke:#E8E0D5;--mauve:#8C7482;--mauve-dim:#6B5766;
+    --line:rgba(200,169,106,.16);--online:#3DD68C;--err:#E0857C;
+    --serif:'Cormorant Garamond',serif;--sans:'Jost',system-ui,sans-serif;
+    --gold-grad:linear-gradient(135deg,#8E723F 0%,#F3E0BC 42%,#C9A96E 72%,#9C8050 100%);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;
+    line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;
+    display:flex;align-items:center;justify-content:center;padding:24px}
+  a{color:var(--gold);text-decoration:none}
+  .caja{width:min(430px,100%);border:1px solid var(--line);border-radius:16px;
+    background:var(--plum-2);padding:34px 30px;text-align:center}
+  .inf{margin:0 auto 16px;display:block}
+  .inf path{stroke:url(#gg);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  h1{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.15;margin-bottom:8px}
+  .sub{color:var(--mauve);font-size:13.5px;margin-bottom:24px}
+  .campo{text-align:left;margin-bottom:14px;position:relative}
+  .campo label{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--mauve);margin-bottom:6px}
+  .campo input{width:100%;background:rgba(0,0,0,.3);border:1px solid var(--line);
+    border-radius:10px;color:var(--cream);font-family:var(--sans);font-size:15px;
+    padding:13px 46px 13px 14px}
+  .campo input:focus{outline:none;border-color:var(--gold)}
+  .ojo{position:absolute;right:6px;bottom:5px;width:34px;height:34px;background:none;border:none;
+    cursor:pointer;color:var(--mauve);display:flex;align-items:center;justify-content:center;padding:0}
+  .ojo:hover{color:var(--gold)}
+  .ojo svg{width:19px;height:19px;stroke:currentColor;fill:none;stroke-width:1.6}
+  .fuerza{height:3px;border-radius:2px;background:rgba(249,245,238,.08);overflow:hidden;margin:-6px 0 16px}
+  .fuerza i{display:block;height:100%;width:0;background:var(--gold-grad);transition:width .3s}
+  .go{width:100%;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;
+    font-weight:500;color:var(--ink);padding:14px;border-radius:10px;border:none;
+    background:var(--gold-grad);background-size:180% 180%;cursor:pointer;transition:.3s}
+  .go:hover{background-position:100% 0}
+  .go:disabled{opacity:.5;cursor:default}
+  .msg{margin-top:16px;font-size:13.5px;line-height:1.55;min-height:20px}
+  .msg.err{color:var(--err)} .msg.ok{color:var(--online)}
+  .pie{margin-top:22px;font-size:12.5px;color:var(--mauve-dim)}
+  .reenviar{display:block;margin:14px auto 0;background:none;border:none;color:#8C7482;font:inherit;font-size:12.5px;
+    cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+  .reenviar:hover{color:#C8A96A} .reenviar:disabled{opacity:.5;cursor:default}
+
+  .ok-ico{width:58px;height:58px;border-radius:50%;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;
+    border:1.5px solid var(--online);color:var(--online)}
+  .ok-ico.aviso{border-color:var(--gold);color:var(--gold)}
+  .ok-ico svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  ol.pasos{list-style:none;text-align:left;margin:4px 0 22px;padding:0;counter-reset:p}
+  ol.pasos li{counter-increment:p;position:relative;padding:0 0 12px 38px;font-size:14px;color:var(--smoke)}
+  ol.pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:26px;height:26px;border-radius:50%;
+    border:1px solid var(--line);color:var(--gold);font-size:12.5px;display:flex;align-items:center;justify-content:center}
+  .nota{font-size:12.5px;color:var(--mauve);margin-top:16px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs>
+  <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#8E723F"/><stop offset=".42" stop-color="#F3E0BC"/>
+    <stop offset=".72" stop-color="#C9A96E"/><stop offset="1" stop-color="#9C8050"/>
+  </linearGradient></defs></svg>
+<main class="caja">
+  <svg class="inf" width="46" height="23" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>
+  <div class="ok-ico" id="ico"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+  <h1 id="t">Alta de cobros enviada</h1>
+  <p class="sub" id="s">Has terminado el formulario de Stripe. Ya puedes cerrar esta página.</p>
+  <ol class="pasos" id="pasos"></ol>
+  <a id="panel" href="profesional.html?cobros=vuelta" style="display:inline-block;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:2px">Abrir mi panel profesional</a>
+  <p class="nota" id="n">¿Tienes dudas? Escríbenos desde la app (Ayuda) o a boutique@babyloon.app.</p>
+</main>
+<script>
+(function(){
+  var T={
+    es:{t:'Alta de cobros enviada',s:'Has terminado el formulario de Stripe. Ya puedes cerrar esta página.',
+      p:['Vuelve a la app <b>Babyloon Pro</b>.','La app comprueba tu estado sola al volver.','Si Stripe todavía revisa tus datos, verás «En revisión»: suele tardar unos minutos y te avisamos.'],
+      b:'Abrir mi panel profesional (web)',n:'¿Dudas? Escríbenos desde la app (Ayuda) o a boutique@babyloon.app.',
+      rt:'El enlace de Stripe ha caducado',rs:'Por seguridad, el enlace del alta dura unos minutos. No se ha perdido nada de lo que ya rellenaste.',
+      rp:['Vuelve a la app <b>Babyloon Pro</b>.','Pulsa otra vez «Configurar cobros».','Stripe te abrirá un enlace nuevo y seguirás donde lo dejaste.']},
+    en:{t:'Payout setup submitted',s:'You have finished the Stripe form. You can close this page now.',
+      p:['Go back to the <b>Babyloon Pro</b> app.','The app checks your status by itself when you return.','If Stripe is still reviewing your details you\'ll see «Under review»: it usually takes a few minutes and we\'ll let you know.'],
+      b:'Open my professional panel (web)',n:'Questions? Write to us from the app (Help) or at boutique@babyloon.app.',
+      rt:'The Stripe link has expired',rs:'For security, the setup link only lasts a few minutes. Nothing you filled in has been lost.',
+      rp:['Go back to the <b>Babyloon Pro</b> app.','Tap «Set up payouts» again.','Stripe will open a new link and you\'ll continue where you left off.']},
+    fr:{t:'Configuration des paiements envoyée',s:'Vous avez terminé le formulaire Stripe. Vous pouvez fermer cette page.',
+      p:['Revenez dans l\'app <b>Babyloon Pro</b>.','L\'app vérifie votre statut toute seule à votre retour.','Si Stripe vérifie encore vos données, vous verrez « En cours de vérification » : cela prend quelques minutes et nous vous prévenons.'],
+      b:'Ouvrir mon espace professionnel (web)',n:'Des questions ? Écrivez-nous depuis l\'app (Aide) ou à boutique@babyloon.app.',
+      rt:'Le lien Stripe a expiré',rs:'Par sécurité, le lien n\'est valable que quelques minutes. Rien de ce que vous avez rempli n\'est perdu.',
+      rp:['Revenez dans l\'app <b>Babyloon Pro</b>.','Touchez à nouveau « Configurer les paiements ».','Stripe ouvrira un nouveau lien et vous reprendrez là où vous en étiez.']},
+    de:{t:'Auszahlungen eingerichtet',s:'Du hast das Stripe-Formular abgeschlossen. Du kannst diese Seite jetzt schließen.',
+      p:['Kehre zur App <b>Babyloon Pro</b> zurück.','Die App prüft deinen Status automatisch.','Prüft Stripe deine Daten noch, siehst du „In Prüfung“: Das dauert meist ein paar Minuten, wir sagen dir Bescheid.'],
+      b:'Mein Profi-Bereich öffnen (Web)',n:'Fragen? Schreib uns in der App (Hilfe) oder an boutique@babyloon.app.',
+      rt:'Der Stripe-Link ist abgelaufen',rs:'Aus Sicherheitsgründen gilt der Link nur wenige Minuten. Deine Angaben sind nicht verloren.',
+      rp:['Kehre zur App <b>Babyloon Pro</b> zurück.','Tippe erneut auf „Auszahlungen einrichten“.','Stripe öffnet einen neuen Link und du machst dort weiter, wo du warst.']},
+    it:{t:'Configurazione dei pagamenti inviata',s:'Hai completato il modulo di Stripe. Ora puoi chiudere questa pagina.',
+      p:['Torna nell\'app <b>Babyloon Pro</b>.','L\'app controlla da sola il tuo stato al rientro.','Se Stripe sta ancora verificando i tuoi dati vedrai «In verifica»: di solito bastano pochi minuti e ti avvisiamo.'],
+      b:'Apri il mio pannello professionale (web)',n:'Dubbi? Scrivici dall\'app (Aiuto) o a boutique@babyloon.app.',
+      rt:'Il link di Stripe è scaduto',rs:'Per sicurezza il link dura pochi minuti. Non hai perso nulla di quanto compilato.',
+      rp:['Torna nell\'app <b>Babyloon Pro</b>.','Tocca di nuovo «Configura pagamenti».','Stripe aprirà un nuovo link e riprenderai da dove eri rimasta.']},
+    pt:{t:'Configuração de pagamentos enviada',s:'Terminaste o formulário da Stripe. Já podes fechar esta página.',
+      p:['Volta à app <b>Babyloon Pro</b>.','A app verifica o teu estado sozinha quando voltas.','Se a Stripe ainda estiver a rever os teus dados, verás «Em revisão»: costuma demorar poucos minutos e avisamos-te.'],
+      b:'Abrir o meu painel profissional (web)',n:'Dúvidas? Escreve-nos pela app (Ajuda) ou para boutique@babyloon.app.',
+      rt:'O link da Stripe expirou',rs:'Por segurança, o link dura poucos minutos. Não perdeste nada do que já preencheste.',
+      rp:['Volta à app <b>Babyloon Pro</b>.','Toca outra vez em «Configurar pagamentos».','A Stripe abre um link novo e continuas onde ficaste.']}
+  };
+  var q=new URLSearchParams(location.search);
+  var l=(q.get('lang')||navigator.language||'es').slice(0,2).toLowerCase(); if(!T[l]) l='en';
+  var x=T[l], caduco=q.get('r')==='reintentar';
+  document.documentElement.lang=l;
+  function $(i){return document.getElementById(i)}
+  $('t').textContent=caduco?x.rt:x.t; $('s').textContent=caduco?x.rs:x.s;
+  $('pasos').innerHTML=(caduco?x.rp:x.p).map(function(p){return '<li>'+p+'</li>'}).join('');
+  $('n').textContent=x.n; $('panel').textContent=x.b;
+  if(caduco){ $('ico').className='ok-ico aviso'; $('ico').innerHTML='<svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg>';
+    $('panel').href='profesional.html?cobros=reintentar'; }
+  document.title=(caduco?x.rt:x.t)+' · Babyloon Pro';
+})();
+</script>
+</body>
+</html>
