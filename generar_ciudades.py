@@ -537,7 +537,8 @@ def sitemap(ciudades, cuando):
     fijas = ["index.html", "como-funciona.html", "boutique.html", "academia.html",
              "regalo.html", "profesionales.html", "lista-espera.html",
              "contacto.html", "terminos.html", "privacidad.html",
-             "novias.html", "masterclass.html", "para-profesionales.html"]
+             "novias.html", "masterclass.html", "para-profesionales.html",
+             "empresas.html"]
     urls = [f"<url><loc>{SITIO}/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>"]
     for f in fijas:
         if f == "index.html":

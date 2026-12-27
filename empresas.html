@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Empresas y creadores | Babyloon</title>
+<meta name="description" content="Maquillaje, peluquería y estética a domicilio para empresas, wedding planners, productoras y creadores de contenido: presupuesto a medida, profesionales verificados y colaboraciones mixtas." />
+<meta name="robots" content="index, follow" />
+<meta name="theme-color" content="#0D0B0F" />
+<link rel="canonical" href="https://babyloon.app/empresas.html" />
+<link rel="icon" href="favicon.svg" type="image/svg+xml" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Babyloon" />
+<meta property="og:title" content="Empresas y creadores | Babyloon" />
+<meta property="og:description" content="Presupuesto a medida, profesionales verificados de la zona y colaboraciones mixtas para eventos, rodajes y contenidos." />
+<meta property="og:url" content="https://babyloon.app/empresas.html" />
+<meta property="og:image" content="https://babyloon.app/og-image.png" />
+<link href="fuentes.css?v=1" rel="stylesheet" />
+<style>
+  :root{--ink:#0D0B0F;--plum:#241820;--plum-2:#1B1219;--gold:#C8A96A;--cream:#F9F5EE;--smoke:#E8E0D5;
+    --mauve:#8C7482;--line:rgba(200,169,106,.16);--serif:'Cormorant Garamond',serif;--sans:'Jost',system-ui,sans-serif;
+    --gold-grad:linear-gradient(135deg,#8E723F,#F3E0BC 42%,#C9A96E 72%,#9C8050)}
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--ink);color:var(--cream);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1100px;margin:0 auto;padding:0 28px}
+  .inf path{stroke:url(#gg);stroke-width:3;fill:none;stroke-linecap:round;stroke-linejoin:round}
+  .eyebrow{font-size:11px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);font-weight:500}
+  .gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .btn{font-family:var(--sans);font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;cursor:pointer;border:none;padding:15px 30px;border-radius:2px;display:inline-block;transition:.28s;text-align:center}
+  .btn-gold{color:var(--ink);background:var(--gold-grad);background-size:180% 180%}
+  .btn-gold:hover{background-position:100% 0}
+  .btn-ghost{color:var(--cream);border:1px solid var(--line);background:transparent}
+  .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  header{position:sticky;top:0;z-index:50;background:rgba(13,11,15,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
+  .brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:24px;flex:none}
+  .nav a.back{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--smoke);text-align:right}
+
+  /* ── Portada ──────────────────────────────────────────────────── */
+  .hero{text-align:center;padding:84px 0 62px;position:relative}
+  .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(52% 70% at 50% 0%,rgba(200,169,106,.11),transparent 70%)}
+  .hero h1{font-family:var(--serif);font-weight:300;font-size:clamp(38px,6.4vw,70px);line-height:1.06;margin:16px 0 18px;position:relative;text-wrap:balance}
+  .hero p{color:var(--smoke);max-width:600px;margin:0 auto 30px;font-size:16px;position:relative}
+  .hero .cta{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;position:relative}
+
+  section.blk{padding:62px 0;border-top:1px solid rgba(249,245,238,.06)}
+  .blk h2{font-family:var(--serif);font-weight:400;font-size:clamp(27px,3.9vw,42px);margin-bottom:14px;text-wrap:balance}
+  .blk .sub{color:var(--mauve);max-width:60ch;margin-bottom:34px}
+  .center{text-align:center}
+  .center .sub{margin-left:auto;margin-right:auto}
+
+  /* ── El dinero: la calculadora ────────────────────────────────── */
+  .dinero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:34px;align-items:start}
+  .calc{border:1px solid var(--line);border-radius:18px;background:rgba(27,18,25,.55);padding:26px 24px;min-width:0}
+  .calc label{display:block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--gold);margin-bottom:10px}
+  .calc .campo{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:22px}
+  .calc input{flex:1;min-width:0;background:none;border:none;color:var(--cream);font-family:var(--serif);font-size:38px;font-weight:400;width:100%}
+  .calc input:focus{outline:none}
+  .calc .cur{font-family:var(--serif);font-size:24px;color:var(--mauve);flex:none}
+  .fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:9px 0;font-size:14.5px;color:var(--smoke)}
+  .fila .v{font-variant-numeric:tabular-nums;white-space:nowrap}
+  .fila.resta{color:var(--mauve)}
+  .fila.total{border-top:1px solid var(--line);margin-top:8px;padding-top:15px;font-size:16px;color:var(--cream)}
+  .fila.total .v{font-family:var(--serif);font-size:28px;color:var(--gold)}
+  .tramos{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+  .tramos b{font-weight:400;border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-size:12px;color:var(--smoke)}
+  .tramos b i{font-style:normal;color:var(--gold)}
+  .nota{font-size:12.5px;color:var(--mauve);margin-top:16px;line-height:1.55}
+
+  /* ── Listas de beneficio ──────────────────────────────────────── */
+  .cosas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+  .cosa{border-left:1px solid var(--line);padding:2px 0 2px 18px;min-width:0}
+  .cosa h3{font-family:var(--serif);font-size:21px;font-weight:400;margin-bottom:7px}
+  .cosa p{color:var(--mauve);font-size:14px}
+  .lista{list-style:none;display:grid;gap:13px;margin-top:6px}
+  .lista li{position:relative;padding-left:22px;color:var(--smoke);font-size:15px}
+  .lista li::before{content:"";position:absolute;left:0;top:10px;width:7px;height:7px;border-radius:50%;background:var(--gold-grad)}
+  .dos{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:start}
+
+  /* ── El seguro: sólo se pinta si existe ───────────────────────── */
+  .seguro{border:1px solid var(--line);border-radius:18px;padding:26px 24px;background:rgba(36,24,32,.4)}
+  .seguro .quien{font-size:12.5px;color:var(--mauve);margin-top:14px}
+  .seguro .quien b{color:var(--smoke);font-weight:400}
+
+  /* ── Pasos ────────────────────────────────────────────────────── */
+  .pasos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;text-align:center}
+  .pasos .n{font-family:var(--serif);color:var(--gold);font-size:15px;letter-spacing:.2em;margin-bottom:10px;display:block}
+  .pasos h3{font-family:var(--serif);font-size:22px;font-weight:500;margin-bottom:7px}
+  .pasos p{color:var(--mauve);font-size:14px}
+
+  .cierre{text-align:center;padding:76px 0 84px}
+  .cierre h2{margin-bottom:14px}
+  .cierre p{color:var(--smoke);max-width:52ch;margin:0 auto 28px}
+
+  footer{border-top:1px solid var(--line);padding:38px 0;text-align:center;color:var(--mauve);font-size:12px}
+  footer a{color:var(--smoke)}footer a:hover{color:var(--gold)}
+  footer .pies{display:flex;gap:18px;justify-content:center;flex-wrap:wrap;margin-bottom:12px}
+
+  @media(max-width:860px){
+    .dinero,.dos{grid-template-columns:1fr;gap:30px}
+    .cosas,.pasos{grid-template-columns:1fr}
+  }
+  @media(max-width:420px){
+    .wrap{padding:0 16px}
+    .nav{height:64px}
+    .brand{font-size:20px}
+    .nav a.back{font-size:11px}
+    .calc input{font-size:32px}
+    .fila.total .v{font-size:24px}
+  }
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+  /* ── Empresas ─────────────────────────────────────────────────── */
+  .cosas.cuatro{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .pasos.cinco{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .tres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:8px}
+  .tres > div{border:1px solid var(--line);border-radius:16px;padding:20px 18px;background:rgba(27,18,25,.45);min-width:0}
+  .tres h3{font-family:var(--serif);font-size:20px;font-weight:400;margin-bottom:6px;color:var(--gold)}
+  .tres p{color:var(--smoke);font-size:14px}
+  @media(max-width:1000px){.cosas.cuatro{grid-template-columns:repeat(2,minmax(0,1fr))}.pasos.cinco{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-width:860px){.tres{grid-template-columns:1fr}}
+  @media(max-width:560px){.cosas.cuatro,.pasos.cinco{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E723F"/><stop offset=".42" stop-color="#F3E0BC"/><stop offset=".72" stop-color="#C9A96E"/><stop offset="1" stop-color="#9C8050"/></linearGradient></defs></svg>
+
+<header><div class="wrap nav">
+  <a href="index.html" class="brand notranslate" translate="no"><svg class="inf" width="36" height="18" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>Babyloon</a>
+  <a href="index.html" class="back" data-i18n="pp_volver">← Inicio</a>
+</div></header>
+
+<!-- ═══ PORTADA ═══ -->
+<section class="hero"><div class="wrap">
+  <span class="eyebrow" data-i18n="em_eyebrow">Empresas y creadores</span>
+  <h1><span data-i18n="em_h1a">Belleza profesional para tus eventos,</span> <span class="gold-text" data-i18n="em_h1b">rodajes y contenidos.</span></h1>
+  <p data-i18n="em_lead">Para empresas, wedding planners, productoras, agencias y creadores de contenido. Pides el encargo, te preparamos un presupuesto a medida y eliges entre las ofertas de profesionales verificados.</p>
+  <div class="cta">
+    <a class="btn btn-gold" href="index.html#app" data-i18n="em_cta1">Darme de alta en la app</a>
+    <a class="btn btn-ghost" href="#como" data-i18n="em_cta2">Cómo funciona</a>
+  </div>
+</div></section>
+
+<!-- ═══ PARA QUIÉN ═══ -->
+<section class="blk"><div class="wrap">
+  <span class="eyebrow" data-i18n="em_quien_eyebrow">Para quién</span>
+  <h2 data-i18n="em_quien_h2">Un mismo equipo para cada tipo de encargo</h2>
+  <div class="cosas cuatro">
+    <div class="cosa"><h3 data-i18n="em_q1t">Wedding planners</h3><p data-i18n="em_q1d">Novias, madrinas, madres e invitados, con el equipo que haga falta y a la hora exacta.</p></div>
+    <div class="cosa"><h3 data-i18n="em_q2t">Productoras</h3><p data-i18n="em_q2d">Videoclips, cine, series y publicidad: maquillaje y peluquería en el set.</p></div>
+    <div class="cosa"><h3 data-i18n="em_q3t">Creadores de contenido</h3><p data-i18n="em_q3d">YouTube, Instagram o TikTok: sesiones, campañas y colaboraciones.</p></div>
+    <div class="cosa"><h3 data-i18n="em_q4t">Empresas y agencias</h3><p data-i18n="em_q4d">Eventos corporativos, lanzamientos, ferias y sesiones de fotos.</p></div>
+  </div>
+</div></section>
+
+<!-- ═══ VENTAJAS ═══ -->
+<section class="blk"><div class="wrap dos">
+  <div>
+    <span class="eyebrow" data-i18n="em_ven_eyebrow">Por qué Babyloon</span>
+    <h2 data-i18n="em_ven_h2">Precio claro, profesionales verificados y tú decides</h2>
+    <ul class="lista">
+      <li data-i18n="em_v1">Presupuesto a medida con precio mínimo y máximo: sabes desde el principio cuánto vas a pagar.</li>
+      <li data-i18n="em_v2">Te hacen ofertas profesionales verificados de la zona o que van a estar allí esos días.</li>
+      <li data-i18n="em_v3">Ves las ofertas según llegan y eliges la que prefieras.</li>
+      <li data-i18n="em_v4">Comisión reducida para empresas y creadores, más baja que en una reserva normal.</li>
+    </ul>
+    <div class="tramos" id="emTramos" hidden></div>
+  </div>
+  <div class="seguro">
+    <span class="eyebrow" data-i18n="em_mix_eyebrow">Colaboración mixta</span>
+    <h2 style="font-size:clamp(24px,3.2vw,34px);margin-top:10px" data-i18n="em_mix_h2">Una parte en dinero y otra en visibilidad</h2>
+    <p class="sub" style="margin-bottom:0" data-i18n="em_mix_p">Si creas contenido, puedes pagar una parte del encargo en dinero y el resto con publicaciones en tus redes. La comisión de Babyloon solo se aplica a la parte en dinero.</p>
+  </div>
+</div></section>
+
+<section class="blk"><div class="wrap center">
+  <span class="eyebrow" data-i18n="em_gana_eyebrow">Ganan los tres</span>
+  <h2 data-i18n="em_gana_h2">Una colaboración que beneficia a todos</h2>
+  <div class="tres" style="text-align:left">
+    <div><h3 data-i18n="em_g1t">Quien encarga</h3><p data-i18n="em_g1d">Consigue un equipo profesional a mejor precio y contenido de calidad.</p></div>
+    <div><h3 data-i18n="em_g2t">Cada profesional</h3><p data-i18n="em_g2d">Cobra su trabajo y gana visibilidad ante una audiencia nueva.</p></div>
+    <div><h3 data-i18n="em_g3t">Babyloon</h3><p data-i18n="em_g3d">Crece la comunidad, y con ella, más trabajo para todo el mundo.</p></div>
+  </div>
+</div></section>
+
+<!-- ═══ CÓMO FUNCIONA ═══ -->
+<section class="blk" id="como"><div class="wrap center">
+  <span class="eyebrow" data-i18n="em_como_eyebrow">Cómo funciona</span>
+  <h2 data-i18n="em_como_h2">Cinco pasos, todo desde la app</h2>
+  <p class="sub" data-i18n="em_como_sub">El alta es gratuita. Cada solicitud la revisa el equipo de Babyloon.</p>
+  <div class="pasos cinco">
+    <div><span class="n">01</span><h3 data-i18n="em_p1t">Alta</h3><p data-i18n="em_p1d">En la app, en Perfil → Empresas y creadores. Revisamos tu solicitud.</p></div>
+    <div><span class="n">02</span><h3 data-i18n="em_p2t">Encargo</h3><p data-i18n="em_p2d">Fecha, lugar, personas y servicios. Y, si quieres, colaboración mixta.</p></div>
+    <div><span class="n">03</span><h3 data-i18n="em_p3t">Presupuesto</h3><p data-i18n="em_p3d">Te preparamos un rango de precio mínimo y máximo. Lo apruebas o no.</p></div>
+    <div><span class="n">04</span><h3 data-i18n="em_p4t">Ofertas</h3><p data-i18n="em_p4d">Cada profesional de la zona hace su oferta dentro del rango.</p></div>
+    <div><span class="n">05</span><h3 data-i18n="em_p5t">Eliges</h3><p data-i18n="em_p5d">Escoges la oferta que más te guste y nos encargamos del resto.</p></div>
+  </div>
+</div></section>
+
+<!-- ═══ CIERRE ═══ -->
+<section class="cierre"><div class="wrap">
+  <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.2vw,46px)"><span data-i18n="em_fin_h2a">Tu próximo evento,</span> <span class="gold-text" data-i18n="em_fin_h2b">en las mejores manos.</span></h2>
+  <p data-i18n="em_fin_p">Descarga la app, entra en Perfil → Empresas y creadores y envía tu solicitud.</p>
+  <a class="btn btn-gold" href="index.html#app" data-i18n="em_cta1">Darme de alta en la app</a>
+</div></section>
+
+<footer><div class="wrap">
+  <div class="pies">
+    <a href="index.html" data-i18n="pp_volver">← Inicio</a>
+    <a href="novias.html" data-i18n="em_pie_novias">Novias</a>
+    <a href="para-profesionales.html" data-i18n="em_pie_pros">Para profesionales</a>
+    <a href="terminos.html" data-i18n="foot_terms">Términos</a>
+    <a href="privacidad.html" data-i18n="foot_priv">Privacidad</a>
+    <a href="contacto.html" data-i18n="foot_contact">Contacto</a>
+  </div>
+  <div>© <span id="emAnio"></span> Babyloon</div>
+</div></footer>
+
+<script src="app-link.js?v=2"></script>
+<script src="cookies.js?v=8"></script>
+<script src="presencia.js?v=4"></script>
+<script src="supabase-js-2.117.1.min.js"></script>
+<script src="conexion.js?v=1"></script>
+<script src="i18n.js?v=12"></script>
+<script src="i18n-paginas.js?v=5"></script>
+<script src="i18n-pro.js?v=1"></script>
+<script src="i18n-empresas.js?v=1"></script>
+<script src="i18n-baby.js?v=3"></script>
+<script src="baby.js?v=4"></script>
+
+<script>
+/* empresas.html · 27-dic-2026
+   Las comisiones no se escriben aquí: se leen de comisiones_publicas(),
+   que solo devuelve tasas firmadas y vigentes. Si no hay, no se enseñan. */
+(function () {
+  'use strict';
+  var SB_URL = 'https://qphatjblvojnfyghwmjy.supabase.co';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwaGF0amJsdm9qbmZ5Z2h3bWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM2MjYwMDMsImV4cCI6MjA2OTIwMjAwM30.KLZ3QWNBUPTnlZEBW9OjWxLSJJ8DuNKYHKGJ5tkXJmQ';
+  var sb = null;
+  try {
+    sb = window.__sbClient || (window.supabase && window.supabase.createClient ? window.supabase.createClient(SB_URL, SB_KEY) : null);
+    window.__sbClient = window.__sbClient || sb;
+  } catch (_) { sb = null; }
+  var anio = document.getElementById('emAnio');
+  if (anio) anio.textContent = new Date().getFullYear();
+  var COM = null;
+  function T(k, d) { try { var v = window.BBL && BBL.t(k); return (v && v !== k) ? v : (d || ''); } catch (_) { return d || ''; } }
+  function esc(s) { return (s == null ? '' : String(s)).replace(/[<>&"]/g, function (c) { return ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;' })[c]; }); }
+  function pintar() {
+    var caja = document.getElementById('emTramos');
+    if (!caja) return;
+    if (!COM || (!COM.empresa && !COM.colaboracion)) { caja.hidden = true; return; }
+    var html = '';
+    [['empresa', 'em_tramo_emp', 'Encargos'], ['colaboracion', 'em_tramo_col', 'Colaboraciones mixtas']].forEach(function (x) {
+      if (!COM[x[0]]) return;
+      html += '<b>' + esc(T(x[1], x[2])) + ' <i>' + esc(String(COM[x[0]].pct).replace('.00', '')) + ' %</i></b>';
+    });
+    caja.innerHTML = html;
+    caja.hidden = false;
+  }
+  async function traer() {
+    if (!sb || !sb.rpc) return;
+    try {
+      var r = await sb.rpc('comisiones_publicas', { p_country: null });
+      if (r && !r.error && r.data && r.data.hay) COM = r.data.tramos || null;
+    } catch (_) {}
+    pintar();
+  }
+  document.addEventListener('bbl:lang', pintar);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', traer); else traer();
+})();
+</script>
+
+</body>
+</html>
