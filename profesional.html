@@ -405,7 +405,7 @@
   </linearGradient></defs></svg>
 
 <header><div class="nav">
-  <a href="index.html" class="brand">
+  <a href="index.html" class="brand notranslate" translate="no">
     <svg class="inf" width="36" height="18" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>
     Babyloon <span class="pro-tag">Pro</span>
   </a>
@@ -996,7 +996,7 @@
     .foot{margin-top:40px;color:#999;font-size:11px;text-align:center;border-top:1px solid #eee;padding-top:16px}
     @media print{body{margin:0}}</style>
 </head><body>
-    <div class="top"><div><div class="brand">&#8734; Babyloon</div><div class="muted">${isC?'Factura de comisión':(inv.simplificada?'Factura simplificada':'Factura de servicio')}</div></div>
+    <div class="top"><div><div class="brand notranslate" translate="no">&#8734; Babyloon</div><div class="muted">${isC?'Factura de comisión':(inv.simplificada?'Factura simplificada':'Factura de servicio')}</div></div>
     <div style="text-align:right"><div><b>${esc(inv.invoice_number||'')}</b></div><div class="muted">${d}</div>${inv.operation_date&&String(inv.operation_date).slice(0,10)!==String(inv.issued_at||'').slice(0,10)?`<div class="muted">Fecha de la operación: ${new Date(inv.operation_date).toLocaleDateString('es-ES')}</div>`:''}</div></div>
     <div class="parts"><div><div class="lbl">Emisor</div>${issuer}${issuerId}</div>
       <div style="text-align:right"><div class="lbl">${isC?'Profesional':'Cliente'}</div>${recip}${recipId}</div></div>

@@ -263,16 +263,24 @@
   .svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
   .svc-card{position:relative;aspect-ratio:4/5;border-radius:12px;overflow:hidden;display:block;border:1px solid var(--line)}
   .svc-card img{width:100%;height:100%;object-fit:cover;filter:brightness(.7);transition:transform 1.3s cubic-bezier(.2,.8,.2,1),filter .9s}
-  .svc-card:hover img{transform:scale(1.07);filter:brightness(.86)}
   .svc-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(13,11,15,.9))}
   .svc-card .svc-cap{position:absolute;left:24px;right:18px;bottom:24px;z-index:2}
   .svc-card .svc-cap .ec{font-family:var(--serif);font-size:14px;letter-spacing:.2em;color:var(--gold)}
   .svc-card .svc-cap h3{font-family:var(--serif);font-size:clamp(24px,2.6vw,32px);font-weight:400;color:var(--cream);margin-top:4px;line-height:1.05}
   .svc-card .svc-desc{color:var(--smoke);font-size:13px;line-height:1.5;max-height:0;opacity:0;overflow:hidden;transition:max-height .55s ease,opacity .4s ease,margin .4s}
   .svc-card .svc-book{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--gold);max-height:0;opacity:0;overflow:hidden;transition:.4s}
-  .svc-card:hover .svc-desc,.svc-card.open .svc-desc{max-height:180px;opacity:1;margin-top:10px}
-  .svc-card:hover .svc-book,.svc-card.open .svc-book{max-height:30px;opacity:1;margin-top:12px}
-  .svc-card:hover::after,.svc-card.open::after{background:linear-gradient(180deg,transparent 20%,rgba(13,11,15,.94))}
+  /* 27-dic · El «pasar el ratón» solo donde hay ratón. En el móvil, tras tocar una
+     tarjeta, el navegador la deja como «con el ratón encima» y la descripción no se
+     cerraba con la ×: la abría el :hover aunque se quitara «open». */
+  .svc-card.open .svc-desc{max-height:180px;opacity:1;margin-top:10px}
+  .svc-card.open .svc-book{max-height:30px;opacity:1;margin-top:12px}
+  .svc-card.open::after{background:linear-gradient(180deg,transparent 20%,rgba(13,11,15,.94))}
+  @media(hover:hover){
+    .svc-card:hover img{transform:scale(1.07);filter:brightness(.86)}
+    .svc-card:hover .svc-desc{max-height:180px;opacity:1;margin-top:10px}
+    .svc-card:hover .svc-book{max-height:30px;opacity:1;margin-top:12px}
+    .svc-card:hover::after{background:linear-gradient(180deg,transparent 20%,rgba(13,11,15,.94))}
+  }
   @media(max-width:820px){.svc-grid{grid-template-columns:1fr 1fr;gap:12px}}
   @media(max-width:760px){
     .svc-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;
@@ -676,7 +684,7 @@
 
 <header id="hdr">
   <div class="wrap nav">
-    <a href="#top" class="brand">
+    <a href="#top" class="brand notranslate" translate="no">
       <svg class="inf" width="40" height="20" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>
       Babyloon
     </a>
@@ -1106,7 +1114,7 @@
   <div class="wrap">
     <div class="foot-top">
       <div class="foot-brand">
-        <a href="#top" class="brand">
+        <a href="#top" class="brand notranslate" translate="no">
           <svg class="inf" width="36" height="18" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>
           Babyloon
         </a>
