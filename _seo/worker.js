@@ -45,6 +45,24 @@ function conSeguridad(r) {
 const CACHE_SEG = 300;
 const CLAVE_CACHE = 'https://babyloon.app/__seo/publicado.json';
 
+const BOT_UA = /(bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|reflection|ahrefs|semrush|mj12|petal|yandex|baidu|bytespider|gptbot|claude|perplexity|ccbot|applebot|googleother|inspectiontool|python-|curl\/|wget|go-http-client|httpclient|axios|node-fetch|scrapy|phantomjs|puppeteer|playwright|selenium)/i;
+// Redes de centros de datos y empresas que rastrean: desde ahí no navegan clientes.
+const CENTRO_DATOS = /(google|amazon|aws|microsoft|azure|digitalocean|linode|akamai|ovh|hetzner|oracle|alibaba|tencent|huawei cloud|hostroyale|choopa|vultr|leaseweb|contabo|scaleway|apple inc|meta platforms|facebook|cloudflare|fastly|reflection|ahrefs|semrush|oculus|m247|datacamp|cdn77|hostinger|ionos|colocrossing|psychz|quadranet|zenlayer|g-core|gcore|kamatera|hivelocity|servers\.com|wirels|hosting|data ?center|datacenter|cloud)/i;
+const ORIGEN_OK = /^https:\/\/([a-z0-9-]+\.)?babyloon\.app$/i;
+function geo(request) {
+  const cf = request.cf || {};
+  const ua = request.headers.get('user-agent') || '';
+  const org = String(cf.asOrganization || '');
+  const bot = BOT_UA.test(ua) || CENTRO_DATOS.test(org);
+  const cuerpo = JSON.stringify({
+    pais: cf.country || null, ciudad: cf.city || null, region: cf.region || null, bot: bot ? 1 : 0,
+  });
+  const h = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
+  const o = request.headers.get('origin');
+  if (o && ORIGEN_OK.test(o)) { h['Access-Control-Allow-Origin'] = o; h['Vary'] = 'Origin'; }
+  return new Response(request.method === 'HEAD' ? null : cuerpo, { headers: h });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -52,6 +70,12 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
 
     const ruta = url.pathname;
+
+    // 28-dic-2026 · Dónde está quien mira, según Cloudflare (aproximado por la
+    // red; la IP no sale de aquí ni se guarda). Lo usa presencia.js para las
+    // estadísticas de Marketing → Visitantes, y para apartar los programas
+    // (buscadores, IA, centros de datos) de las cifras de personas.
+    if (ruta === '/_geo') return geo(request);
 
     // 27-nov · La boutique, visible para Google (páginas de producto y de
     // categoría, su sitemap y los feeds de Shopping). Ver boutique.js.
