@@ -76,7 +76,7 @@
   <h1 id="t">Alta de cobros enviada</h1>
   <p class="sub" id="s">Has terminado el formulario de Stripe. Ya puedes cerrar esta página.</p>
   <ol class="pasos" id="pasos"></ol>
-  <a id="panel" href="profesional.html?cobros=vuelta" style="display:inline-block;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:2px">Abrir mi panel profesional</a>
+  <a id="panel" href="/profesional?cobros=vuelta" style="display:inline-block;font-size:13px;border-bottom:1px solid var(--line);padding-bottom:2px">Abrir mi panel profesional</a>
   <p class="nota" id="n">¿Tienes dudas? Escríbenos desde la app (Ayuda) o a boutique@babyloon.app.</p>
 </main>
 <script>
@@ -122,7 +122,7 @@
   $('pasos').innerHTML=(caduco?x.rp:x.p).map(function(p){return '<li>'+p+'</li>'}).join('');
   $('n').textContent=x.n; $('panel').textContent=x.b;
   if(caduco){ $('ico').className='ok-ico aviso'; $('ico').innerHTML='<svg viewBox="0 0 24 24"><path d="M12 7v6M12 17h.01"/></svg>';
-    $('panel').href='profesional.html?cobros=reintentar'; }
+    $('panel').href='/profesional?cobros=reintentar'; }
   document.title=(caduco?x.rt:x.t)+' · Babyloon Pro';
 })();
 </script>

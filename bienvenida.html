@@ -144,7 +144,7 @@
         '<div id="bvPrefs">'+BBLPasaporte.formPrefs(ESQ,{})+'</div></details>':'')+
       (d.pide_email?'<div class="campo" style="margin-top:18px"><label>'+esc(T('pp_nc_email','Email'))+'</label><input type="email" id="bvMail" maxlength="160" autocomplete="email"><p class="n" style="color:var(--mauve);font-size:12px;margin:6px 0 0">'+esc(T('pp_bv_email_n','Opcional. Con tu email podrás tener tu pasaporte de belleza en Babyloon.'))+'</p></div>':'')+
       '<label class="chk consent"><input type="checkbox" id="bvOk"><span>'+esc(con(T('pp_bv_consent','Doy mi consentimiento para que {pro} guarde estos datos, incluidos los de salud, para atenderme.'),v))+
-        '<small>'+esc(T('pp_bv_consent_n','Puedes pedir que se borren cuando quieras.'))+' <a href="privacidad.html" target="_blank" rel="noopener">'+esc(T('pp_bv_privacidad','Privacidad'))+'</a></small></span></label>'+
+        '<small>'+esc(T('pp_bv_consent_n','Puedes pedir que se borren cuando quieras.'))+' <a href="/privacidad" target="_blank" rel="noopener">'+esc(T('pp_bv_privacidad','Privacidad'))+'</a></small></span></label>'+
       '<button class="btn oro" id="bvGuardar" disabled>'+esc(T('pp_bv_guardar','Guardar mi ficha'))+'</button><div class="msg" id="msg"></div>';
     BBLPasaporte.montar(caja, sb);
     if(BBLPasaporte.montarPrefs) BBLPasaporte.montarPrefs(document.getElementById('bvPrefs'), sb);
@@ -172,7 +172,7 @@
       (d.tiene_cuenta?'':'<p>'+esc(T('pp_bv_cuenta','Crea tu cuenta en Babyloon con tu email y tendrás tu pasaporte de belleza: tu historial, tus fórmulas y tus alergias, contigo vayas donde vayas.'))+'</p>'+
       '<button class="btn oro" id="bvCuenta">'+esc(T('pp_bv_crear','Crear mi cuenta'))+'</button>')+'</div>';
     var b=document.getElementById('bvCuenta');
-    if(b) b.onclick=function(){ if(window.BBLAuth) BBLAuth.abrir({modo:'alta',rol:'cliente',alEntrar:function(){ location.href='cliente.html'; }}); else location.href='index.html'; };
+    if(b) b.onclick=function(){ if(window.BBLAuth) BBLAuth.abrir({modo:'alta',rol:'cliente',alEntrar:function(){ location.href='/cliente'; }}); else location.href='/'; };
   }
 
   var arrancar=function(){ iniciar().catch(function(){ error(T('pp_bv_caducado','Pide a tu profesional que te envíe un enlace nuevo.')); }); };

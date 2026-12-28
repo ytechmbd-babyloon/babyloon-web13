@@ -18,7 +18,7 @@
 <meta name="keywords" content="tarjeta regalo belleza, gift card belleza, regalar maquillaje, regalar peluquería, Babyloon" />
 <meta name="theme-color" content="#160D13" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-<link rel="canonical" href="https://babyloon.app/regalo.html" />
+<link rel="canonical" href="https://babyloon.app/regalo" />
 <link href="fuentes.css?v=1" rel="stylesheet" />
 <style>
   :root{--plum:#160D13;--ink:#0D0B0F;--gold:#C9A96E;--gold-lt:#F0DCB4;--gold-dk:#8E723F;--cream:#F6EFE3;
@@ -222,8 +222,8 @@
 <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8E723F"/><stop offset=".42" stop-color="#F0DCB4"/><stop offset=".72" stop-color="#C9A96E"/><stop offset="1" stop-color="#8E723F"/></linearGradient></defs></svg>
 
 <header><div class="nav">
-  <a href="index.html" class="brand notranslate" translate="no"><svg class="inf" width="34" height="17" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>Babyloon</a>
-  <a href="index.html" class="back">← <span data-i18n="cn_inicio">Inicio</span></a>
+  <a href="/" class="brand notranslate" translate="no"><svg class="inf" width="34" height="17" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>Babyloon</a>
+  <a href="/" class="back">← <span data-i18n="cn_inicio">Inicio</span></a>
 </div></header>
 
 <section class="hero"><div class="wrap">
@@ -501,7 +501,7 @@
     const m=$('redeemMsg'),code=$('redeemCode').value.trim().toUpperCase();
     if(!code){m.textContent=T('gc_need_code','Introduce el código.');m.className='msg err';return;}
     const {data:{session}}=await sb.auth.getSession();
-    if(!session){m.innerHTML=T('gc_login','Debes <a href="cliente.html" style="color:var(--gold)">iniciar sesión</a> para canjear.');m.className='msg err';return;}
+    if(!session){m.innerHTML=T('gc_login','Debes <a href="/cliente" style="color:var(--gold)">iniciar sesión</a> para canjear.');m.className='msg err';return;}
     $('redeemBtn').disabled=true;m.textContent=T('gc_redeeming','Canjeando…');m.className='msg';
     try{
       const {data,error}=await sb.rpc('redeem_gift_card',{p_code:code,p_client_id:session.user.id});

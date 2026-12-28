@@ -444,7 +444,7 @@
     if (!panel) {
       el.innerHTML =
         '<h4>' + esc(t.titulo) + '</h4>' +
-        '<p>' + esc(t.texto) + ' <a href="privacidad.html">' + esc(t.mas) + '</a></p>' +
+        '<p>' + esc(t.texto) + ' <a href="/privacidad">' + esc(t.mas) + '</a></p>' +
         '<div class="bt">' +
           '<button id="ck-cfg">' + esc(t.cfg) + '</button>' +
           '<button id="ck-rej">' + esc(t.rej) + '</button>' +

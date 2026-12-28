@@ -166,7 +166,7 @@
     var h = '<div class="ea ea-fin"><h3>' + esc(T('ea_done_title', '¡Enviado!')) + '</h3><p class="nota">' + esc(T('ea_fin_s', 'Te avisaremos en cada paso.')) + '</p><ol>';
     pasos.forEach(function (k) { h += '<li>' + esc(T(k)) + '</li>'; });
     h += '</ol><p class="nota">' + esc(T('ea_fin_app', 'Las ofertas, con el perfil y el catálogo de cada profesional, las ves y eliges en la app.')) + '</p>';
-    h += '<div class="ea-acc" style="justify-content:center"><a class="btn btn-gold" href="index.html#app" data-ea="app">' + esc(T('ea_descargar', 'Descargar la app')) + '</a></div></div>';
+    h += '<div class="ea-acc" style="justify-content:center"><a class="btn btn-gold" href="/#app" data-ea="app">' + esc(T('ea_descargar', 'Descargar la app')) + '</a></div></div>';
     caja.innerHTML = h;
   }
 

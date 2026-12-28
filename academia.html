@@ -7,7 +7,7 @@
 <meta name="description" content="La Academia de Babyloon: técnica en vídeo y masterclasses en directo, grabadas por profesionales que trabajan. El acceso es para profesionales de Babyloon." />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#0D0B0F" />
-<link rel="canonical" href="https://babyloon.app/academia.html" />
+<link rel="canonical" href="https://babyloon.app/academia" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Babyloon" />
@@ -380,19 +380,19 @@
 
 <header>
   <div class="wrap nav">
-    <a href="index.html" class="brand notranslate" translate="no">
+    <a href="/" class="brand notranslate" translate="no">
       <svg class="inf" width="38" height="19" viewBox="0 0 120 60" aria-hidden="true"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>
       Babyloon
     </a>
     <nav class="nav-links" id="navLinks">
       <button class="nav-cta nav-acceso" id="navCtaM" type="button">Acceder</button>
-      <a href="index.html" data-i18n="nav_inicio">Inicio</a>
-      <a href="boutique.html" data-i18n="nav_boutique">Boutique</a>
-      <a href="gana.html" data-i18n="nav_gana">Gana con nosotros</a>
-      <a href="empresas.html" data-i18n="nav_emp_menu">Empresas</a>
-      <a href="academia.html" class="on" data-i18n="nav_academia">Academia</a>
-      <a href="masterclass.html" data-i18n="mc_title">Clases en vivo</a>
-      <a href="index.html#app" data-i18n="nav_laapp">La app</a>
+      <a href="/" data-i18n="nav_inicio">Inicio</a>
+      <a href="/boutique" data-i18n="nav_boutique">Boutique</a>
+      <a href="/gana" data-i18n="nav_gana">Gana con nosotros</a>
+      <a href="/empresas" data-i18n="nav_emp_menu">Empresas</a>
+      <a href="/academia" class="on" data-i18n="nav_academia">Academia</a>
+      <a href="/masterclass" data-i18n="mc_title">Clases en vivo</a>
+      <a href="/#app" data-i18n="nav_laapp">La app</a>
       <div class="nav-lang-m"><div id="langSwitchM"></div></div>
     </nav>
     <div class="nav-right">
@@ -462,7 +462,7 @@
     </div>
     <div class="puertas">
       <button class="btn btn-gold" id="gateEntrar" type="button" data-bbl-evento="academia_entrar"></button>
-      <a class="btn btn-ghost" href="lista-espera.html" id="gateAlta" data-bbl-evento="academia_quiero_ser_pro"></a>
+      <a class="btn btn-ghost" href="/lista-espera" id="gateAlta" data-bbl-evento="academia_quiero_ser_pro"></a>
     </div>
   </section>
 
@@ -487,7 +487,7 @@
   </section>
 </main>
 
-<footer><div class="wrap">Babyloon · <span data-i18n="ac_eyebrow">Academia</span> — <a href="index.html" data-i18n="back_home">volver al inicio</a> · © 2026</div></footer>
+<footer><div class="wrap">Babyloon · <span data-i18n="ac_eyebrow">Academia</span> — <a href="/" data-i18n="back_home">volver al inicio</a> · © 2026</div></footer>
 
 <!-- perfil de la creadora -->
 <div class="pm" id="perfil" role="dialog" aria-modal="true">
@@ -1022,7 +1022,7 @@
         <h3>${esc(T('ac_locked_title','Contenido premium'))}</h3>
         <p>${esc(T('ac_locked_msg','Esta clase se compra en la app de Babyloon y se ve al instante.'))}</p>
         ${v.precio!=null?`<div class="price">${esc(v.yaConvertido?dineroYa(v.precio):dinero(v.precio,v.moneda||'EUR'))}</div>`:''}
-        <a href="index.html#app" class="btn btn-gold" data-app-open data-role="pro">${esc(T('ac_open_app','Abrir en la app'))}</a>
+        <a href="/#app" class="btn btn-gold" data-app-open data-role="pro">${esc(T('ac_open_app','Abrir en la app'))}</a>
       </div>`;
       if(fuente==='academy' && ME) cargarSocial(v);
     }

@@ -163,7 +163,7 @@
   </linearGradient></defs></svg>
 
 <header><div class="wrap nav">
-  <a href="boutique.html" class="brand notranslate" translate="no">
+  <a href="/boutique" class="brand notranslate" translate="no">
     <svg class="inf" width="38" height="19" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>
     Babyloon
   </a>
@@ -249,12 +249,12 @@
              privacidad. Cero enlaces, en la página donde se paga. -->
         <p class="legal-ck" id="ckLegal">
           <span data-i18n="ck_legal">Al pagar aceptas nuestros</span>
-          <a href="terminos.html" data-i18n="ck_terminos">Términos y Condiciones</a>
+          <a href="/terminos" data-i18n="ck_terminos">Términos y Condiciones</a>
           <span data-i18n="ck_y">y la</span>
-          <a href="privacidad.html" data-i18n="ck_privacidad">Política de Privacidad</a>.
+          <a href="/privacidad" data-i18n="ck_privacidad">Política de Privacidad</a>.
           <!-- 35.6 · Los plazos, el envío y las devoluciones se pueden leer
                enteros antes de pagar, no después de reclamar. -->
-          <a href="envios-y-devoluciones.html" data-i18n="pb_titulo">Envíos y devoluciones</a>.
+          <a href="/envios-y-devoluciones" data-i18n="pb_titulo">Envíos y devoluciones</a>.
         </p>
         <!-- 36.3 · La aceptación se marca y se registra CON SU VERSIÓN.
              El servidor la vuelve a exigir en `boutique_pedido`: esta
@@ -304,7 +304,7 @@
   <p id="doneTxt" data-i18n="ck_confirmado_p">Tu pedido está confirmado y en preparación. Te avisaremos con el seguimiento
     en cuanto salga hacia ti.</p>
   <div class="oid" id="doneOid"></div>
-  <a href="boutique.html" class="btn-gold" data-i18n="ck_seguir">Seguir explorando</a>
+  <a href="/boutique" class="btn-gold" data-i18n="ck_seguir">Seguir explorando</a>
 </div>
 
 <footer><div class="wrap">Babyloon · Boutique — <span data-i18n="ck_pie">pago protegido por Stripe</span> · © 2026</div></footer>
@@ -545,7 +545,7 @@
     const m=await Money.mine(sb);
     CUR=m.code;
     await Money.loadFX(sb);
-    if(!cart.length){ location.href='boutique.html'; return; }
+    if(!cart.length){ location.href='/boutique'; return; }
     if(!GUEST) try{
       const {data:prof}=await sb.from('profiles').select('is_privee,display_name,nombre,telefono')
         .eq('id',user.id).maybeSingle();
@@ -1065,7 +1065,7 @@
     caja.innerHTML='<b>'+esc(T('ckg_fin_t','Guarda tu código de pedido'))+'</b>'+
       '<span style="font-size:20px;letter-spacing:.08em;color:#F9F5EE;margin:6px 0">'+esc(cod)+'</span>'+
       '<span>'+esc(T('ckg_fin_p','Te lo hemos enviado por email. Con él y tu email puedes seguir tu pedido en la web o preguntárselo a JESS.'))+'</span>'+
-      '<div class="ckg-btns"><a class="btn-ghost" style="text-align:center;text-decoration:none" href="seguimiento.html?c='+encodeURIComponent(cod)+'">'+
+      '<div class="ckg-btns"><a class="btn-ghost" style="text-align:center;text-decoration:none" href="/seguimiento?c='+encodeURIComponent(cod)+'">'+
       esc(T('ckg_seguir','Seguir mi pedido'))+'</a><button type="button" class="btn-gold" id="ckgAlta2">'+esc(T('ckg_alta','Crear mi cuenta'))+'</button></div>';
     const oid=document.getElementById('doneOid'); (oid||v).after(caja);
     const b=document.getElementById('ckgAlta2');
