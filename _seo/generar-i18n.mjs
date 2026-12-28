@@ -74,4 +74,20 @@ for (const f of archivos) {
   fs.writeFileSync(path.join(salida, f.replace(/\.js$/, '.json')), JSON.stringify(limpio));
   total++;
 }
-console.log(`Diccionarios para el servidor: ${total} archivos en ${path.relative(process.cwd(), salida) || salida}`);
+// Qué parte del texto de cada página está traducida (misma cuenta que worker.js).
+// El sitemap la lee de aquí: un solo archivo, sin abrir 70 páginas en cada visita de Google.
+function cobertura(html) {
+  const plano = (x) => x.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
+  let b = (html.match(/<body[^>]*>([\s\S]*)<\/body>/) || [null, html])[1];
+  b = b.replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<(header|footer|nav)\b[^>]*>[\s\S]*?<\/\1>/g, '');
+  const total = plano(b);
+  let tr = 0;
+  for (const m of b.matchAll(/<(\w+)[^>]*\sdata-i18n(?:-html)?="[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)) tr += plano(m[2]);
+  return total ? Math.round((tr / total) * 1000) / 1000 : 0;
+}
+const cob = {};
+for (const f of fs.readdirSync(dir).filter((x) => x.endsWith('.html'))) {
+  cob['/' + f] = cobertura(fs.readFileSync(path.join(dir, f), 'utf8'));
+}
+fs.writeFileSync(path.join(salida, 'cobertura.json'), JSON.stringify(cob));
+console.log(`Diccionarios para el servidor: ${total} archivos en ${path.relative(process.cwd(), salida) || salida} · cobertura de ${Object.keys(cob).length} páginas`);

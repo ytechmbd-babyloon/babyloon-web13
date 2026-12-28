@@ -307,17 +307,26 @@ function cobertura(html) {
 const UMBRAL_TRADUCIDA = 0.7;
 /** ¿Está traducido el cuerpo de esta página? (se mira el archivo, y se recuerda) */
 const TRADUCIDA = new Map();
+let COBERTURA = null;   // _i18n/cobertura.json (la genera generar-i18n.mjs al publicar)
 async function estaTraducida(env, d, pagina) {
   const clave = pagina.ruta;
   if (TRADUCIDA.has(clave)) return TRADUCIDA.get(clave);
-  let si = true;   // si no se puede mirar, como antes
+  if (COBERTURA === null) {
+    try { const r = await env.ASSETS.fetch(new Request(d.base + '/_i18n/cobertura.json')); COBERTURA = r.ok ? await r.json() : {}; }
+    catch (_) { COBERTURA = {}; }
+  }
+  const archivo = pagina.portada ? '/index.html' : clave;
+  if (typeof COBERTURA[archivo] === 'number') return COBERTURA[archivo] >= UMBRAL_TRADUCIDA;
+  // Sin el archivo de cobertura: se mira la página. Si no se puede, solo español
+  // (prudente) y sin recordarlo, para volver a mirar la próxima vez.
   try {
     const camino = pagina.portada ? '/' : pagina.ruta.replace(/\.html$/, '');
     const r = await env.ASSETS.fetch(new Request(d.base + camino));
-    if (r.ok) si = cobertura(await r.text()) >= UMBRAL_TRADUCIDA;
-  } catch (_) { si = true; }
-  TRADUCIDA.set(clave, si);
-  return si;
+    if (!r.ok) return false;
+    const si = cobertura(await r.text()) >= UMBRAL_TRADUCIDA;
+    TRADUCIDA.set(clave, si);
+    return si;
+  } catch (_) { return false; }
 }
 
 /* ── La cabecera de cada página ───────────────────────────────────────── */
@@ -433,8 +442,8 @@ function robots(d) {
 async function sitemap(seo, env) {
   const d = seo.datos;
   // 28-dic-2026 · Una página sin texto traducido solo va en español.
-  const trad = new Map(await Promise.all(d.paginas.filter((p) => p.indexar && p.en_sitemap)
-    .map(async (p) => [p.ruta, await estaTraducida(env, d, p)])));
+  const trad = new Map();
+  for (const p of d.paginas.filter((x) => x.indexar && x.en_sitemap)) trad.set(p.ruta, await estaTraducida(env, d, p));
   const hoy = String(seo.publicada_en || new Date().toISOString()).slice(0, 10);
   // 11-dic · Una entrada por página y por idioma, cada una con todas sus versiones.
   const filas = d.paginas.filter((p) => p.indexar && p.en_sitemap).flatMap((p) => {
