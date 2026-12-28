@@ -23,6 +23,14 @@
        con auth.uid(); desde aquí no se puede suplantar a nadie
      · el país no sale de aquí si la red lo sabe: Cloudflare le da a
        Supabase el país real y la IP no se guarda en ninguna parte
+     · 28-dic-2026 · la ciudad y la región tampoco salen del navegador:
+       las dice Cloudflare (babyloon.app/_geo), aproximadas por la red.
+       Antes salían de la zona horaria («Madrid» para toda España,
+       «Calcutta» para la India) y no servían para decidir nada.
+     · los programas (Google, Apple, IA, rastreadores) y el equipo se
+       marcan para que no cuenten como clientes. Un navegador del equipo
+       se marca una vez abriendo babyloon.app/?bbl_equipo=1 (y se
+       desmarca con ?bbl_equipo=0)
 
    EL BANNER MANDA (cookies.js · BBLCookies.consent())
      aceptado ('all') ......... medida completa + etiqueta de dispositivo
@@ -54,6 +62,33 @@
   var K_SES      = 'bbl_ses';
   var K_VISTO    = 'bbl_ses_visto';
   var K_ORIGEN   = 'bbl_ses_origen';
+
+  // ── 28-dic-2026 · Dónde está (Cloudflare) y si es del equipo ───────
+  var GEO = null;            // { pais, ciudad, region, bot }
+  var geoListo = null;
+  try {
+    geoListo = fetch('/_geo', { cache: 'no-store', credentials: 'omit' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (g) { if (g && typeof g === 'object') GEO = g; })
+      .catch(function () {});
+  } catch (_) { geoListo = null; }
+
+  var K_EQUIPO = 'bbl_equipo';
+  try {
+    var marca = new URLSearchParams(location.search).get('bbl_equipo');
+    if (marca === '1') localStorage.setItem(K_EQUIPO, '1');
+    if (marca === '0') localStorage.removeItem(K_EQUIPO);
+  } catch (_) {}
+  function esEquipo() { try { return localStorage.getItem(K_EQUIPO) === '1'; } catch (_) { return false; } }
+
+  function extras() {
+    var o = {};
+    if (GEO && GEO.region) o.region = String(GEO.region).slice(0, 80);
+    if (GEO && GEO.bot) o.bot = '1';
+    if (esEquipo()) o.equipo = '1';
+    try { var l = window.BBL && BBL.lang; if (typeof l === 'string' && l) o.idioma = l.slice(0, 8); } catch (_) {}
+    return o;
+  }
 
   // ── Qué nos deja hacer el visitante ────────────────────────────────
   function consentimiento() {
@@ -212,6 +247,7 @@
   }
 
   function pais() {
+    if (GEO && /^[A-Z]{2}$/.test(GEO.pais || '')) return GEO.pais;   // 28-dic · Cloudflare
     if (rechazado()) return null;   // 6-dic · modo mínimo: el país lo pone la red
     // Solo una pista, por si la red no dice nada: sale del idioma del
     // navegador. El servidor prefiere el país real si lo tiene.
@@ -223,11 +259,8 @@
   }
 
   function ciudad() {
-    if (rechazado()) return null;   // 6-dic · modo mínimo: sin pistas del navegador
-    try {
-      var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-      return tz.split('/').pop().replace(/_/g, ' ').slice(0, 80) || null;
-    } catch (_) { return null; }
+    // 28-dic · Solo la que dice la red. La zona horaria no es una ciudad.
+    return (GEO && GEO.ciudad) ? String(GEO.ciudad).slice(0, 80) : null;
   }
 
   function dispositivo() {
@@ -263,7 +296,7 @@
       p_source  : 'web',
       p_screen  : pantalla(),
       p_event   : evento,
-      p_props   : {},
+      p_props   : extras(),
       p_country : pais(),
       p_city    : ciudad(),
       p_referrer: o.referrer || null,
@@ -326,8 +359,13 @@
 
   function parar() { if (timer) { clearInterval(timer); timer = null; } }
 
-  enviar('page_view', false);
-  arrancar();
+  // La primera vista espera a saber dónde está (como mucho 1,5 s).
+  (function () {
+    var hecho = false;
+    function ya() { if (hecho) return; hecho = true; enviar('page_view', false); arrancar(); }
+    if (geoListo) geoListo.then(ya, ya);
+    setTimeout(ya, 1500);
+  })();
 
   document.addEventListener('visibilitychange', function () {
     if (document.visibilityState === 'visible') { enviar('heartbeat', false); arrancar(); }
@@ -401,7 +439,9 @@
     },
     evento : function (nombre, props) {
       var b = cuerpo(String(nombre || 'evento').slice(0, 40));
+      var x = extras(), k;
       b.p_props = props || {};
+      for (k in x) if (!(k in b.p_props)) b.p_props[k] = x[k];
       mandar(b, false);
       primero = false;
     }

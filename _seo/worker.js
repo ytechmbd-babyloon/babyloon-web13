@@ -45,6 +45,24 @@ function conSeguridad(r) {
 const CACHE_SEG = 300;
 const CLAVE_CACHE = 'https://babyloon.app/__seo/publicado.json';
 
+const BOT_UA = /(bot|crawl|spider|slurp|headless|lighthouse|pagespeed|preview|facebookexternalhit|embedly|reflection|ahrefs|semrush|mj12|petal|yandex|baidu|bytespider|gptbot|claude|perplexity|ccbot|applebot|googleother|inspectiontool|python-|curl\/|wget|go-http-client|httpclient|axios|node-fetch|scrapy|phantomjs|puppeteer|playwright|selenium)/i;
+// Redes de centros de datos y empresas que rastrean: desde ahí no navegan clientes.
+const CENTRO_DATOS = /(google|amazon|aws|microsoft|azure|digitalocean|linode|akamai|ovh|hetzner|oracle|alibaba|tencent|huawei cloud|hostroyale|choopa|vultr|leaseweb|contabo|scaleway|apple inc|meta platforms|facebook|cloudflare|fastly|reflection|ahrefs|semrush|oculus|m247|datacamp|cdn77|hostinger|ionos|colocrossing|psychz|quadranet|zenlayer|g-core|gcore|kamatera|hivelocity|servers\.com|wirels|hosting|data ?center|datacenter|cloud)/i;
+const ORIGEN_OK = /^https:\/\/([a-z0-9-]+\.)?babyloon\.app$/i;
+function geo(request) {
+  const cf = request.cf || {};
+  const ua = request.headers.get('user-agent') || '';
+  const org = String(cf.asOrganization || '');
+  const bot = BOT_UA.test(ua) || CENTRO_DATOS.test(org);
+  const cuerpo = JSON.stringify({
+    pais: cf.country || null, ciudad: cf.city || null, region: cf.region || null, bot: bot ? 1 : 0,
+  });
+  const h = { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'X-Robots-Tag': 'noindex' };
+  const o = request.headers.get('origin');
+  if (o && ORIGEN_OK.test(o)) { h['Access-Control-Allow-Origin'] = o; h['Vary'] = 'Origin'; }
+  return new Response(request.method === 'HEAD' ? null : cuerpo, { headers: h });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -52,6 +70,12 @@ export default {
     if (request.method !== 'GET' && request.method !== 'HEAD') return env.ASSETS.fetch(request);
 
     const ruta = url.pathname;
+
+    // 28-dic-2026 · Dónde está quien mira, según Cloudflare (aproximado por la
+    // red; la IP no sale de aquí ni se guarda). Lo usa presencia.js para las
+    // estadísticas de Marketing → Visitantes, y para apartar los programas
+    // (buscadores, IA, centros de datos) de las cifras de personas.
+    if (ruta === '/_geo') return geo(request);
 
     // 27-nov · La boutique, visible para Google (páginas de producto y de
     // categoría, su sitemap y los feeds de Shopping). Ver boutique.js.
@@ -72,7 +96,7 @@ export default {
       if (!seo) return env.ASSETS.fetch(request);
       try {
         const [cuerpo, tipo] = ruta === '/robots.txt' ? [robots(seo.datos), 'text/plain']
-          : ruta === '/sitemap.xml' ? [sitemap(seo), 'application/xml'] : [llms(seo.datos), 'text/plain'];
+          : ruta === '/sitemap.xml' ? [await sitemap(seo, env), 'application/xml'] : [llms(seo.datos), 'text/plain'];
         return conSeguridad(new Response(request.method === 'HEAD' ? null : cuerpo, {
           headers: { 'Content-Type': `${tipo}; charset=utf-8`, 'Cache-Control': 'public, max-age=300',
                      'X-Babyloon-SEO': String(seo.numero) },
@@ -95,8 +119,18 @@ export default {
 
     const pedido = url.searchParams.get('lang');
     const lang = pedido && (d.idiomas || []).includes(pedido) ? pedido : 'es';
+    // 28-dic-2026 · El cuerpo, traducido aquí (si la página lo está).
+    let html;
+    try { html = await res.text(); } catch (e) { return env.ASSETS.fetch(request); }
+    const traducida = cobertura(html) >= UMBRAL_TRADUCIDA;
+    TRADUCIDA.set(pagina.ruta, traducida);
+    let tr = null;
+    if (traducida && lang !== 'es') { try { tr = await traductor(env, d.base, html, lang); } catch (e) { console.error('seo · traducción', clave, e); } }
+    const fuente = new Response(html, { status: res.status, headers: res.headers });
+    // Una página sin traducir se presenta en español aunque pidan ?lang=xx.
+    const langCab = traducida ? lang : 'es';
     let bloque;
-    try { bloque = cabecera(d, pagina, lang); } catch (e) { console.error('seo · cabecera', clave, e); return res; }
+    try { bloque = cabecera(d, pagina, langCab, traducida); } catch (e) { console.error('seo · cabecera', clave, e); return new Response(html, { status: res.status, headers: res.headers }); }
 
     const quitar = { element(el) { el.remove(); } };
     let rw = new HTMLRewriter()
@@ -109,6 +143,7 @@ export default {
       .on('link[rel="canonical"]', quitar)
       .on('link[rel="alternate"][hreflang]', quitar)
       .on('head', { element(el) { el.append(bloque, { html: true }); } });
+    if (tr) rw = conTraduccion(rw, tr);
     if (pagina.portada) {
       rw = rw.on('script[type="application/ld+json"]', quitar)
              .on('meta[name="theme-color"]', quitar)
@@ -121,9 +156,9 @@ export default {
       try { fijarFuente(env && env.BOUTIQUE_FUENTE); nav = await enlacesCategorias(ctx, CLAVE_PUBLICA, lang); } catch (e) { console.error('seo · categorías', e); }
       if (nav) rw = rw.on('footer', { element(el) { el.before(nav, { html: true }); } });
     }
-    if (pedido && lang === pedido) rw = rw.on('html', { element(el) { el.setAttribute('lang', lang); if (lang === 'ar') el.setAttribute('dir', 'rtl'); } });
+    if (pedido && lang === pedido && traducida) rw = rw.on('html', { element(el) { el.setAttribute('lang', lang); if (lang === 'ar') el.setAttribute('dir', 'rtl'); } });
 
-    const salida = rw.transform(res);
+    const salida = rw.transform(fuente);
     const h = new Headers(salida.headers);
     h.set('X-Babyloon-SEO', String(seo.numero));
     return new Response(salida.body, { status: salida.status, headers: h });
@@ -204,19 +239,102 @@ function urlIdioma(d, pagina, l) {
     los que tienen título y descripción escritos (Marketing → SEO). En los demás, la
     página se sirve traducida pero apunta a la española: así Google nunca ve una
     versión con el título en otro idioma. */
-function idiomasDe(d, pagina) {
+function idiomasDe(d, pagina, traducida = true) {
+  // 28-dic-2026 · Y solo si el CUERPO de la página está traducido (tiene
+  // claves data-i18n). Las 50 páginas de ciudad tienen título en 16 idiomas
+  // pero el texto solo en español: anunciarlas en 16 idiomas eran ~750
+  // copias de la misma página para Google.
+  if (!traducida) return ['es'];
   return (d.idiomas || []).filter((l) => l === 'es' || (pagina.titulo && pagina.titulo[l] && pagina.descripcion && pagina.descripcion[l]));
 }
-function canonica(d, pagina, lang) {
-  return urlIdioma(d, pagina, idiomasDe(d, pagina).includes(lang) ? lang : 'es');
+function canonica(d, pagina, lang, traducida = true) {
+  return urlIdioma(d, pagina, idiomasDe(d, pagina, traducida).includes(lang) ? lang : 'es');
+}
+
+/* ── 28-dic-2026 · La página traducida en el propio HTML ───────────────
+   Antes, ?lang=de llevaba el título en alemán y el texto en español (lo
+   traducía el navegador después). Para Google eran copias. Ahora el
+   programa aplica aquí los mismos diccionarios que carga la página
+   (_i18n/<archivo>.json, generados con _seo/generar-i18n.mjs), en el mismo
+   orden y con la misma regla: idioma → inglés → español. */
+const DICS = new Map();
+async function dicDe(env, base, archivo) {
+  if (DICS.has(archivo)) return DICS.get(archivo);
+  let j = null;
+  try {
+    const r = await env.ASSETS.fetch(new Request(base + '/_i18n/' + archivo.replace(/\.js$/, '.json')));
+    if (r.ok) j = await r.json();
+  } catch (_) { j = null; }
+  DICS.set(archivo, j);
+  return j;
+}
+async function traductor(env, base, html, lang) {
+  const archivos = [...html.matchAll(/<script[^>]+src=["']\/?(i18n[\w-]*\.js)/g)].map((m) => m[1]);
+  if (!archivos.length) return null;
+  const D = { es: {}, en: {}, [lang]: {} };
+  for (const a of archivos) {
+    const j = await dicDe(env, base, a);
+    if (!j) continue;
+    for (const l of ['es', 'en', lang]) if (j[l]) Object.assign(D[l], j[l]);
+  }
+  return (k) => (k && (D[lang][k] || D.en[k] || D.es[k])) || null;
+}
+function htmlSeguro(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
+    .replace(/&lt;strong&gt;/g, '<strong>').replace(/&lt;\/strong&gt;/g, '</strong>').replace(/&lt;br\s*\/?&gt;/g, '<br>');
+}
+function conTraduccion(rw, t) {
+  const at = (attr, dest) => ({ element(el) { const v = t(el.getAttribute(attr)); if (v) el.setAttribute(dest, v); } });
+  return rw
+    .on('[data-i18n]', { element(el) { const v = t(el.getAttribute('data-i18n')); if (v) el.setInnerContent(v); } })
+    .on('[data-i18n-html]', { element(el) { const v = t(el.getAttribute('data-i18n-html')); if (v) el.setInnerContent(htmlSeguro(v), { html: true }); } })
+    .on('[data-i18n-ph]', at('data-i18n-ph', 'placeholder'))
+    .on('[data-i18n-alt]', at('data-i18n-alt', 'alt'))
+    .on('[data-i18n-aria]', at('data-i18n-aria', 'aria-label'));
+}
+/** Qué parte del texto de la página (sin menú, cabecera ni pie) tiene traducción.
+    28-dic: las páginas traducidas pasan del 80 %; las de ciudad rondan el 45 %
+    (solo el esqueleto: el texto de cada ciudad está en español). */
+function cobertura(html) {
+  const plano = (x) => x.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().length;
+  let b = (html.match(/<body[^>]*>([\s\S]*)<\/body>/) || [null, html])[1];
+  b = b.replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<(header|footer|nav)\b[^>]*>[\s\S]*?<\/\1>/g, '');
+  const total = plano(b);
+  let tr = 0;
+  for (const m of b.matchAll(/<(\w+)[^>]*\sdata-i18n(?:-html)?="[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)) tr += plano(m[2]);
+  return total ? tr / total : 0;
+}
+const UMBRAL_TRADUCIDA = 0.7;
+/** ¿Está traducido el cuerpo de esta página? (se mira el archivo, y se recuerda) */
+const TRADUCIDA = new Map();
+let COBERTURA = null;   // _i18n/cobertura.json (la genera generar-i18n.mjs al publicar)
+async function estaTraducida(env, d, pagina) {
+  const clave = pagina.ruta;
+  if (TRADUCIDA.has(clave)) return TRADUCIDA.get(clave);
+  if (COBERTURA === null) {
+    try { const r = await env.ASSETS.fetch(new Request(d.base + '/_i18n/cobertura.json')); COBERTURA = r.ok ? await r.json() : {}; }
+    catch (_) { COBERTURA = {}; }
+  }
+  const archivo = pagina.portada ? '/index.html' : clave;
+  if (typeof COBERTURA[archivo] === 'number') return COBERTURA[archivo] >= UMBRAL_TRADUCIDA;
+  // Sin el archivo de cobertura: se mira la página. Si no se puede, solo español
+  // (prudente) y sin recordarlo, para volver a mirar la próxima vez.
+  try {
+    const camino = pagina.portada ? '/' : pagina.ruta.replace(/\.html$/, '');
+    const r = await env.ASSETS.fetch(new Request(d.base + camino));
+    if (!r.ok) return false;
+    const si = cobertura(await r.text()) >= UMBRAL_TRADUCIDA;
+    TRADUCIDA.set(clave, si);
+    return si;
+  } catch (_) { return false; }
 }
 
 /* ── La cabecera de cada página ───────────────────────────────────────── */
-function cabecera(d, pagina, lang) {
+function cabecera(d, pagina, lang, traducida = true) {
   const titulo = t(pagina.titulo, lang) || 'Babyloon';
   const desc = t(pagina.descripcion, lang);
   const kw = t(pagina.palabras, lang);
-  const url = canonica(d, pagina, lang);
+  const url = canonica(d, pagina, lang, traducida);
   const img = d.base + (d.marca.imagen || '/og-image.png');
   const lema = t(d.marca.lema, lang);
   const loc = (d.og_locales || {})[lang] || 'es_ES';
@@ -228,7 +346,7 @@ function cabecera(d, pagina, lang) {
   L.push(`<meta name="robots" content="${pagina.indexar ? 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1' : 'noindex, nofollow'}" />`);
   if (pagina.indexar) {
     L.push(`<link rel="canonical" href="${esc(url)}" />`);
-    const ids = idiomasDe(d, pagina);
+    const ids = idiomasDe(d, pagina, traducida);
     if (ids.length > 1) {
       for (const l of ids) L.push(`<link rel="alternate" hreflang="${l}" href="${esc(urlIdioma(d, pagina, l))}" />`);
       L.push(`<link rel="alternate" hreflang="x-default" href="${esc(urlIdioma(d, pagina, 'es'))}" />`);
@@ -321,12 +439,15 @@ function robots(d) {
 }
 
 /* ── sitemap.xml ──────────────────────────────────────────────────────── */
-function sitemap(seo) {
+async function sitemap(seo, env) {
   const d = seo.datos;
+  // 28-dic-2026 · Una página sin texto traducido solo va en español.
+  const trad = new Map();
+  for (const p of d.paginas.filter((x) => x.indexar && x.en_sitemap)) trad.set(p.ruta, await estaTraducida(env, d, p));
   const hoy = String(seo.publicada_en || new Date().toISOString()).slice(0, 10);
   // 11-dic · Una entrada por página y por idioma, cada una con todas sus versiones.
   const filas = d.paginas.filter((p) => p.indexar && p.en_sitemap).flatMap((p) => {
-    const ids = idiomasDe(d, p);
+    const ids = idiomasDe(d, p, trad.get(p.ruta) !== false);
     const alt = ids.length < 2 ? '' : ids.map((l) => `<xhtml:link rel="alternate" hreflang="${l}" href="${xml(urlIdioma(d, p, l))}"/>`).join('')
       + `<xhtml:link rel="alternate" hreflang="x-default" href="${xml(urlIdioma(d, p, 'es'))}"/>`;
     const pri = Math.max(0, Math.min(1, Number(p.prioridad) || 0.5));
