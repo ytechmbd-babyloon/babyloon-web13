@@ -784,6 +784,7 @@
   <script src="i18n-auth-extra.js?v=2"></script>
   <script src="i18n-aceptacion.js?v=1"></script>
 <script src="supabase-js-2.117.1.min.js"></script>
+<script src="captcha.js?v=1"></script>
 <script src="afiliada.js?v=1"></script>
 <script src="conexion.js?v=1"></script>
 <!-- 52.5 · `money.js` iba al FINAL de la página, y el bloque de abajo
@@ -1376,7 +1377,7 @@ const ex=cart.find(i=>i.id===p.id);
       if(!email){ m.textContent=T2('au_r_falta','Escribe tu correo arriba y vuelve a pulsar.'); m.classList.add('err'); document.getElementById('aEmail').focus(); return; }
       olv.disabled=true; m.textContent=T2('au_espera','Un momento…');
       let espera=false;
-      try{ const { error }=await sb.auth.resetPasswordForEmail(email,{ redirectTo: location.origin+'/recuperar.html' });
+      try{ const { error }=await sb.auth.resetPasswordForEmail(email,{ redirectTo: location.origin+'/recuperar.html', captchaToken: (window.BBLCaptcha ? await BBLCaptcha.token() : undefined) });
         espera=!!(error && /second|seconds|rate|security purposes/i.test(error.message||'')); }catch(_){}
       olv.disabled=false;
       if(espera){ m.textContent=T2('au_r_espera','Espera un minuto antes de pedir otro.'); m.classList.add('err'); return; }
@@ -1389,7 +1390,7 @@ const ex=cart.find(i=>i.id===p.id);
     const email=document.getElementById('aEmail').value.trim(),pass=document.getElementById('aPass').value;
     const m=document.getElementById('aMsg');m.className='amsg';
     if(!email||!pass){m.textContent='Introduce correo y contraseña.';m.classList.add('err');return;}
-    try{const {error}=await sb.auth.signInWithPassword({email,password:pass});
+    try{const {error}=await sb.auth.signInWithPassword({email,password:pass,options:{captchaToken:(window.BBLCaptcha ? await BBLCaptcha.token() : undefined)}});
       if(error)throw error;
       if(authRole==='pro'){location.href='profesional.html';return;}
       /* 61.5 · Aquí se entra sin recargar la página, así que el aviso que
