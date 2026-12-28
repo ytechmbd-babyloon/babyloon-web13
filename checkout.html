@@ -336,7 +336,7 @@
   const sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
   // 6-dic · Compra sin cuenta. La clave PÚBLICA de Turnstile (CAPTCHA gratuito
   // de Cloudflare). Vacía = sin CAPTCHA; el servidor limita igual por email e IP.
-  const TURNSTILE_SITEKEY='';
+  const TURNSTILE_SITEKEY='0x4AAAAAAHExXaARdO-FT0AT';   // 28-dic-2026 · Turnstile (pública). Exige TURNSTILE_SECRET en compra-invitada para aplicarse.
   let GUEST=false, GUEST_CODIGO=null;
   async function invitada(accion, body){
     const r=await sb.functions.invoke('compra-invitada',{ body:Object.assign({accion:accion}, body||{}) });

@@ -1267,6 +1267,7 @@
   <script src="i18n-comercial.js?v=1"></script>
 <script src="money.js?v=1"></script>
 <script src="supabase-js-2.117.1.min.js"></script>
+<script src="captcha.js?v=1"></script>
 <script src="afiliada.js?v=1"></script>
 <script src="conexion.js?v=1"></script>
 <script>
@@ -1411,7 +1412,7 @@
       if(!email){ msg.textContent=tt('au_r_falta','Escribe tu correo arriba y vuelve a pulsar.'); msg.classList.add('err'); document.getElementById('fEmail').focus(); return; }
       b.disabled=true; msg.textContent=tt('au_espera','Un momento…');
       let espera=false;
-      try{ const { error }=await sb.auth.resetPasswordForEmail(email,{ redirectTo: location.origin+'/recuperar.html' });
+      try{ const { error }=await sb.auth.resetPasswordForEmail(email,{ redirectTo: location.origin+'/recuperar.html', captchaToken: (window.BBLCaptcha ? await BBLCaptcha.token() : undefined) });
         espera=!!(error && /second|seconds|rate|security purposes/i.test(error.message||'')); }catch(_){}
       b.disabled=false;
       if(espera){ msg.textContent=tt('au_r_espera','Espera un minuto antes de pedir otro.'); msg.classList.add('err'); return; }
@@ -1435,7 +1436,7 @@
     const panel = role==='pro' ? 'profesional.html' : 'cliente.html';
     try{
       if(mode==='login'){
-        const { data:sdata, error } = await sb.auth.signInWithPassword({ email, password: pass });
+        const { data:sdata, error } = await sb.auth.signInWithPassword({ email, password: pass, options:{ captchaToken: (window.BBLCaptcha ? await BBLCaptcha.token() : undefined) } });
         if(error) throw error;
         // 61.5 · ¿le falta la edad o un texto? Antes de llevarla al panel.
         if(window.BBLAceptacion && !(await BBLAceptacion.asegurar({ forzar:true }))) return;
@@ -1450,7 +1451,7 @@
         if(window.BBLComercial) BBLComercial.apuntarAlta(email, finIndex(), document.getElementById('fComercial').checked);
         const { data, error } = await sb.auth.signUp({
           email, password: pass,
-          options:{ data:{ full_name:name, role } }
+          options:{ data:{ full_name:name, role }, captchaToken: (window.BBLCaptcha ? await BBLCaptcha.token() : undefined) }
         });
         if(error) throw error;
         if(data.session){                                   // sin confirmación de correo

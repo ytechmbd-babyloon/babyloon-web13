@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Babyloon</title>
+<style>
+  html,body{margin:0;height:100%;background:#120C11;color:#E8E0D5;font-family:system-ui,sans-serif}
+  body{display:flex;align-items:center;justify-content:center}
+  #c{min-height:65px}
+</style>
+</head>
+<body>
+<!--
+  captcha-app.html · 28-dic-2026 · Turnstile para las apps (Babyloon y Babyloon Pro)
+  Las apps abren esta página en una ventana web pequeña antes de entrar, crear
+  cuenta o recuperar la contraseña. Cloudflare decide (casi siempre sin que se
+  vea nada) y el token vuelve a la app por el canal «Babyloon». La app lo manda
+  a Supabase, que es quien lo comprueba con la clave secreta.
+  Solo responde a las apps: fuera de ellas no hay canal y no hace nada.
+-->
+<div id="c"></div>
+<script>
+(function () {
+  function enviar(m) { try { if (window.Babyloon && Babyloon.postMessage) Babyloon.postMessage(m); } catch (_) {} }
+  var q = new URLSearchParams(location.search);
+  var lang = (q.get('lang') || 'auto').replace(/[^a-zA-Z-]/g, '').slice(0, 8) || 'auto';
+  window.alCargar = function () {
+    try {
+      turnstile.render('#c', {
+        sitekey: '0x4AAAAAAHExXaARdO-FT0AT',
+        theme: 'dark',
+        language: lang,
+        appearance: 'interaction-only',
+        callback: function (t) { enviar('ok:' + t); },
+        'error-callback': function () { enviar('error'); },
+        'timeout-callback': function () { enviar('error'); },
+        'before-interactive-callback': function () { enviar('interactivo'); }
+      });
+    } catch (_) { enviar('error'); }
+  };
+  var s = document.createElement('script');
+  s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=alCargar&render=explicit';
+  s.async = true;
+  s.onerror = function () { enviar('error'); };
+  document.head.appendChild(s);
+})();
+</script>
+</body>
+</html>

@@ -318,6 +318,23 @@
 
   function sb() { return window.__sbClient || null; }
 
+  // 28-dic-2026 · Turnstile. captcha.js se trae la primera vez que hace
+  // falta (como comercial.js), para no tocar cada página. Un token nuevo
+  // por intento; si no llega, se sigue sin él (lo decide Supabase).
+  function captcha() {
+    return new Promise(function (ok) {
+      if (window.BBLCaptcha) return ok(BBLCaptcha.token());
+      var s = document.getElementById('bauCapJs');
+      if (!s) {
+        s = document.createElement('script');
+        s.src = 'captcha.js?v=1'; s.id = 'bauCapJs';
+        document.head.appendChild(s);
+      }
+      s.addEventListener('load', function () { ok(window.BBLCaptcha ? BBLCaptcha.token() : undefined); });
+      s.addEventListener('error', function () { ok(undefined); });
+    });
+  }
+
   function decir(texto, clase) {
     var m = document.getElementById('bauMsg');
     m.textContent = texto; m.className = 'bau-msg' + (clase ? ' ' + clase : '');
@@ -426,7 +443,8 @@
     var espera = false;
     try {
       var r = await c.auth.resetPasswordForEmail(email, {
-        redirectTo: location.origin + '/recuperar.html'
+        redirectTo: location.origin + '/recuperar.html',
+        captchaToken: await captcha()
       });
       espera = !!(r && r.error && /second|seconds|rate|security purposes/i.test(r.error.message || ''));
     } catch (_) {}
@@ -458,7 +476,7 @@
     go.disabled = true; decir(t('au_espera', 'Un momento…'), '');
     try {
       if (!alta) {
-        var r = await c.auth.signInWithPassword({ email: email, password: pass });
+        var r = await c.auth.signInWithPassword({ email: email, password: pass, options: { captchaToken: await captcha() } });
         if (r.error) throw r.error;
         try { window.BBLPresencia && BBLPresencia.evento('sesion_iniciada', { desde: location.pathname }); } catch (_) {}
         await terminar(r.data.session);
@@ -469,7 +487,7 @@
         if (window.BBLComercial) BBLComercial.apuntarAlta(email, finalidad(), document.getElementById('bauCom').checked);
         var s = await c.auth.signUp({
           email: email, password: pass,
-          options: { data: { full_name: nombre, role: estado.rol === 'pro' ? 'pro' : 'client' } }
+          options: { data: { full_name: nombre, role: estado.rol === 'pro' ? 'pro' : 'client' }, captchaToken: await captcha() }
         });
         if (s.error) throw s.error;
         try { window.BBLPresencia && BBLPresencia.evento('registro', { rol: estado.rol, desde: location.pathname }); } catch (_) {}
