@@ -32,6 +32,7 @@
   .btn-gold:hover{background-position:100% 0}
   .btn-ghost{color:var(--cream);border:1px solid var(--line);background:transparent}
   .btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .cta-nota{font-size:13px;color:var(--smoke);opacity:.75;margin-top:14px;max-width:560px;line-height:1.55}
   header{position:sticky;top:0;z-index:50;background:rgba(13,11,15,.82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
   .nav{display:flex;align-items:center;justify-content:space-between;height:72px;gap:14px}
   .brand{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:24px;flex:none}
@@ -137,9 +138,10 @@
   <h1><span data-i18n="em_h1a">Belleza profesional para tus eventos,</span> <span class="gold-text" data-i18n="em_h1b">rodajes y contenidos.</span></h1>
   <p data-i18n="em_lead">Para empresas, wedding planners, productoras, agencias y creadores de contenido. Pides el encargo, te preparamos un presupuesto a medida y eliges entre las ofertas de profesionales verificados.</p>
   <div class="cta">
-    <a class="btn btn-gold" href="index.html#app" data-i18n="em_cta1">Darme de alta en la app</a>
-    <a class="btn btn-ghost" href="#como" data-i18n="em_cta2">Cómo funciona</a>
+    <a class="btn btn-gold" href="#alta" data-i18n="em_cta_alta">Darme de alta</a>
+    <a class="btn btn-ghost" href="index.html#app" data-download="client" data-i18n="em_cta_app">Descargar la app</a>
   </div>
+  <p class="cta-nota" data-i18n="em_app_nota">En la app también puedes darte de alta, pedir el servicio y recibir las ofertas, con el perfil y el catálogo de cada profesional.</p>
 </div></section>
 
 <!-- ═══ PARA QUIÉN ═══ -->
@@ -187,22 +189,33 @@
 <!-- ═══ CÓMO FUNCIONA ═══ -->
 <section class="blk" id="como"><div class="wrap center">
   <span class="eyebrow" data-i18n="em_como_eyebrow">Cómo funciona</span>
-  <h2 data-i18n="em_como_h2">Cinco pasos, todo desde la app</h2>
+  <h2 data-i18n="em_como_h2b">Cinco pasos, desde la web o la app</h2>
   <p class="sub" data-i18n="em_como_sub">El alta es gratuita. Cada solicitud la revisa el equipo de Babyloon.</p>
   <div class="pasos cinco">
-    <div><span class="n">01</span><h3 data-i18n="em_p1t">Alta</h3><p data-i18n="em_p1d">En la app, en Perfil → Empresas y creadores. Revisamos tu solicitud.</p></div>
+    <div><span class="n">01</span><h3 data-i18n="em_p1t">Alta</h3><p data-i18n="em_p1d2">Aquí mismo o en la app, en la portada. Revisamos tu solicitud.</p></div>
     <div><span class="n">02</span><h3 data-i18n="em_p2t">Encargo</h3><p data-i18n="em_p2d">Fecha, lugar, personas y servicios. Y, si quieres, colaboración mixta.</p></div>
     <div><span class="n">03</span><h3 data-i18n="em_p3t">Presupuesto</h3><p data-i18n="em_p3d">Te preparamos un rango de precio mínimo y máximo. Lo apruebas o no.</p></div>
     <div><span class="n">04</span><h3 data-i18n="em_p4t">Ofertas</h3><p data-i18n="em_p4d">Cada profesional de la zona hace su oferta dentro del rango.</p></div>
-    <div><span class="n">05</span><h3 data-i18n="em_p5t">Eliges</h3><p data-i18n="em_p5d">Escoges la oferta que más te guste y nos encargamos del resto.</p></div>
+    <div><span class="n">05</span><h3 data-i18n="em_p5t">Eliges</h3><p data-i18n="em_p5d2">En la app ves el perfil y el catálogo de cada profesional, escoges la oferta y nos encargamos del resto.</p></div>
   </div>
+</div></section>
+
+<!-- ═══ ALTA DESDE LA WEB (28-dic-2026) ═══ -->
+<section class="blk" id="alta"><div class="wrap center">
+  <span class="eyebrow" data-i18n="em_alta_eyebrow">Alta</span>
+  <h2 data-i18n="em_alta_h2">Date de alta y pide tu equipo</h2>
+  <p class="sub" data-i18n="em_alta_sub">Tres pasos y un solo envío: revisamos tu alta y tu encargo a la vez. Es gratis.</p>
+  <div id="emAlta"><noscript><p data-i18n="em_alta_nojs">Para darte de alta desde la web hace falta JavaScript. También puedes hacerlo en la app.</p></noscript></div>
 </div></section>
 
 <!-- ═══ CIERRE ═══ -->
 <section class="cierre"><div class="wrap">
   <h2 style="font-family:var(--serif);font-weight:400;font-size:clamp(28px,4.2vw,46px)"><span data-i18n="em_fin_h2a">Tu próximo evento,</span> <span class="gold-text" data-i18n="em_fin_h2b">en las mejores manos.</span></h2>
-  <p data-i18n="em_fin_p">Descarga la app, entra en Perfil → Empresas y creadores y envía tu solicitud.</p>
-  <a class="btn btn-gold" href="index.html#app" data-i18n="em_cta1">Darme de alta en la app</a>
+  <p data-i18n="em_fin_p2">Date de alta aquí o en la app. En la app recibes las ofertas, ves el perfil y el catálogo de cada profesional y eliges.</p>
+  <div class="cta" style="justify-content:center">
+    <a class="btn btn-gold" href="#alta" data-i18n="em_cta_alta">Darme de alta</a>
+    <a class="btn btn-ghost" href="index.html#app" data-download="client" data-i18n="em_cta_app">Descargar la app</a>
+  </div>
 </div></section>
 
 <footer><div class="wrap">
@@ -226,6 +239,10 @@
 <script src="i18n-paginas.js?v=5"></script>
 <script src="i18n-pro.js?v=1"></script>
 <script src="i18n-empresas.js?v=1"></script>
+<script src="i18n-empresas-alta.js?v=1"></script>
+<script src="i18n-auth.js?v=1"></script>
+<script src="i18n-auth-extra.js?v=2"></script>
+<script src="i18n-aceptacion.js?v=1"></script>
 <script src="i18n-baby.js?v=3"></script>
 <script src="baby.js?v=4"></script>
 
@@ -236,7 +253,7 @@
 (function () {
   'use strict';
   var SB_URL = 'https://qphatjblvojnfyghwmjy.supabase.co';
-  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwaGF0amJsdm9qbmZ5Z2h3bWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTM2MjYwMDMsImV4cCI6MjA2OTIwMjAwM30.KLZ3QWNBUPTnlZEBW9OjWxLSJJ8DuNKYHKGJ5tkXJmQ';
+  var SB_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFwaGF0amJsdm9qbmZ5Z2h3bWp5Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg3NTUyNTksImV4cCI6MjA5NDMzMTI1OX0.fd_maoPBLGKAGHqOcsmcAKWbTl_a0962TpV57f7u0ik';
   var sb = null;
   try {
     sb = window.__sbClient || (window.supabase && window.supabase.createClient ? window.supabase.createClient(SB_URL, SB_KEY) : null);
@@ -271,6 +288,9 @@
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', traer); else traer();
 })();
 </script>
+<script src="aceptacion.js?v=1"></script>
+<script src="auth.js?v=6"></script>
+<script src="empresas-alta.js?v=1"></script>
 
 </body>
 </html>
