@@ -30,7 +30,8 @@
      · los programas (Google, Apple, IA, rastreadores) y el equipo se
        marcan para que no cuenten como clientes. Un navegador del equipo
        se marca una vez abriendo babyloon.app/?bbl_equipo=1 (y se
-       desmarca con ?bbl_equipo=0)
+       desmarca con ?bbl_equipo=0). Y desde el 28-dic se marca SOLO la
+       primera vez que alguien del equipo entra en la web con su cuenta
 
    EL BANNER MANDA (cookies.js · BBLCookies.consent())
      aceptado ('all') ......... medida completa + etiqueta de dispositivo
@@ -322,7 +323,12 @@
     if (sb && typeof sb.rpc === 'function') {
       // 6-dic · `rpc()` de supabase-js no sale hasta que alguien lo espera:
       // sin el `.then` este latido nunca llegaba al servidor.
-      try { sb.rpc('latido', body).then(function () {}, function () {}); return; } catch (_) {}
+      // 28-dic · Si el servidor dice que es una cuenta del equipo, este
+      // navegador queda marcado para siempre: sus visitas sin sesión
+      // tampoco contarán como clientes. Se quita con ?bbl_equipo=0.
+      try { sb.rpc('latido', body).then(function (r) {
+        try { if (r && r.data && r.data.equipo === true) localStorage.setItem(K_EQUIPO, '1'); } catch (_) {}
+      }, function () {}); return; } catch (_) {}
     }
 
     try {
