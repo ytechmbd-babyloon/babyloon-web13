@@ -7,7 +7,7 @@
 <meta name="description" content="La Boutique de Babyloon: cuidado del cabello y de la piel, uñas, maquillaje y fragancias elegidos por profesionales. Envío a domicilio a 15 países de Europa y a Estados Unidos." />
 <meta name="robots" content="index, follow" />
 <meta name="theme-color" content="#0D0B0F" />
-<link rel="canonical" href="https://babyloon.app/boutique.html" />
+<link rel="canonical" href="https://babyloon.app/boutique" />
 <link rel="icon" href="favicon.svg" type="image/svg+xml" />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="Babyloon" />
@@ -604,22 +604,22 @@
 
 <header>
   <div class="wrap nav">
-    <a href="index.html" class="brand notranslate" translate="no">
+    <a href="/" class="brand notranslate" translate="no">
       <svg class="inf" width="38" height="19" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>
       Babyloon
     </a>
     <nav class="nav-links" id="navLinks">
       <button class="btn btn-ghost nav-acceso" id="loginBtnM" type="button" data-i18n="nav_entrar">Entrar</button>
-      <a href="index.html" data-i18n="nav_inicio">Inicio</a>
-      <a href="index.html#servicios" data-i18n="p_svc_eyebrow">Servicios</a>
-      <a href="index.html#ciudades" data-i18n="cities_eyebrow">Presencia</a>
-      <a href="index.html#concepto" data-i18n="nav_concepto">Concepto</a>
-      <a href="boutique.html" class="on" data-i18n="nav_boutique">Boutique</a>
-      <a href="gana.html" data-i18n="nav_gana">Gana con nosotros</a>
-      <a href="empresas.html" data-i18n="nav_emp_menu">Empresas</a>
-      <a href="academia.html" data-i18n="nav_academia">Academia</a>
-      <a href="masterclass.html" data-i18n="mc_title">Clases en vivo</a>
-      <a href="index.html#app" data-i18n="nav_laapp">La app</a>
+      <a href="/" data-i18n="nav_inicio">Inicio</a>
+      <a href="/#servicios" data-i18n="p_svc_eyebrow">Servicios</a>
+      <a href="/#ciudades" data-i18n="cities_eyebrow">Presencia</a>
+      <a href="/#concepto" data-i18n="nav_concepto">Concepto</a>
+      <a href="/boutique" class="on" data-i18n="nav_boutique">Boutique</a>
+      <a href="/gana" data-i18n="nav_gana">Gana con nosotros</a>
+      <a href="/empresas" data-i18n="nav_emp_menu">Empresas</a>
+      <a href="/academia" data-i18n="nav_academia">Academia</a>
+      <a href="/masterclass" data-i18n="mc_title">Clases en vivo</a>
+      <a href="/#app" data-i18n="nav_laapp">La app</a>
       <div class="nav-lang-m"><div id="langSwitchM"></div></div>
     </nav>
     <div class="nav-right">
@@ -689,7 +689,7 @@
 </section>
 
 <footer>
-  <div class="wrap">Babyloon · Boutique — <a href="envios-y-devoluciones.html" data-i18n="pb_titulo">Envíos y devoluciones</a> · <a href="seguimiento.html" data-i18n="sg_h1">Sigue tu pedido</a> · <a href="contacto.html" data-i18n="foot_contact">Contacto</a> · <a href="terminos.html" data-i18n="foot_terms">Términos</a> · <a href="index.html" data-i18n="bq_volver">volver al inicio</a> · © 2026<div><a href="informacion-legal.html" data-titular="vende" hidden style="font-size:12px;opacity:.8"></a></div><div data-pagos></div></div>
+  <div class="wrap">Babyloon · Boutique — <a href="/envios-y-devoluciones" data-i18n="pb_titulo">Envíos y devoluciones</a> · <a href="/seguimiento" data-i18n="sg_h1">Sigue tu pedido</a> · <a href="/contacto" data-i18n="foot_contact">Contacto</a> · <a href="/terminos" data-i18n="foot_terms">Términos</a> · <a href="/" data-i18n="bq_volver">volver al inicio</a> · © 2026<div><a href="/informacion-legal" data-titular="vende" hidden style="font-size:12px;opacity:.8"></a></div><div data-pagos></div></div>
 </footer>
 
 <!-- carrito -->
@@ -754,7 +754,7 @@
     <button class="btn btn-gold" id="aSubmit" data-i18n="auth_enter">Entrar</button>
     <div class="amsg" id="aMsg"></div>
     <p style="margin-top:16px;font-size:12px;color:var(--mauve)"><span data-i18n="auth_nocuenta">¿Sin cuenta?</span>
-      <a href="index.html" style="color:var(--gold)" data-i18n="auth_crea">Créala aquí</a></p>
+      <a href="/" style="color:var(--gold)" data-i18n="auth_crea">Créala aquí</a></p>
   </div>
 </div>
 
@@ -1382,7 +1382,7 @@ const ex=cart.find(i=>i.id===p.id);
       olv.disabled=false;
       if(espera){ m.textContent=T2('au_r_espera','Espera un minuto antes de pedir otro.'); m.classList.add('err'); return; }
       m.textContent=T2('au_r_enviado_v2','Si ese correo tiene cuenta, te hemos enviado un correo para cambiar la contraseña. Mira también el correo no deseado.')+' ';
-      const a=document.createElement('a'); a.href='recuperar.html?email='+encodeURIComponent(email);
+      const a=document.createElement('a'); a.href='/recuperar?email='+encodeURIComponent(email);
       a.textContent=T2('au_r_tengo','Ya tengo el código'); m.appendChild(a); m.classList.add('ok');
     });
   })();
@@ -1392,7 +1392,7 @@ const ex=cart.find(i=>i.id===p.id);
     if(!email||!pass){m.textContent='Introduce correo y contraseña.';m.classList.add('err');return;}
     try{const {error}=await sb.auth.signInWithPassword({email,password:pass,options:{captchaToken:(window.BBLCaptcha ? await BBLCaptcha.token() : undefined)}});
       if(error)throw error;
-      if(authRole==='pro'){location.href='profesional.html';return;}
+      if(authRole==='pro'){location.href='/profesional';return;}
       /* 61.5 · Aquí se entra sin recargar la página, así que el aviso que
          sale al cargar no salta: se pregunta ahora, antes de cerrar. */
       if(window.BBLAceptacion && !(await BBLAceptacion.asegurar({forzar:true}))) return;

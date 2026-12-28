@@ -191,8 +191,8 @@
         (ahora === x[2] ? '<i>' + esc(T('cj_pl_ahora')) + '</i>' : '') + '</div>'; }).join('') + '</div>';
     if (d.trimestre) {
       var p = 'anio=' + encodeURIComponent(d.anio) + '&trim=' + encodeURIComponent(d.trimestre);
-      h += '<table><tbody><tr><td>' + esc(T('cj_pl_303')) + '</td><td class="n"><b>' + esc(eur(d.r303)) + '</b></td><td class="n"><a class="bc-b l" target="_blank" rel="noopener" href="modelo.html?m=303&' + p + '">' + esc(T('cj_plazo_b303')) + '</a></td></tr>' +
-        '<tr><td>' + esc(T('cj_pl_130')) + '</td><td class="n"><b>' + esc(eur(d.r130)) + '</b></td><td class="n"><a class="bc-b l" target="_blank" rel="noopener" href="modelo.html?m=130&' + p + '">' + esc(T('cj_plazo_b130')) + '</a></td></tr></tbody></table>';
+      h += '<table><tbody><tr><td>' + esc(T('cj_pl_303')) + '</td><td class="n"><b>' + esc(eur(d.r303)) + '</b></td><td class="n"><a class="bc-b l" target="_blank" rel="noopener" href="/modelo?m=303&' + p + '">' + esc(T('cj_plazo_b303')) + '</a></td></tr>' +
+        '<tr><td>' + esc(T('cj_pl_130')) + '</td><td class="n"><b>' + esc(eur(d.r130)) + '</b></td><td class="n"><a class="bc-b l" target="_blank" rel="noopener" href="/modelo?m=130&' + p + '">' + esc(T('cj_plazo_b130')) + '</a></td></tr></tbody></table>';
       if (Number(d.r130) < 0) h += '<p class="bc-nota">' + esc(T('cj_pl_neg130')) + '</p>';
     }
     h += '<p class="bc-nota">' + esc(T('cj_pl_cero')) + '</p>';
@@ -299,7 +299,7 @@
     if (k === 'casa_afecta') return modal(tx.t, tx.x, vPasos(['cj_casa_p1', 'cj_casa_p2', 'cj_casa_p3']) + '<p class="bc-nota">' + esc(T('cj_casa_nota')) + '</p>');
     if (k === 'facturas_tarde') return modal(tx.t, tx.x, vPasos(['cj_tarde_p1', 'cj_tarde_p2', 'cj_tarde_p3']));
     if (k === 'financiacion') return modal(tx.t, tx.x, vPasos(['cj_fin_p1', 'cj_fin_p2', 'cj_fin_p3']) +
-      '<p><a class="bc-b" target="_blank" rel="noopener" href="informe.html?anio=' + encodeURIComponent(d.anio || '') + '">' + esc(T('cj_fin_b')) + '</a></p>');
+      '<p><a class="bc-b" target="_blank" rel="noopener" href="/informe?anio=' + encodeURIComponent(d.anio || '') + '">' + esc(T('cj_fin_b')) + '</a></p>');
     if (k === 'sin_justificante') return modal(tx.t, tx.x, vPasos(['cj_js_1', 'cj_js_2', 'cj_js_3']));
     if (vis === 'factura_legal') return modal(T('cj_fl_titulo'), k ? tx.x : '', vFactura(c));
     if (vis === 'plazos' || vis === 'sin_actividad') return modal(tx.t, tx.x, vPlazos(c));

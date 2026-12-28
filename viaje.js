@@ -371,11 +371,11 @@
     var iso = String(c.pais_iso || '').toUpperCase();
     var l = [];
     l.push('<a href="ciudad-' + encodeURIComponent(c.slug) + '.html">' + esc(T('mv_l_servicios', 'Servicios y precios')) + '</a>');
-    l.push('<a href="profesionales.html?ciudad=' + encodeURIComponent(c.ciudad) + (iso ? '&pais=' + iso : '') + '">' +
+    l.push('<a href="/profesionales?ciudad=' + encodeURIComponent(c.ciudad) + (iso ? '&pais=' + iso : '') + '">' +
       esc(T('mv_l_pros', 'Profesionales')) + '</a>');
     if (ENVIA_A.indexOf(iso) !== -1)
-      l.push('<a href="boutique.html?ship=' + iso + '">' + esc(T('mv_l_boutique', 'Boutique · envío a {p}').replace('{p}', nombrePais(iso))) + '</a>');
-    l.push('<a href="novias.html?ciudad=' + encodeURIComponent(c.ciudad) + '">' + esc(T('mv_l_novias', 'Novias y eventos')) + '</a>');
+      l.push('<a href="/boutique?ship=' + iso + '">' + esc(T('mv_l_boutique', 'Boutique · envío a {p}').replace('{p}', nombrePais(iso))) + '</a>');
+    l.push('<a href="/novias?ciudad=' + encodeURIComponent(c.ciudad) + '">' + esc(T('mv_l_novias', 'Novias y eventos')) + '</a>');
     return '<div class="mv-destino"><p class="mv-dt">' + esc(T('mv_que_hay', 'Qué te espera en {c}').replace('{c}', nombre)) + '</p>' +
       '<nav class="mv-enlaces">' + l.join('') + '</nav></div>';
   }

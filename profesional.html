@@ -405,18 +405,18 @@
   </linearGradient></defs></svg>
 
 <header><div class="nav">
-  <a href="index.html" class="brand notranslate" translate="no">
+  <a href="/" class="brand notranslate" translate="no">
     <svg class="inf" width="36" height="18" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>
     Babyloon <span class="pro-tag">Pro</span>
   </a>
   <div class="nav-right">
-    <a href="index.html" data-i18n="p_inicio">Inicio</a>
-    <a href="boutique.html" data-i18n="nav_boutique">Boutique</a>
-    <a href="gana.html" data-i18n="nav_gana">Gana con nosotros</a>
-    <a href="empresas.html" data-i18n="nav_emp_menu">Empresas</a>
-    <a href="academia.html" data-i18n="nav_academia">Academia</a>
-      <a href="masterclass.html" data-i18n="mc_title">Clases en vivo</a>
-    <a href="index.html#app" data-app-open data-i18n="p_abrirapp">Abrir la app</a>
+    <a href="/" data-i18n="p_inicio">Inicio</a>
+    <a href="/boutique" data-i18n="nav_boutique">Boutique</a>
+    <a href="/gana" data-i18n="nav_gana">Gana con nosotros</a>
+    <a href="/empresas" data-i18n="nav_emp_menu">Empresas</a>
+    <a href="/academia" data-i18n="nav_academia">Academia</a>
+      <a href="/masterclass" data-i18n="mc_title">Clases en vivo</a>
+    <a href="/#app" data-app-open data-i18n="p_abrirapp">Abrir la app</a>
   </div>
 </div></header>
 
@@ -518,7 +518,7 @@
     <!-- ACADEMY -->
     <section class="pane" id="pane-academy">
       <div class="pane-head"><h1 class="display">Academy</h1><p data-i18n="cp_aca_sub">Tus masterclasses y formaciones.</p>
-        <a href="academia.html" style="display:inline-block;margin-top:8px;color:#C8A96A;font-size:13px;letter-spacing:.05em;text-decoration:none" data-i18n="cp_aca_ver">Ver Academia completa &rarr;</a></div>
+        <a href="/academia" style="display:inline-block;margin-top:8px;color:#C8A96A;font-size:13px;letter-spacing:.05em;text-decoration:none" data-i18n="cp_aca_ver">Ver Academia completa &rarr;</a></div>
       <div class="block" id="academyBox"><div class="loading" data-i18n="cargando">Cargando…</div></div>
     </section>
 
@@ -614,7 +614,7 @@
        que el documento termine de cargar sus scripts. */
     if(document.readyState==='loading') await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));
     const {data}=await sb.auth.getSession();
-    if(!data.session){ location.href='index.html'; return; }
+    if(!data.session){ location.href='/'; return; }
     USER=data.session.user;
     // La sesion de una profesional ES su id en professionals.
     // user_id esta a NULL en casi todas, asi que buscar solo por ahi
@@ -657,7 +657,7 @@
       inventory:loadInventory,orders:loadPedidos,invoices:loadFacturas,academy:loadAcademy,certs:loadCerts,
       agenda:loadAgenda,bids:loadPujas,clients:loadClientas,finman:loadGestor,profile:()=>{loadPerfil();loadDatosFiscales();}})[tab]?.();}
   });
-  document.getElementById('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();location.href='index.html';});
+  document.getElementById('logoutBtn').addEventListener('click',async()=>{await sb.auth.signOut();location.href='/';});
 
   /* ═══ ALTA DE PROFESIONAL DESDE LA WEB ══════════════════════════════
      Hasta ahora la ficha sólo nacía en la app Babyloon Pro: quien elegía
@@ -706,7 +706,7 @@
           <input type="checkbox" id="paAcepta" style="margin-top:3px"><span>${acepto}</span></label>
         <button class="btn btn-gold" id="paCrear">${esc(T('pa_crear','Crear mi perfil profesional'))}</button>
         <div class="saveMsg" id="paMsg"></div>
-        <p style="margin-top:22px;font-size:13px"><a href="cliente.html" id="paVolver" style="color:var(--mauve);text-decoration:underline">${esc(T('pa_volver','No, volver a mi panel de cliente'))}</a></p>
+        <p style="margin-top:22px;font-size:13px"><a href="/cliente" id="paVolver" style="color:var(--mauve);text-decoration:underline">${esc(T('pa_volver','No, volver a mi panel de cliente'))}</a></p>
       </div></div>`;
     document.getElementById('paVolver').addEventListener('click',()=>{ try{ localStorage.setItem('bbl_panel','cliente.html'); }catch(_){} });
     document.getElementById('paCrear').addEventListener('click', crearFichaPro);
@@ -728,7 +728,7 @@
     // aceptacion.js la vuelve a pedir al cargar el panel: nunca queda sin registrar.
     try{ await sb.rpc('declarar_alta',{p_mayor_edad:true,p_acepta:true,p_pais:pais,p_idioma:lang,p_desde:'web_alta_pro'}); }catch(_){}
     try{ localStorage.setItem('bbl_panel','profesional.html'); sessionStorage.removeItem('bbl_acept_ok'); }catch(_){}
-    location.href='profesional.html?alta=ok';
+    location.href='/profesional?alta=ok';
   }
 
   function irAPestana(tab){ document.querySelector('#menu button[data-tab="'+tab+'"]')?.click(); }
@@ -2384,9 +2384,9 @@
     }
     const [qa,qn]=q.clave.split('-');
     // Los formularios tal cual en la AEAT, con cada casilla explicada (modelo.html)
-    b+=`<div class="gx-acc"><a class="btn btn-gold" target="_blank" rel="noopener" href="modelo.html?m=303&anio=${qa}&trim=${qn}">${esc(T('gs_303','IVA · Modelo 303'))} →</a>
-      <a class="btn btn-gold" target="_blank" rel="noopener" href="modelo.html?m=130&anio=${qa}&trim=${qn}">${esc(T('gs_130','IRPF · Modelo 130'))} →</a>
-      <a class="btn btn-line" target="_blank" rel="noopener" href="informe.html?anio=${qa}&trim=${qn}#modelos">${esc(T('gs_borradores','Ver borradores para imprimir'))}</a></div>`;
+    b+=`<div class="gx-acc"><a class="btn btn-gold" target="_blank" rel="noopener" href="/modelo?m=303&anio=${qa}&trim=${qn}">${esc(T('gs_303','IVA · Modelo 303'))} →</a>
+      <a class="btn btn-gold" target="_blank" rel="noopener" href="/modelo?m=130&anio=${qa}&trim=${qn}">${esc(T('gs_130','IRPF · Modelo 130'))} →</a>
+      <a class="btn btn-line" target="_blank" rel="noopener" href="/informe?anio=${qa}&trim=${qn}#modelos">${esc(T('gs_borradores','Ver borradores para imprimir'))}</a></div>`;
     return b+'</div>';
   }
   async function refrescarTrimestre(){
@@ -2861,8 +2861,8 @@
       <h2 class="display">${esc(T('sh_titulo','Compartir con tu gestor'))}</h2>
       <p class="sub">${esc(T('sh_sub','Tu gestoría puede consultar tus ingresos, gastos, recibos, facturas, conciliación bancaria y los borradores de tus impuestos, sin poder cambiar nada. O descárgalo todo en un archivo.'))}</p>
       <div class="gx-acc">
-        <a class="btn btn-gold" target="_blank" rel="noopener" href="informe.html?anio=${anio}">${esc(T('sh_ver','Ver informe completo'))}</a>
-        <a class="btn btn-line" target="_blank" rel="noopener" href="informe.html?anio=${anio}&descargar=1">${esc(T('sh_descargar','Descargarlo todo (.zip)'))}</a>
+        <a class="btn btn-gold" target="_blank" rel="noopener" href="/informe?anio=${anio}">${esc(T('sh_ver','Ver informe completo'))}</a>
+        <a class="btn btn-line" target="_blank" rel="noopener" href="/informe?anio=${anio}&descargar=1">${esc(T('sh_descargar','Descargarlo todo (.zip)'))}</a>
       </div>
       <h4 class="grp" style="margin-top:18px">${esc(T('sh_enlace_t','Enlace de consulta para tu gestor'))}</h4>
       <div class="gx-form">
@@ -3267,7 +3267,7 @@
       <div id="pfDocMsg" class="saveMsg"></div>
       ${v.prueba_de_vida?'':`<div class="banner" style="margin-top:10px"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2a10 10 0 100 20 10 10 0 000-20z"/><path d="M12 8v4l3 2"/></svg>
         <p>${esc(T('pf_vida','La prueba de vida —las dos fotos girando la cabeza— se hace en la app, que lleva la cámara contigo.'))}
-        <a href="index.html#app" data-app-open style="color:var(--gold)">${esc(T('p_abrirapp','Abrir la app'))}</a></p></div>`}
+        <a href="/#app" data-app-open style="color:var(--gold)">${esc(T('p_abrirapp','Abrir la app'))}</a></p></div>`}
       <button class="btn btn-gold" id="pfEnviar" style="margin-top:12px" ${puedeEnviar?'':'disabled'}>${esc(T('pf_enviar','Enviar a revisión'))}</button>
       ${puedeEnviar?'':`<div class="sub" style="margin-top:6px">${esc(T('pf_falta_doc','Para enviar hacen falta el carnet (o el pasaporte) y el selfie.'))}</div>`}
       <div id="pfEnvMsg" class="saveMsg"></div></div>`;

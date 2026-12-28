@@ -143,7 +143,7 @@ export default {
       .on('link[rel="canonical"]', quitar)
       .on('link[rel="alternate"][hreflang]', quitar)
       .on('head', { element(el) { el.append(bloque, { html: true }); } });
-    if (tr) rw = conTraduccion(rw, tr);
+    if (tr) rw = conTraduccion(rw, tr, html, lang);
     if (pagina.portada) {
       rw = rw.on('script[type="application/ld+json"]', quitar)
              .on('meta[name="theme-color"]', quitar)
@@ -283,8 +283,38 @@ function htmlSeguro(s) {
   return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;')
     .replace(/&lt;strong&gt;/g, '<strong>').replace(/&lt;\/strong&gt;/g, '</strong>').replace(/&lt;br\s*\/?&gt;/g, '<br>');
 }
-function conTraduccion(rw, t) {
+/** 28-dic · Las páginas de ciudad: sus datos (C = {...}) para rellenar los huecos
+    {ciudad} {n} {moneda} {fecha} {apertura} en el servidor, igual que hace la página
+    en el navegador. Así Google lee la página de Múnich en alemán, entera. */
+function datosCiudad(html) {
+  const m = html.match(/var C = (\{[^;<]*?\});/);
+  if (!m) return null;
+  try { const c = JSON.parse(m[1]); return c && typeof c === 'object' && c.ciudad ? c : null; } catch (_) { return null; }
+}
+function huecosCiudad(t, C, lang) {
+  const fecha = (iso, opts) => {
+    try { const p = String(iso).split('-'); return new Date(Date.UTC(+p[0], +p[1] - 1, +(p[2] || 1))).toLocaleDateString(lang, { ...opts, timeZone: 'UTC' }); }
+    catch (_) { return String(iso); }
+  };
+  const nombre = t('cd_n_' + (C.slug || '')) || C.ciudad;
+  let pais = C.pais;
+  try { if (C.iso && Intl.DisplayNames) pais = new Intl.DisplayNames([lang], { type: 'region' }).of(C.iso) || C.pais; } catch (_) { /* se queda el de la página */ }
+  const rellena = (s) => String(s)
+    .split('{ciudad}').join(nombre).split('{n}').join(String(C.n ?? ''))
+    .split('{moneda}').join(String(C.moneda ?? '')).split('{fecha}').join(C.fecha ? fecha(C.fecha, { year: 'numeric', month: 'long', day: 'numeric' }) : '')
+    .split('{apertura}').join(C.abre ? fecha(C.abre, { year: 'numeric', month: 'long' }) : '');
+  return { nombre, pais, rellena };
+}
+function conTraduccion(rw, t, html = '', lang = 'es') {
   const at = (attr, dest) => ({ element(el) { const v = t(el.getAttribute(attr)); if (v) el.setAttribute(dest, v); } });
+  const C = datosCiudad(html);
+  if (C) {
+    const h = huecosCiudad(t, C, lang);
+    rw = rw
+      .on('[data-i18n-v]', { element(el) { const v = t(el.getAttribute('data-i18n-v')); if (v) el.setInnerContent(h.rellena(v)); } })
+      .on('[data-cd-nombre]', { element(el) { el.setInnerContent(h.nombre); } })
+      .on('#cdPais', { element(el) { el.setInnerContent(h.pais); } });
+  }
   return rw
     .on('[data-i18n]', { element(el) { const v = t(el.getAttribute('data-i18n')); if (v) el.setInnerContent(v); } })
     .on('[data-i18n-html]', { element(el) { const v = t(el.getAttribute('data-i18n-html')); if (v) el.setInnerContent(htmlSeguro(v), { html: true }); } })
@@ -301,7 +331,9 @@ function cobertura(html) {
   b = b.replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<(header|footer|nav)\b[^>]*>[\s\S]*?<\/\1>/g, '');
   const total = plano(b);
   let tr = 0;
-  for (const m of b.matchAll(/<(\w+)[^>]*\sdata-i18n(?:-html)?="[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)) tr += plano(m[2]);
+  // 28-dic · también las frases con hueco (data-i18n-v), el nombre de la ciudad y el país:
+  // el servidor ya las traduce (ciudades), así que cuentan como traducidas.
+  for (const m of b.matchAll(/<(\w+)[^>]*\s(?:data-i18n(?:-html|-v)?="[^"]*"|data-cd-nombre|id="cdPais")[^>]*>([\s\S]*?)<\/\1>/g)) tr += plano(m[2]);
   return total ? tr / total : 0;
 }
 const UMBRAL_TRADUCIDA = 0.7;

@@ -82,7 +82,9 @@ function cobertura(html) {
   b = b.replace(/<(script|style|noscript|svg)\b[^>]*>[\s\S]*?<\/\1>/g, '').replace(/<(header|footer|nav)\b[^>]*>[\s\S]*?<\/\1>/g, '');
   const total = plano(b);
   let tr = 0;
-  for (const m of b.matchAll(/<(\w+)[^>]*\sdata-i18n(?:-html)?="[^"]*"[^>]*>([\s\S]*?)<\/\1>/g)) tr += plano(m[2]);
+  // 28-dic · también las frases con hueco (data-i18n-v), el nombre de la ciudad y el país:
+  // el servidor ya las traduce (ciudades), así que cuentan como traducidas.
+  for (const m of b.matchAll(/<(\w+)[^>]*\s(?:data-i18n(?:-html|-v)?="[^"]*"|data-cd-nombre|id="cdPais")[^>]*>([\s\S]*?)<\/\1>/g)) tr += plano(m[2]);
   return total ? Math.round((tr / total) * 1000) / 1000 : 0;
 }
 const cob = {};

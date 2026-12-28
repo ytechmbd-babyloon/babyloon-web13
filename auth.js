@@ -282,8 +282,8 @@
     $('bauAceptaT').innerHTML = window.BBLAceptacion
       ? BBLAceptacion.casilla()
       : escapar(t('au_legal', 'Al crear la cuenta aceptas nuestras condiciones.')) +
-        ' <a href="terminos.html" target="_blank" rel="noopener">' + escapar(t('au_terminos', 'Términos')) + '</a>' +
-        ' · <a href="privacidad.html" target="_blank" rel="noopener">' + escapar(t('au_privacidad', 'Privacidad')) + '</a>';
+        ' <a href="/terminos" target="_blank" rel="noopener">' + escapar(t('au_terminos', 'Términos')) + '</a>' +
+        ' · <a href="/privacidad" target="_blank" rel="noopener">' + escapar(t('au_privacidad', 'Privacidad')) + '</a>';
     $('bauLegal').innerHTML = '';
     comercial();            // 61.91 · la casilla de lo comercial, solo al crear la cuenta
   }

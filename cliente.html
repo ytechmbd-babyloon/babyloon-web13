@@ -335,15 +335,15 @@
   </linearGradient></defs></svg>
 
 <header><div class="nav">
-  <a href="index.html" class="brand notranslate" translate="no">
+  <a href="/" class="brand notranslate" translate="no">
     <svg class="inf" width="36" height="18" viewBox="0 0 120 60"><path d="M60 30C60 16 48 8 34 8C18 8 8 18 8 30C8 42 18 52 34 52C48 52 60 44 60 30C60 16 72 8 86 8C102 8 112 18 112 30C112 42 102 52 86 52C72 52 60 44 60 30Z"/></svg>
     Babyloon
   </a>
   <div class="nav-right">
-    <a href="index.html" data-i18n="p_inicio">Inicio</a>
-    <a href="boutique.html" data-i18n="nav_boutique">Boutique</a>
-    <a href="gana.html" data-i18n="nav_gana">Gana con nosotros</a>
-    <a href="empresas.html" data-i18n="nav_emp_menu">Empresas</a>
+    <a href="/" data-i18n="p_inicio">Inicio</a>
+    <a href="/boutique" data-i18n="nav_boutique">Boutique</a>
+    <a href="/gana" data-i18n="nav_gana">Gana con nosotros</a>
+    <a href="/empresas" data-i18n="nav_emp_menu">Empresas</a>
     <!-- 28.1 · Esto ponia «Autocuidado» y llevaba a `academia.html`, que
          es la Academia DE LAS PROFESIONALES. Dos cosas distintas con el
          mismo boton. Y peor: al entrar ahi, `auth.js` decidia que una
@@ -351,9 +351,9 @@
          Autocuidado de la clienta vive hoy en la app (bloque 19.6 es
          traerlo a la web); hasta entonces el boton lleva a la app, que es
          donde esta de verdad. -->
-    <a href="index.html#app" data-app-open data-i18n="p_autocuidado">Autocuidado</a>
-    <a href="masterclass.html" data-i18n="mc_title">Clases en vivo</a>
-    <a href="index.html#app" data-app-open data-i18n="p_solicitar">Solicitar servicio</a>
+    <a href="/#app" data-app-open data-i18n="p_autocuidado">Autocuidado</a>
+    <a href="/masterclass" data-i18n="mc_title">Clases en vivo</a>
+    <a href="/#app" data-app-open data-i18n="p_solicitar">Solicitar servicio</a>
   </div>
 </div></header>
 
@@ -529,7 +529,7 @@
   // ── guard ──
   (async()=>{
     const {data}=await sb.auth.getSession();
-    if(!data.session){ location.href='index.html'; return; }
+    if(!data.session){ location.href='/'; return; }
     USER=data.session.user;
     // Su moneda, una sola vez, con la misma funcion que usan las apps.
     await Money.mine(sb);
@@ -554,7 +554,7 @@
       loyalty:loadLoyalty,profile:()=>{}})[tab]?.();}
   });
   document.getElementById('logoutBtn').addEventListener('click',async()=>{
-    await sb.auth.signOut();location.href='index.html';});
+    await sb.auth.signOut();location.href='/';});
 
   // ── perfil ──
   /* ═══ PASAPORTE DE BELLEZA ════════════════════════════════════════════
@@ -1203,7 +1203,7 @@
           <div class="sub">${esc([v.category,v.pro_name,dur].filter(Boolean).join(' · '))}</div>
           ${v.description?`<div class="sub">${esc(String(v.description).slice(0,90))}</div>`:''}</div>
         <div class="right"><div class="amt">${esc(precio)}</div>
-          <a href="index.html#app" data-app-open class="mini" style="margin-top:6px;display:inline-block">${esc(T('cl_a_ver','Ver en la app'))}</a></div>
+          <a href="/#app" data-app-open class="mini" style="margin-top:6px;display:inline-block">${esc(T('cl_a_ver','Ver en la app'))}</a></div>
       </div>`;
     }).join('')+'</div>';
   }
